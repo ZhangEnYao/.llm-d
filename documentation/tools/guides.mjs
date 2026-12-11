@@ -1,6 +1,7 @@
-// 指南組合矩陣（#guides）的資料與產生方式。改下方的資料表，再執行 node docs/tools/build.mjs。
-// [dir, 名稱, 成熟度, 引擎, prefix, [flow,pred,pd,off,nixl,keda], 編排, 其他]
-const G=[
+// 指南組合矩陣（#guides）的資料與產生方式。改下方的資料表，再執行 node documentation/tools/build.mjs。
+// 每列：[指南資料夾, 名稱, 成熟度, 引擎, Prefix 方式, [Flow control, 延遲預測, P/D 分離, KV 卸載, NIXL, KEDA], 編排, 其他元件]
+// 中間六欄：y＝使用，o＝部分變體使用。只有一個元素的列是分組標題。
+const guides=[
 ['基礎路由'],
 ['optimized-baseline','Optimized Baseline','列出','vLLM、SGLang、TRT-LLM、ATOM','近似',['','','','','',''],'Deploy','14 種加速器；TPU 動態切片用 LWS 與 Kueue'],
 ['predicted-latency-routing','Predicted Latency','列出','vLLM、SGLang','近似',['','y','','','',''],'Deploy','llm-d-latency-predictor；SLO 模式加 admitter'],
@@ -37,15 +38,15 @@ const G=[
 ['rl','RL','列出（僅文件）','—','',['','','','','',''],'—','verl、py-inference-scheduler；Ray 或 Slurm'],
 ];
 export function renderGuides(){
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-let rows='',n=0;
-for(const g of G){
- if(g.length===1){rows+=`<tr class="gh"><th colspan="11" scope="colgroup">${esc(g[0])}</th></tr>\n`;continue}
- n++;const [d,name,mat,eng,pf,dots,orc,oth]=g;
- rows+=`<tr><td><a data-s="d:guides/${d}/README.md">${esc(name)}</a><small>${esc(mat)}</small></td><td class="t">${esc(eng)}</td><td class="t">${esc(pf)}</td>${dots.map(v=>`<td${v?` class="${v}"`:''}></td>`).join('')}<td class="t">${esc(orc)}</td><td class="t">${esc(oth)}</td></tr>\n`;
+const escapeHtml=text=>String(text).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+let rows='',guideCount=0;
+for(const guide of guides){
+ if(guide.length===1){rows+=`<tr class="gh"><th colspan="11" scope="colgroup">${escapeHtml(guide[0])}</th></tr>\n`;continue}
+ guideCount++;const [directory,name,maturity,engines,prefixMode,featureMarks,orchestration,otherComponents]=guide;
+ rows+=`<tr><td><a data-s="d:guides/${directory}/README.md">${escapeHtml(name)}</a><small>${escapeHtml(maturity)}</small></td><td class="t">${escapeHtml(engines)}</td><td class="t">${escapeHtml(prefixMode)}</td>${featureMarks.map(mark=>`<td${mark?` class="${mark}"`:''}></td>`).join('')}<td class="t">${escapeHtml(orchestration)}</td><td class="t">${escapeHtml(otherComponents)}</td></tr>\n`;
 }
 const html=`<section class="wrap" id="guides">
-<h2>指南組合：${n} 份指南各自挑了哪些元件</h2>
+<h2>指南組合：${guideCount} 份指南各自挑了哪些元件</h2>
 <div class="row"><div>
 <p>llm-d 的「well-lit path」是一份份測過的組合：同一個 router、同一個引擎，換上不同的 plugin 設定與周邊元件，就解決不同的問題。下表依 <code>guides/README.md</code> 的分類列出每份指南用到什麼。幾乎所有指南都預設 standalone 模式（Envoy 與 EPP 同 Pod），Gateway 模式另有分頁或沿用 Optimized Baseline 的步驟。</p>
 </div>
