@@ -4,11 +4,14 @@
 
 ## 閱讀
 
-直接用瀏覽器開 `documentation/llm-d-explainer.html`。頁面是單一檔案，不需要伺服器。頁面裡的原始碼連結都指向 GitHub 上與 submodule 相同的 commit。
+線上版：<https://zhangenyao.github.io/.llm-d/>。main 上的 `documentation/*.html` 有變更時，`.github/workflows/pages.yml` 會自動重新發佈。
+
+在本機閱讀時，直接用瀏覽器開 `documentation/llm-d-explainer.html`。頁面是單一檔案，不需要伺服器。頁面裡的原始碼連結都指向 GitHub 上與 submodule 相同的 commit。
 
 ## 目錄
 
 ```
+.github/workflows/pages.yml  把 documentation/*.html 發佈到 GitHub Pages（不抓 submodule）
 .gitmodules                102 個 submodule：url、branch、shallow、ignore
 documentation/
   llm-d-explainer.html     導讀頁（直接編輯）
