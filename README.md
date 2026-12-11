@@ -15,7 +15,7 @@ documentation/
   tools/
     build.mjs              重新產生資料驅動的段落，並把連結對齊到 submodule
     guides.mjs             指南組合矩陣（#guides）的資料
-    hardware.mjs           硬體支援表（#hw）的資料
+    hardware.mjs           硬體支援表（#hardware）的資料
     repositories.txt       102 個 repository 的分類、層級與角色說明（全景圖與索引表）
     links.mjs              GitHub 連結的 commit 同步
 <各上游 repository>/       submodule

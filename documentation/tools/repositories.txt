@@ -1,102 +1,102 @@
-llm-d-batch-gateway|llm-d/llm-d-batch-gateway|core|entry|2|f||OpenAI 相容的 Batch API（/v1/files、/v1/batches），把離線工作排程送進 gateway
-llm-d-async|llm-d/llm-d-async|core|entry|2|f||從 Redis 或 Pub/Sub 佇列取出請求，趁閒置容量送進 gateway，可重試
-agentic-api|vllm-project/agentic-api|tp|entry|2|s||有狀態的 /v1/responses 服務（Rust、PostgreSQL），保存對話與工具呼叫
-litellm|BerriAI/litellm|tp|entry|2|s||多供應商 LLM 代理：一個 OpenAI 相容入口同時接 llm-d 與外部 API
-substrate|agent-substrate/substrate|tp|entry|0|s||Agent Substrate：大量有狀態 agent 沙箱的執行平台，以 llm-d 為推論後端
-substrate-gke|ai-on-gke/substrate-gke|tp|entry|0|s||Agent Substrate 的 GKE 部署
-verl|volcengine/verl|tp|entry|0|s||RL 後訓練框架；rl 指南以 llm-d 承接 rollout 生成
-llm-d-rl|llm-d-incubation/llm-d-rl|inc|entry|0|f||RL 框架（veRL、OpenRLHF、NeMo-RL 等）共用的 rollout 基礎設施
-gateway-api|kubernetes-sigs/gateway-api|tp|gw|1|s||Gateway、HTTPRoute 等 CRD；HTTPRoute 的 backendRef 指向 InferencePool
-envoy|envoyproxy/envoy|tp|gw|1|s||資料面代理：ext_proc filter 詢問 EPP；standalone 模式的預設 proxy
-istio|istio/istio|tp|gw|1|s||Gateway 實作；控制面替 Envoy 設定通往 EPP 的 ext_proc
-agentgateway|agentgateway/agentgateway|tp|gw|1|s||Rust 寫的 Gateway 實作，也能取代 Envoy 當 standalone proxy
-envoy-gateway|envoyproxy/gateway|tp|gw|1|s||Envoy Gateway，Envoy AI Gateway 的底座
-envoy-ai-gateway|envoyproxy/ai-gateway|tp|gw|1|s||Envoy AI Gateway：支援 InferencePool 的 Gateway 實作
-nginx-gateway-fabric|nginx/nginx-gateway-fabric|tp|gw|1|s||以 NGINX 為資料面的 Gateway 實作
-kgateway|kgateway-dev/kgateway|tp|gw|0|s|x|llm-d 已棄用這個 Gateway 選項，下一版移除，建議改用 agentgateway
-llm-d-inference-payload-processor|llm-d/llm-d-inference-payload-processor|org|gw|2|f||IPP：讀 body 的 ext_proc，依 model 名稱選 pool，撐起多模型入口
-inference-payload-processor-rs|llm-d-incubation/inference-payload-processor-rs|inc|gw|0|f||IPP 的 Rust 實作，早期階段
-secure-inference|llm-d-incubation/secure-inference|inc|gw|0|f||ext-authz 服務：JWT 驗證加 OPA 屬性式存取控制，擋在 InferencePool 前
-llm-d-router|llm-d/llm-d-router|core|router|1|f||EPP、flow control、排程 plugin、P/D sidecar、Coordinator、KV 索引器
-gateway-api-inference-extension|kubernetes-sigs/gateway-api-inference-extension|tp|router|1|f||InferencePool CRD 與 Endpoint Picker Protocol（Kubernetes SIG 專案）
-llm-d-latency-predictor|llm-d/llm-d-latency-predictor|core|router|2|f||EPP Pod 內的 XGBoost 訓練與預測 sidecar，供預測式排程
-llm-d-semantic-classifier|llm-d-incubation/llm-d-semantic-classifier|eco|router|0|f||Rust 服務：替請求做語意分類（目前是 prompt 複雜度），供路由參考
-llm-d-routing-sidecar|llm-d/llm-d-routing-sidecar|core|router|0|f|x|舊的 P/D sidecar；程式碼已在 llm-d-router 的 cmd/pd-sidecar
-coordinator|llm-d-incubation/coordinator|inc|router|0|f|x|E/P/D 多階段協調器；已併入 llm-d-router 的 cmd/coordinator
-py-inference-scheduler|llm-d-incubation/py-inference-scheduler|inc|router|0|f||Python 版排程器，聚焦 RL 取樣的排程改進
-vllm|vllm-project/vllm|tp|engine|1|s||預設引擎：APC、KV 事件、NixlConnector、OffloadingConnector
-sglang|sgl-project/sglang|tp|engine|1|s||另一個主流引擎；多數指南附 SGLang 版本
-TensorRT-LLM|NVIDIA/TensorRT-LLM|tp|engine|0|s||NVIDIA 的推論引擎（trtllm-serve）
-tpu-inference|vllm-project/tpu-inference|tp|engine|0|s||vLLM 的 TPU 後端（JAX）
-vllm-torchtpu|vllm-project/vllm-torchtpu|tp|engine|0|s||vLLM 經 torch_tpu 在 TPU 上執行
-torch_tpu|google-pytorch/torch_tpu|tp|engine|0|s||PyTorch 的 TPU 後端，不經 JAX
-sglang-jax|sgl-project/sglang-jax|tp|engine|0|s||以 JAX 實作、為 TPU 最佳化的 SGLang
-sglang-torchtpu|sgl-project/sglang-torchtpu|tp|engine|0|s||SGLang 經 torch_tpu 與 Pallas kernel 跑在 TPU
-tpu-recipes|AI-Hypercomputer/tpu-recipes|tp|engine|0|s||Google 的 TPU 推論部署範例（不經 llm-d）
-vllm-omni|vllm-project/vllm-omni|tp|engine|0|s||vLLM 的全模態擴充；omni-serving 指南使用
-llm-d-api-extensions|llm-d/llm-d-api-extensions|org|engine|0|f||vLLM endpoint plugin：回報啟動參數、硬體與 KV 容量給路由
-nixl|ai-dynamo/nixl|tp|kv|2|s||點對點 KV 傳輸程式庫；P/D 與 P2P 共享都靠它
-ucx|openucx/ucx|tp|kv|2|s||NIXL 的預設傳輸後端（RDMA、TCP）
-uccl|uccl-project/uccl|tp|kv|0|s||GPU 通訊程式庫：可當 NIXL 後端，也做 EP 與權重傳輸
-Mooncake|kvcache-ai/Mooncake|tp|kv|2|s||MooncakeConnector 做 P/D KV 傳輸；mooncake-store 當分層快取後端
-LMCache|LMCache/LMCache|tp|kv|2|s||分層 prefix cache 的卸載實作之一（lmcache-connector）
-DeepEP|deepseek-ai/DeepEP|tp|kv|2|s||Wide-EP 在 NVIDIA 上的 all-to-all（dispatch、combine）kernel
-mori|ROCm/mori|tp|kv|2|s||AMD 的 MoRI-EP（all-to-all）與 MoRI-IO（KV 傳輸）
-oneCCL|uxlfoundation/oneCCL|tp|kv|0|s||Intel 的集合通訊程式庫；XPU 上 TP 大於 1 時使用
-llm-d-kv-cache|llm-d/llm-d-kv-cache|core|kv|0|f||剩 fs connector（已被 vLLM 內建取代）與 PVC Evictor；索引器已搬到 router
-kv-cache-evictor|llm-d-incubation/kv-cache-evictor|inc|kv|0|f||分層卸載用的獨立 KV 淘汰後端（目前支援檔案系統）
-kubernetes|kubernetes/kubernetes|tp|orch|0|s||Kubernetes 本體；Gateway API、CRD、DRA 都建在它上面
-lws|kubernetes-sigs/lws|tp|orch|0|s||LeaderWorkerSet 與 DisaggregatedSet：多節點與 P/D 的工作負載 API
-kueue|kubernetes-sigs/kueue|tp|orch|0|s||工作佇列與拓撲感知排程，用於多主機推論與 TPU 切片
-llm-d-fast-model-actuation|llm-d-incubation/llm-d-fast-model-actuation|inc|orch|0|f||launcher 與 vLLM sleep/wake 的 controller，快速切換模型
-modelexpress|ai-dynamo/modelexpress|tp|orch|0|s||模型權重的 P2P 傳輸與快取，縮短冷啟動
-weight-propagation-interface|llm-d-incubation/weight-propagation-interface|inc|orch|0|f||WPI：把模型權重當一等資源，在加速器之間零拷貝搬移
-llm-d-resiliency-operator|llm-d-incubation/llm-d-resiliency-operator|inc|orch|0|f||多節點引擎有成員故障時就地剔除、重置再補回
-llm-d-rl-time-slicing|llm-d-incubation/llm-d-rl-time-slicing|inc|orch|0|f||RL 工作負載的加速器分時：snapshot agent 與 timeslice orchestrator
-k8s-aibom|GoogleCloudPlatform/k8s-aibom|tp|orch|0|s||為實際在跑的模型與 runtime 產生 CycloneDX ML-BOM
-llm-d-infra-providers|llm-d-incubation/llm-d-infra-providers|inc|orch|0|f||社群維護的叢集準備工具與一致性規範
-llm-d-infra-incubation|llm-d-incubation/llm-d-infra|inc|orch|0|f||早期的 gateway Helm charts 與部署工具
-llm-d-modelservice|llm-d-incubation/llm-d-modelservice|inc|orch|0|f|x|部署模型的 Helm chart；已被指南的 kustomize 與 DisaggregatedSet 取代
-llm-d-model-service|llm-d/llm-d-model-service|org|orch|0|f|x|ModelService 的早期版本，2025-07 之後沒有更新
-llm-d-deployer|llm-d/llm-d-deployer|org|orch|0|f|x|早期的 llm-d Helm charts，已封存
-gpu-operator|NVIDIA/gpu-operator|tp|dev|0|s||在節點上裝好 NVIDIA 驅動、container toolkit 與 device plugin
-k8s-device-plugin|NVIDIA/k8s-device-plugin|tp|dev|0|s||把 nvidia.com/gpu 資源回報給 kubelet
-k8s-dra-driver-gpu|NVIDIA/k8s-dra-driver-gpu|tp|dev|0|s||NVIDIA GPU 的 DRA 驅動
-network-operator|Mellanox/network-operator|tp|dev|0|s||NVIDIA 網路 operator：RDMA、SR-IOV 等網路堆疊
-intel-resource-drivers-for-kubernetes|intel/intel-resource-drivers-for-kubernetes|tp|dev|0|s||Intel GPU 與 Gaudi 的 DRA 驅動
-intel-network-operator|intel/network-operator|tp|dev|0|s||Intel 加速器的網路設定 operator
-k8s-hcu-device-plugin|hygon-ai/k8s-hcu-device-plugin|tp|dev|0|s||海光 HCU 的 device plugin
-dranet|kubernetes-sigs/dranet|tp|dev|0|s||以 DRA 把 RDMA 網卡分配給 Pod
-rook|rook/rook|tp|dev|0|s||Rook-Ceph：用 GPU 節點的 NVMe 組成 CephFS，給 KV 卸載用
-keda|kedacore/keda|tp|obs|0|s||自動擴縮引擎：ScaledObject 讀 Prometheus 指標驅動 HPA
-llm-d-workload-variant-autoscaler|llm-d/llm-d-autoscaling|core|obs|0|s||已改名 llm-d-autoscaling：KEDA 範本、評估平台、scaling-advisor；WVA 凍結在 legacy/
-llm-d-scaling-manager|llm-d-incubation/llm-d-scaling-manager|inc|obs|0|f||依各模型實測的容量決定副本數，在 GPU 配額下分配
-ig-wva|llm-d-incubation/ig-wva|inc|obs|0|f||早期 WVA：以 ILP 計算成本最低的異質加速器配置
-prometheus|prometheus/prometheus|tp|obs|0|s||指標儲存與查詢；KEDA 從這裡讀 EPP 與 vLLM 指標
-prometheus-operator|prometheus-operator/prometheus-operator|tp|obs|0|s||以 ServiceMonitor、PodMonitor 管理抓取設定
-kube-state-metrics|kubernetes/kube-state-metrics|tp|obs|0|s||Kubernetes 物件狀態指標
-node_exporter|prometheus/node_exporter|tp|obs|0|s||節點層級指標
-dcgm-exporter|NVIDIA/dcgm-exporter|tp|obs|0|s||NVIDIA GPU 的使用率、記憶體與功耗指標
-opentelemetry-collector-contrib|open-telemetry/opentelemetry-collector-contrib|tp|obs|0|s||分散式追蹤的收集器
-opencost|opencost/opencost|tp|obs|0|s||依資源用量估算成本
-llm-d-inference-cost|llm-d-incubation/llm-d-inference-cost|eco|obs|0|f||名冊上的推論成本分析元件；repo 目前只有 LICENSE
-llm-d-planner|llm-d-incubation/llm-d-planner|eco|tools|0|f||從業務需求推算規格、估算，到產生部署
-llm-d-benchmark|llm-d/llm-d-benchmark|eco|tools|0|f||官方 benchmark 框架，可換用 inference-perf 等負載產生器
-llm-d-inference-sim|llm-d/llm-d-inference-sim|eco|tools|0|f||不需要 GPU 的 vLLM 模擬器，用來測路由與排程
-llm-d-prism|llm-d/llm-d-prism|eco|tools|0|f||分散式推論的效能分析
-hermes|llm-d-incubation/hermes|eco|tools|0|f||掃描叢集的 RDMA 與 GPU 拓撲，挑節點對做互連測試
-inference-perf|kubernetes-sigs/inference-perf|tp|tools|0|s||Kubernetes SIG 的負載產生器，llm-d-benchmark 的主要 harness
-aiperf|ai-dynamo/aiperf|tp|tools|0|s||NVIDIA 的推論壓測工具
-inference-sim|inference-sim/inference-sim|tp|tools|0|s||BLIS 模擬器：不跑 GPU 就預測吞吐與延遲
-llm-d-perf-simulator|llm-d-incubation/llm-d-perf-simulator|inc|tools|0|f||BLIS 的入口頁：儀表板、預測方法與論文
-llm-d-validate|llm-d-incubation/llm-d-validate|inc|tools|0|f||llmdv：驗證已部署的 gateway、router、引擎是否照 API 行事
-llm-d-lens|llm-d-incubation/llm-d-lens|inc|tools|0|f||部署、壓測與監控的一站式控制台
-llm-d-pd-utils|llm-d/llm-d-pd-utils|org|tools|0|f||Claude Code skills：啟動前檢查、GPU 拓撲與網路測試
-llm-d-skills|llm-d-incubation/llm-d-skills|inc|tools|0|f||部署與壓測 llm-d 的 agent skills
-llm-d-demos|llm-d-incubation/llm-d-demos|inc|tools|0|f||互動展示、展場應用與免叢集模擬
-llm-d|llm-d/llm-d|org|proj|0|f||主 repo：指南、recipes、架構文件、API 參考與提案
-llm-d.github.io|llm-d/llm-d.github.io|org|proj|0|f||llm-d.ai 網站（Docusaurus）
-llm-d-infra|llm-d/llm-d-infra|org|proj|0|f||各 repo 共用的 CI 與基礎設施
-llm-d-ci|llm-d-incubation/llm-d-ci|inc|proj|0|f||incubation 的 CI 工具
-llm-d-go-template|llm-d/llm-d-go-template|org|proj|0|f||新 Go 元件的 repo 範本
-llm-d-python-template|llm-d/llm-d-python-template|org|proj|0|f||新 Python 元件的 repo 範本
+llm-d-batch-gateway|llm-d/llm-d-batch-gateway|core|entry|feature|full||OpenAI 相容的 Batch API（/v1/files、/v1/batches），把離線工作排程送進 gateway
+llm-d-async|llm-d/llm-d-async|core|entry|feature|full||從 Redis 或 Pub/Sub 佇列取出請求，趁閒置容量送進 gateway，可重試
+agentic-api|vllm-project/agentic-api|third-party|entry|feature|shallow||有狀態的 /v1/responses 服務（Rust、PostgreSQL），保存對話與工具呼叫
+litellm|BerriAI/litellm|third-party|entry|feature|shallow||多供應商 LLM 代理：一個 OpenAI 相容入口同時接 llm-d 與外部 API
+substrate|agent-substrate/substrate|third-party|entry|none|shallow||Agent Substrate：大量有狀態 agent 沙箱的執行平台，以 llm-d 為推論後端
+substrate-gke|ai-on-gke/substrate-gke|third-party|entry|none|shallow||Agent Substrate 的 GKE 部署
+verl|volcengine/verl|third-party|entry|none|shallow||RL 後訓練框架；rl 指南以 llm-d 承接 rollout 生成
+llm-d-rl|llm-d-incubation/llm-d-rl|incubation|entry|none|full||RL 框架（veRL、OpenRLHF、NeMo-RL 等）共用的 rollout 基礎設施
+gateway-api|kubernetes-sigs/gateway-api|third-party|gateway|every-request|shallow||Gateway、HTTPRoute 等 CRD；HTTPRoute 的 backendRef 指向 InferencePool
+envoy|envoyproxy/envoy|third-party|gateway|every-request|shallow||資料面代理：ext_proc filter 詢問 EPP；standalone 模式的預設 proxy
+istio|istio/istio|third-party|gateway|every-request|shallow||Gateway 實作；控制面替 Envoy 設定通往 EPP 的 ext_proc
+agentgateway|agentgateway/agentgateway|third-party|gateway|every-request|shallow||Rust 寫的 Gateway 實作，也能取代 Envoy 當 standalone proxy
+envoy-gateway|envoyproxy/gateway|third-party|gateway|every-request|shallow||Envoy Gateway，Envoy AI Gateway 的底座
+envoy-ai-gateway|envoyproxy/ai-gateway|third-party|gateway|every-request|shallow||Envoy AI Gateway：支援 InferencePool 的 Gateway 實作
+nginx-gateway-fabric|nginx/nginx-gateway-fabric|third-party|gateway|every-request|shallow||以 NGINX 為資料面的 Gateway 實作
+kgateway|kgateway-dev/kgateway|third-party|gateway|none|shallow|deprecated|llm-d 已棄用這個 Gateway 選項，下一版移除，建議改用 agentgateway
+llm-d-inference-payload-processor|llm-d/llm-d-inference-payload-processor|organization|gateway|feature|full||IPP：讀 body 的 ext_proc，依 model 名稱選 pool，撐起多模型入口
+inference-payload-processor-rs|llm-d-incubation/inference-payload-processor-rs|incubation|gateway|none|full||IPP 的 Rust 實作，早期階段
+secure-inference|llm-d-incubation/secure-inference|incubation|gateway|none|full||ext-authz 服務：JWT 驗證加 OPA 屬性式存取控制，擋在 InferencePool 前
+llm-d-router|llm-d/llm-d-router|core|router|every-request|full||EPP、flow control、排程 plugin、P/D sidecar、Coordinator、KV 索引器
+gateway-api-inference-extension|kubernetes-sigs/gateway-api-inference-extension|third-party|router|every-request|full||InferencePool CRD 與 Endpoint Picker Protocol（Kubernetes SIG 專案）
+llm-d-latency-predictor|llm-d/llm-d-latency-predictor|core|router|feature|full||EPP Pod 內的 XGBoost 訓練與預測 sidecar，供預測式排程
+llm-d-semantic-classifier|llm-d-incubation/llm-d-semantic-classifier|ecosystem|router|none|full||Rust 服務：替請求做語意分類（目前是 prompt 複雜度），供路由參考
+llm-d-routing-sidecar|llm-d/llm-d-routing-sidecar|core|router|none|full|deprecated|舊的 P/D sidecar；程式碼已在 llm-d-router 的 cmd/pd-sidecar
+coordinator|llm-d-incubation/coordinator|incubation|router|none|full|deprecated|E/P/D 多階段協調器；已併入 llm-d-router 的 cmd/coordinator
+py-inference-scheduler|llm-d-incubation/py-inference-scheduler|incubation|router|none|full||Python 版排程器，聚焦 RL 取樣的排程改進
+vllm|vllm-project/vllm|third-party|engine|every-request|shallow||預設引擎：APC、KV 事件、NixlConnector、OffloadingConnector
+sglang|sgl-project/sglang|third-party|engine|every-request|shallow||另一個主流引擎；多數指南附 SGLang 版本
+TensorRT-LLM|NVIDIA/TensorRT-LLM|third-party|engine|none|shallow||NVIDIA 的推論引擎（trtllm-serve）
+tpu-inference|vllm-project/tpu-inference|third-party|engine|none|shallow||vLLM 的 TPU 後端（JAX）
+vllm-torchtpu|vllm-project/vllm-torchtpu|third-party|engine|none|shallow||vLLM 經 torch_tpu 在 TPU 上執行
+torch_tpu|google-pytorch/torch_tpu|third-party|engine|none|shallow||PyTorch 的 TPU 後端，不經 JAX
+sglang-jax|sgl-project/sglang-jax|third-party|engine|none|shallow||以 JAX 實作、為 TPU 最佳化的 SGLang
+sglang-torchtpu|sgl-project/sglang-torchtpu|third-party|engine|none|shallow||SGLang 經 torch_tpu 與 Pallas kernel 跑在 TPU
+tpu-recipes|AI-Hypercomputer/tpu-recipes|third-party|engine|none|shallow||Google 的 TPU 推論部署範例（不經 llm-d）
+vllm-omni|vllm-project/vllm-omni|third-party|engine|none|shallow||vLLM 的全模態擴充；omni-serving 指南使用
+llm-d-api-extensions|llm-d/llm-d-api-extensions|organization|engine|none|full||vLLM endpoint plugin：回報啟動參數、硬體與 KV 容量給路由
+nixl|ai-dynamo/nixl|third-party|key-value|feature|shallow||點對點 KV 傳輸程式庫；P/D 與 P2P 共享都靠它
+ucx|openucx/ucx|third-party|key-value|feature|shallow||NIXL 的預設傳輸後端（RDMA、TCP）
+uccl|uccl-project/uccl|third-party|key-value|none|shallow||GPU 通訊程式庫：可當 NIXL 後端，也做 EP 與權重傳輸
+Mooncake|kvcache-ai/Mooncake|third-party|key-value|feature|shallow||MooncakeConnector 做 P/D KV 傳輸；mooncake-store 當分層快取後端
+LMCache|LMCache/LMCache|third-party|key-value|feature|shallow||分層 prefix cache 的卸載實作之一（lmcache-connector）
+DeepEP|deepseek-ai/DeepEP|third-party|key-value|feature|shallow||Wide-EP 在 NVIDIA 上的 all-to-all（dispatch、combine）kernel
+mori|ROCm/mori|third-party|key-value|feature|shallow||AMD 的 MoRI-EP（all-to-all）與 MoRI-IO（KV 傳輸）
+oneCCL|uxlfoundation/oneCCL|third-party|key-value|none|shallow||Intel 的集合通訊程式庫；XPU 上 TP 大於 1 時使用
+llm-d-kv-cache|llm-d/llm-d-kv-cache|core|key-value|none|full||剩 fs connector（已被 vLLM 內建取代）與 PVC Evictor；索引器已搬到 router
+kv-cache-evictor|llm-d-incubation/kv-cache-evictor|incubation|key-value|none|full||分層卸載用的獨立 KV 淘汰後端（目前支援檔案系統）
+kubernetes|kubernetes/kubernetes|third-party|orchestration|none|shallow||Kubernetes 本體；Gateway API、CRD、DRA 都建在它上面
+lws|kubernetes-sigs/lws|third-party|orchestration|none|shallow||LeaderWorkerSet 與 DisaggregatedSet：多節點與 P/D 的工作負載 API
+kueue|kubernetes-sigs/kueue|third-party|orchestration|none|shallow||工作佇列與拓撲感知排程，用於多主機推論與 TPU 切片
+llm-d-fast-model-actuation|llm-d-incubation/llm-d-fast-model-actuation|incubation|orchestration|none|full||launcher 與 vLLM sleep/wake 的 controller，快速切換模型
+modelexpress|ai-dynamo/modelexpress|third-party|orchestration|none|shallow||模型權重的 P2P 傳輸與快取，縮短冷啟動
+weight-propagation-interface|llm-d-incubation/weight-propagation-interface|incubation|orchestration|none|full||WPI：把模型權重當一等資源，在加速器之間零拷貝搬移
+llm-d-resiliency-operator|llm-d-incubation/llm-d-resiliency-operator|incubation|orchestration|none|full||多節點引擎有成員故障時就地剔除、重置再補回
+llm-d-rl-time-slicing|llm-d-incubation/llm-d-rl-time-slicing|incubation|orchestration|none|full||RL 工作負載的加速器分時：snapshot agent 與 timeslice orchestrator
+k8s-aibom|GoogleCloudPlatform/k8s-aibom|third-party|orchestration|none|shallow||為實際在跑的模型與 runtime 產生 CycloneDX ML-BOM
+llm-d-infra-providers|llm-d-incubation/llm-d-infra-providers|incubation|orchestration|none|full||社群維護的叢集準備工具與一致性規範
+llm-d-infra-incubation|llm-d-incubation/llm-d-infra|incubation|orchestration|none|full||早期的 gateway Helm charts 與部署工具
+llm-d-modelservice|llm-d-incubation/llm-d-modelservice|incubation|orchestration|none|full|deprecated|部署模型的 Helm chart；已被指南的 kustomize 與 DisaggregatedSet 取代
+llm-d-model-service|llm-d/llm-d-model-service|organization|orchestration|none|full|deprecated|ModelService 的早期版本，2025-07 之後沒有更新
+llm-d-deployer|llm-d/llm-d-deployer|organization|orchestration|none|full|deprecated|早期的 llm-d Helm charts，已封存
+gpu-operator|NVIDIA/gpu-operator|third-party|devices|none|shallow||在節點上裝好 NVIDIA 驅動、container toolkit 與 device plugin
+k8s-device-plugin|NVIDIA/k8s-device-plugin|third-party|devices|none|shallow||把 nvidia.com/gpu 資源回報給 kubelet
+k8s-dra-driver-gpu|NVIDIA/k8s-dra-driver-gpu|third-party|devices|none|shallow||NVIDIA GPU 的 DRA 驅動
+network-operator|Mellanox/network-operator|third-party|devices|none|shallow||NVIDIA 網路 operator：RDMA、SR-IOV 等網路堆疊
+intel-resource-drivers-for-kubernetes|intel/intel-resource-drivers-for-kubernetes|third-party|devices|none|shallow||Intel GPU 與 Gaudi 的 DRA 驅動
+intel-network-operator|intel/network-operator|third-party|devices|none|shallow||Intel 加速器的網路設定 operator
+k8s-hcu-device-plugin|hygon-ai/k8s-hcu-device-plugin|third-party|devices|none|shallow||海光 HCU 的 device plugin
+dranet|kubernetes-sigs/dranet|third-party|devices|none|shallow||以 DRA 把 RDMA 網卡分配給 Pod
+rook|rook/rook|third-party|devices|none|shallow||Rook-Ceph：用 GPU 節點的 NVMe 組成 CephFS，給 KV 卸載用
+keda|kedacore/keda|third-party|observability|none|shallow||自動擴縮引擎：ScaledObject 讀 Prometheus 指標驅動 HPA
+llm-d-workload-variant-autoscaler|llm-d/llm-d-autoscaling|core|observability|none|shallow||已改名 llm-d-autoscaling：KEDA 範本、評估平台、scaling-advisor；WVA 凍結在 legacy/
+llm-d-scaling-manager|llm-d-incubation/llm-d-scaling-manager|incubation|observability|none|full||依各模型實測的容量決定副本數，在 GPU 配額下分配
+ig-wva|llm-d-incubation/ig-wva|incubation|observability|none|full||早期 WVA：以 ILP 計算成本最低的異質加速器配置
+prometheus|prometheus/prometheus|third-party|observability|none|shallow||指標儲存與查詢；KEDA 從這裡讀 EPP 與 vLLM 指標
+prometheus-operator|prometheus-operator/prometheus-operator|third-party|observability|none|shallow||以 ServiceMonitor、PodMonitor 管理抓取設定
+kube-state-metrics|kubernetes/kube-state-metrics|third-party|observability|none|shallow||Kubernetes 物件狀態指標
+node_exporter|prometheus/node_exporter|third-party|observability|none|shallow||節點層級指標
+dcgm-exporter|NVIDIA/dcgm-exporter|third-party|observability|none|shallow||NVIDIA GPU 的使用率、記憶體與功耗指標
+opentelemetry-collector-contrib|open-telemetry/opentelemetry-collector-contrib|third-party|observability|none|shallow||分散式追蹤的收集器
+opencost|opencost/opencost|third-party|observability|none|shallow||依資源用量估算成本
+llm-d-inference-cost|llm-d-incubation/llm-d-inference-cost|ecosystem|observability|none|full||名冊上的推論成本分析元件；repo 目前只有 LICENSE
+llm-d-planner|llm-d-incubation/llm-d-planner|ecosystem|tools|none|full||從業務需求推算規格、估算，到產生部署
+llm-d-benchmark|llm-d/llm-d-benchmark|ecosystem|tools|none|full||官方 benchmark 框架，可換用 inference-perf 等負載產生器
+llm-d-inference-sim|llm-d/llm-d-inference-sim|ecosystem|tools|none|full||不需要 GPU 的 vLLM 模擬器，用來測路由與排程
+llm-d-prism|llm-d/llm-d-prism|ecosystem|tools|none|full||分散式推論的效能分析
+hermes|llm-d-incubation/hermes|ecosystem|tools|none|full||掃描叢集的 RDMA 與 GPU 拓撲，挑節點對做互連測試
+inference-perf|kubernetes-sigs/inference-perf|third-party|tools|none|shallow||Kubernetes SIG 的負載產生器，llm-d-benchmark 的主要 harness
+aiperf|ai-dynamo/aiperf|third-party|tools|none|shallow||NVIDIA 的推論壓測工具
+inference-sim|inference-sim/inference-sim|third-party|tools|none|shallow||BLIS 模擬器：不跑 GPU 就預測吞吐與延遲
+llm-d-perf-simulator|llm-d-incubation/llm-d-perf-simulator|incubation|tools|none|full||BLIS 的入口頁：儀表板、預測方法與論文
+llm-d-validate|llm-d-incubation/llm-d-validate|incubation|tools|none|full||llmdv：驗證已部署的 gateway、router、引擎是否照 API 行事
+llm-d-lens|llm-d-incubation/llm-d-lens|incubation|tools|none|full||部署、壓測與監控的一站式控制台
+llm-d-pd-utils|llm-d/llm-d-pd-utils|organization|tools|none|full||Claude Code skills：啟動前檢查、GPU 拓撲與網路測試
+llm-d-skills|llm-d-incubation/llm-d-skills|incubation|tools|none|full||部署與壓測 llm-d 的 agent skills
+llm-d-demos|llm-d-incubation/llm-d-demos|incubation|tools|none|full||互動展示、展場應用與免叢集模擬
+llm-d|llm-d/llm-d|organization|project|none|full||主 repo：指南、recipes、架構文件、API 參考與提案
+llm-d.github.io|llm-d/llm-d.github.io|organization|project|none|full||llm-d.ai 網站（Docusaurus）
+llm-d-infra|llm-d/llm-d-infra|organization|project|none|full||各 repo 共用的 CI 與基礎設施
+llm-d-ci|llm-d-incubation/llm-d-ci|incubation|project|none|full||incubation 的 CI 工具
+llm-d-go-template|llm-d/llm-d-go-template|organization|project|none|full||新 Go 元件的 repo 範本
+llm-d-python-template|llm-d/llm-d-python-template|organization|project|none|full||新 Python 元件的 repo 範本

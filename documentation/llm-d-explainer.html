@@ -15,11 +15,11 @@
    COLOUR white paper, ink #14110f, ultramarine #1d2bd8 for the request path, brick for KV-cache data, cool grey for control; night #0d0e18
    TYPE Spectral + Noto Serif TC headings, Inter + Noto Sans TC text
    LAYOUT laptop: title and lede, figure 1 full width, then a 700px column with 260px margin notes; phone: one column, notes under each step */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf4);--mute:light-dark(#5a5e6c,#a2a5b9);--rule:light-dark(#d8dbe3,#2a2d43);--panel:light-dark(#f3f4f8,#15172b);--tint:light-dark(#eceefe,#1a1e45);--tint2:light-dark(#dde1fd,#232a66);--blue:light-dark(#1d2bd8,#8e99ff);--kv:light-dark(#c8371e,#ff8c69)}
+:root{color-scheme:light dark;--background:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf4);--muted:light-dark(#5a5e6c,#a2a5b9);--rule:light-dark(#d8dbe3,#2a2d43);--panel:light-dark(#f3f4f8,#15172b);--tint:light-dark(#eceefe,#1a1e45);--tint2:light-dark(#dde1fd,#232a66);--blue:light-dark(#1d2bd8,#8e99ff);--key-value:light-dark(#c8371e,#ff8c69)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--background);color:var(--ink);font:16.5px/1.75 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:Spectral,"Noto Serif TC","Songti TC",serif;font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.08;max-width:15em;margin-bottom:18px}
 h2{font-size:clamp(24px,3vw,31px);line-height:1.2;margin-bottom:16px;max-width:24em}
@@ -36,189 +36,189 @@ pre{font:13.5px/1.6 ui-monospace,"Cascadia Mono",Consolas,monospace;background:v
 header.wrap{padding-block:clamp(28px,4vw,52px) 6px}
 .row{display:grid;grid-template-columns:minmax(0,700px) minmax(0,260px);gap:6px 44px;align-items:start}
 .lede{font-size:18px;line-height:1.75}
-.note{font-size:14px;line-height:1.55;color:var(--mute);border-left:2px solid var(--rule);padding:2px 0 2px 12px;margin:0 0 14px}
+.note{font-size:14px;line-height:1.55;color:var(--muted);border-left:2px solid var(--rule);padding:2px 0 2px 12px;margin:0 0 14px}
 .note a{display:block;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;text-decoration:none;margin-top:4px}
 .note a:first-child{margin-top:0}
 .note a:hover{text-decoration:underline}
-nav.toc{border-block:1px solid var(--rule);background:var(--bg)}
-.toc .wrap{display:flex;gap:0 20px;overflow-x:auto;white-space:nowrap}
-.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;min-height:44px;display:flex;align-items:center}
-.toc a:hover{color:var(--blue)}
-@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.table-of-contents{border-block:1px solid var(--rule);background:var(--background)}
+.table-of-contents .wrap{display:flex;gap:0 20px;overflow-x:auto;white-space:nowrap}
+.table-of-contents a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;min-height:44px;display:flex;align-items:center}
+.table-of-contents a:hover{color:var(--blue)}
+@media(min-width:900px){nav.table-of-contents{position:sticky;top:0;z-index:5}}
 section{padding-block:clamp(30px,4.5vw,60px);border-top:1px solid var(--rule)}
 section.hero{border:0;padding-top:12px}
 figure{margin:6px 0 22px}
-figcaption{font-size:14px;line-height:1.6;color:var(--mute);margin-top:10px;max-width:780px}
+figcaption{font-size:14px;line-height:1.6;color:var(--muted);margin-top:10px;max-width:780px}
 figcaption b{color:var(--ink);font-weight:600}
-.fig{position:relative;min-height:340px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figure-canvas{position:relative;min-height:340px}
+.figure-canvas>svg{position:absolute;inset:0;width:100%;height:100%}
 .scroll{overflow-x:auto}
-svg.seq{display:block;width:100%;height:auto}
-.dg{font:13px Inter,"Noto Sans TC",sans-serif}
-.dg text{fill:var(--ink)}
-.dg .lbl{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.dg .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
-.dg .pick{stroke:var(--blue);stroke-width:2.5}
-.dg .pool{fill:var(--panel);stroke:var(--rule)}
-.dg .st{fill:var(--tint)}
-.dg .t-b{font-weight:600}
-.dg .t-m{fill:var(--mute)}
-.dg .t-s{fill:var(--mute);font-size:12px}
-.dg .t-blue{fill:var(--blue)}
-.dg .t-kv{fill:var(--kv)}
-.dg .mono{font:12px ui-monospace,Consolas,monospace}
-.dg .ln{fill:none;stroke-width:1.6}
-.dg .lb{stroke:var(--blue)}
-.dg .lr{stroke:var(--blue);stroke-dasharray:6 4}
-.dg .lk{stroke:var(--kv);stroke-dasharray:5 4;stroke-width:2}
-.dg .lg{stroke:var(--mute);stroke-dasharray:2 4}
-.dg .life{stroke:var(--rule);stroke-dasharray:4 4;stroke-width:1}
-.dg .hit{fill:var(--kv)}
-.dg .miss{fill:none;stroke:var(--mute)}
-.dg .tok{fill:var(--blue)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--mute);margin-top:10px}
+svg.sequence-diagram{display:block;width:100%;height:auto}
+.diagram{font:13px Inter,"Noto Sans TC",sans-serif}
+.diagram text{fill:var(--ink)}
+.diagram .label{paint-order:stroke;stroke:var(--background);stroke-width:4px;stroke-linejoin:round}
+.diagram .box{fill:var(--background);stroke:var(--ink);stroke-width:1.2}
+.diagram .pick{stroke:var(--blue);stroke-width:2.5}
+.diagram .pool{fill:var(--panel);stroke:var(--rule)}
+.diagram .stage-box{fill:var(--tint)}
+.diagram .text-bold{font-weight:600}
+.diagram .text-muted{fill:var(--muted)}
+.diagram .text-small{fill:var(--muted);font-size:12px}
+.diagram .text-blue{fill:var(--blue)}
+.diagram .text-key-value{fill:var(--key-value)}
+.diagram .monospace{font:12px ui-monospace,Consolas,monospace}
+.diagram .line{fill:none;stroke-width:1.6}
+.diagram .line-request{stroke:var(--blue)}
+.diagram .line-response{stroke:var(--blue);stroke-dasharray:6 4}
+.diagram .line-key-value{stroke:var(--key-value);stroke-dasharray:5 4;stroke-width:2}
+.diagram .line-feedback{stroke:var(--muted);stroke-dasharray:2 4}
+.diagram .lifeline{stroke:var(--rule);stroke-dasharray:4 4;stroke-width:1}
+.diagram .hit{fill:var(--key-value)}
+.diagram .miss{fill:none;stroke:var(--muted)}
+.diagram .token{fill:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--muted);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend span::before{content:"";width:26px;border-top:2px solid var(--blue)}
-.legend .k-r::before{border-top-style:dashed}
-.legend .k-kv::before{border-top:2px dashed var(--kv)}
-.legend .k-g::before{border-top:2px dotted var(--mute)}
-.legend .k-sq::before{width:11px;height:11px;border:0;border-radius:2px;background:var(--kv)}
+.legend .legend-response::before{border-top-style:dashed}
+.legend .legend-key-value::before{border-top:2px dashed var(--key-value)}
+.legend .legend-feedback::before{border-top:2px dotted var(--muted)}
+.legend .legend-cached-block::before{width:11px;height:11px;border:0;border-radius:2px;background:var(--key-value)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 30px;margin-top:30px}
 .trio div{border-top:2px solid var(--ink);padding-top:10px}
 .trio h3{margin:0 0 6px}
 .trio p{font-size:15.5px;line-height:1.7;margin:0}
-ol.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s}
-ol.steps>li{counter-increment:s;margin:0;padding-top:14px;border-top:1px solid var(--rule)}
-ol.steps>li>div::before{content:counter(s);font:600 16px/1 Inter,sans-serif;color:var(--blue);display:inline-block;min-width:1.7em}
+ol.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:step}
+ol.steps>li{counter-increment:step;margin:0;padding-top:14px;border-top:1px solid var(--rule)}
+ol.steps>li>div::before{content:counter(step);font:600 16px/1 Inter,sans-serif;color:var(--blue);display:inline-block;min-width:1.7em}
 ol.steps b{font-weight:600}
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:10px;overflow:hidden;margin:8px 0 22px;border:1px solid var(--rule)}
 .zone{padding:18px 20px 8px}
 .zone:nth-child(1){background:var(--tint)}
 .zone:nth-child(2){background:var(--tint2)}
 .zone:nth-child(3){background:var(--panel)}
-.zone>small{display:block;color:var(--mute);font-size:13.5px;margin-bottom:12px}
-.sta{list-style:none;padding:0;margin:0}
-.sta li{position:relative;padding:0 0 14px 24px;margin:0;font-size:15px;line-height:1.55}
-.sta li::before{content:"";position:absolute;left:3px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
-.sta li::after{content:"";position:absolute;left:7px;top:19px;bottom:-1px;border-left:2px solid var(--blue)}
-.sta li:last-child::after{display:none}
-.sta b{display:block;font-weight:600}
-.sta i{display:block;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere}
-.codeh{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--rule);border-bottom:0;border-radius:8px 8px 0 0;padding:0 0 0 14px;font:13px ui-monospace,Consolas,monospace;color:var(--mute)}
+.zone>small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:12px}
+.stations{list-style:none;padding:0;margin:0}
+.stations li{position:relative;padding:0 0 14px 24px;margin:0;font-size:15px;line-height:1.55}
+.stations li::before{content:"";position:absolute;left:3px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.stations li::after{content:"";position:absolute;left:7px;top:19px;bottom:-1px;border-left:2px solid var(--blue)}
+.stations li:last-child::after{display:none}
+.stations b{display:block;font-weight:600}
+.stations i{display:block;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.code-header{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--rule);border-bottom:0;border-radius:8px 8px 0 0;padding:0 0 0 14px;font:13px ui-monospace,Consolas,monospace;color:var(--muted)}
 .code{margin:8px 0 20px}
-button{font:600 14px Inter,"Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border:0;border-left:1px solid var(--rule);background:var(--bg);color:var(--blue);border-radius:0 8px 0 0;cursor:pointer}
+button{font:600 14px Inter,"Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border:0;border-left:1px solid var(--rule);background:var(--background);color:var(--blue);border-radius:0 8px 0 0;cursor:pointer}
 button:hover{background:var(--panel)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+th{font-weight:600;font-size:14px;color:var(--muted);border-bottom:1.5px solid var(--ink)}
 td:first-child{font-weight:600}
-.num{min-width:660px}
-.num td,.num th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.num td:first-child,.num th:first-child{text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:14px}
-.num tr.win td{background:var(--tint)}
+.numeric-table{min-width:660px}
+.numeric-table td,.numeric-table th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.numeric-table td:first-child,.numeric-table th:first-child{text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.numeric-table tr.winner td{background:var(--tint)}
 .bar{display:inline-block;width:72px;height:8px;background:var(--panel);margin-right:10px;vertical-align:middle;border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--mute)}
-tr.win .bar i{background:var(--blue)}
+.bar i{display:block;height:100%;background:var(--muted)}
+tr.winner .bar i{background:var(--blue)}
 .strip{display:grid;gap:6px;margin:6px 0 10px;max-width:660px}
-.sr{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14px}
-.sr .ip{font:13px ui-monospace,Consolas,monospace}
-.sr.win .ip{color:var(--blue);font-weight:600}
-.sr .n{text-align:right;font-variant-numeric:tabular-nums}
+.strip-row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14px}
+.strip-row .ip-address{font:13px ui-monospace,Consolas,monospace}
+.strip-row.winner .ip-address{color:var(--blue);font-weight:600}
+.strip-row .count{text-align:right;font-variant-numeric:tabular-nums}
 .cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .cells i{height:22px;border:1px solid var(--rule);border-radius:3px;font-style:normal}
-.cells i.on{background:var(--kv);border-color:var(--kv)}
-.sr.hd .cells i{border:0;height:auto;font-size:13px;color:var(--mute);text-align:center}
-.fc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:8px 0 6px}
-.fcq{padding:12px 18px}
-.brow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--rule)}
-.brow:last-child{border:0}
-.brow b{display:block;font-size:15px}
-.brow small{color:var(--mute);font-size:13px}
+.cells i.on{background:var(--key-value);border-color:var(--key-value)}
+.strip-row.header .cells i{border:0;height:auto;font-size:13px;color:var(--muted);text-align:center}
+.flow-control{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:8px 0 6px}
+.flow-control-queues{padding:12px 18px}
+.priority-band{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.priority-band:last-child{border:0}
+.priority-band b{display:block;font-size:15px}
+.priority-band small{color:var(--muted);font-size:13px}
 .flows{display:flex;flex-wrap:wrap;gap:8px}
-.flow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:6px;padding:4px 9px;font-size:13.5px;background:var(--bg)}
-.flow i{display:inline-block;height:12px;width:calc(var(--n) * 14px - 4px);background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 14px)}
-.shed .flow i{background:repeating-linear-gradient(90deg,var(--mute) 0 10px,transparent 10px 14px)}
-.fcd{padding:16px 18px;background:var(--tint)}
-.fcd ol{font-size:15px;margin:8px 0 12px}
-.gate{border:1.5px solid var(--blue);border-radius:8px;padding:8px 12px;font-size:14.5px;background:var(--bg)}
-.gate small{display:block;color:var(--mute);font-size:13px}
+.flow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:6px;padding:4px 9px;font-size:13.5px;background:var(--background)}
+.flow i{display:inline-block;height:12px;width:calc(var(--count) * 14px - 4px);background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 14px)}
+.shed .flow i{background:repeating-linear-gradient(90deg,var(--muted) 0 10px,transparent 10px 14px)}
+.flow-control-dispatch{padding:16px 18px;background:var(--tint)}
+.flow-control-dispatch ol{font-size:15px;margin:8px 0 12px}
+.gate{border:1.5px solid var(--blue);border-radius:8px;padding:8px 12px;font-size:14.5px;background:var(--background)}
+.gate small{display:block;color:var(--muted);font-size:13px}
 .tiers{display:grid;gap:10px;margin:8px 0 22px}
 .tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 20px;align-items:center}
-.tier>span{display:flex;align-items:center;min-height:46px;padding:4px 14px;border-radius:6px;font-weight:600;width:var(--w)}
+.tier>span{display:flex;align-items:center;min-height:46px;padding:4px 14px;border-radius:6px;font-weight:600;width:var(--width)}
 .tier p{margin:0;font-size:15px;line-height:1.6}
-.t1>span{background:var(--blue);color:var(--bg)}
-.t2>span{background:var(--tint2)}
-.t3>span{background:var(--tint)}
-.t4>span{border:2px dashed var(--kv)}
+.tier-1>span{background:var(--blue);color:var(--background)}
+.tier-2>span{background:var(--tint2)}
+.tier-3>span{background:var(--tint)}
+.tier-4>span{border:2px dashed var(--key-value)}
 .wide{margin:8px 0 22px}
 .wide td{font-size:15px}
 dl.drop{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;font-size:15px;margin:0 0 14px}
 dl.drop dt{font:13.5px/1.75 ui-monospace,Consolas,monospace}
 dl.drop dd{margin:0}
-footer{border-top:1px solid var(--rule);padding-block:24px 40px;font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);padding-block:24px 40px;font-size:14px;color:var(--muted)}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.zones{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.trio,.fc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.4em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.4em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}.tier{grid-template-columns:minmax(0,1fr)}.tier>span{width:100%}.brow{grid-template-columns:minmax(0,1fr)}dl.drop{grid-template-columns:minmax(0,1fr)}dl.drop dd{margin-bottom:6px}.sr{grid-template-columns:5.6em minmax(0,1fr) 2.8em;gap:8px}}
+@media(max-width:760px){.trio,.flow-control{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.4em;text-align:start}.stack td::before{content:attr(data-label);float:inline-start;width:6em;margin-inline-start:-6.4em;white-space:normal;color:var(--muted);font-weight:400;font-size:13px}.stack td:empty{display:none}.tier{grid-template-columns:minmax(0,1fr)}.tier>span{width:100%}.priority-band{grid-template-columns:minmax(0,1fr)}dl.drop{grid-template-columns:minmax(0,1fr)}dl.drop dd{margin-bottom:6px}.strip-row{grid-template-columns:5.6em minmax(0,1fr) 2.8em;gap:8px}}
 .atlas{border-top:1.5px solid var(--ink);margin:10px 0 8px}
-.agrp{font-size:14px;color:var(--mute);padding:14px 0 6px}
-.lay{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 22px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.lh{border-left:4px solid var(--rule);padding-left:12px}
-.lay.on .lh{border-left-color:var(--blue)}
-.lh b{display:block;font-size:15.5px;line-height:1.4}
-.lh small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5;margin-top:2px}
+.atlas-group{font-size:14px;color:var(--muted);padding:14px 0 6px}
+.layer{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 22px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.layer-heading{border-left:4px solid var(--rule);padding-left:12px}
+.layer.on .layer-heading{border-left-color:var(--blue)}
+.layer-heading b{display:block;font-size:15.5px;line-height:1.4}
+.layer-heading small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:2px 10px;border-radius:5px;border:1px solid transparent;background:var(--panel);color:var(--ink);font:13px/1.3 ui-monospace,"Cascadia Mono",Consolas,monospace;text-decoration:none;overflow-wrap:anywhere}
 .chip:hover{border-color:var(--ink)}
-.chip.c-core{background:var(--blue);color:var(--bg)}
-.chip.c-eco{background:var(--bg);border-color:var(--blue);color:var(--blue)}
-.chip.c-org{background:var(--tint)}
-.chip.c-inc{background:var(--bg);border:1px dashed var(--mute)}
-.chip.dep{text-decoration:line-through;opacity:.6}
-.chip.p1::before,.chip.p2::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.chip.p2::before{background:transparent;border:1.5px solid var(--blue)}
-.chip.c-core.p1::before{background:var(--bg)}
-.chip.c-core.p2::before{border-color:var(--bg)}
-.akey{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:var(--mute);margin:12px 0 4px}
-.akey .chip{pointer-events:none}
+.chip.chip-core{background:var(--blue);color:var(--background)}
+.chip.chip-ecosystem{background:var(--background);border-color:var(--blue);color:var(--blue)}
+.chip.chip-organization{background:var(--tint)}
+.chip.chip-incubation{background:var(--background);border:1px dashed var(--muted)}
+.chip.deprecated{text-decoration:line-through;opacity:.6}
+.chip.path-every-request::before,.chip.path-feature::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.chip.path-feature::before{background:transparent;border:1.5px solid var(--blue)}
+.chip.chip-core.path-every-request::before{background:var(--background)}
+.chip.chip-core.path-feature::before{border-color:var(--background)}
+.atlas-key{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:var(--muted);margin:12px 0 4px}
+.atlas-key .chip{pointer-events:none}
 .route{list-style:none;padding:0;margin:12px 0 22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px}
 .route>li{position:relative;margin:0;padding:22px 0 0;border-top:3px solid var(--blue)}
-.route>li::before{content:"";position:absolute;left:0;top:-9px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.route>li::before{content:"";position:absolute;left:0;top:-9px;width:15px;height:15px;border-radius:50%;background:var(--background);border:3px solid var(--blue)}
 .route b{display:block;font-size:16px}
-.route small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5;margin:2px 0 10px}
+.route small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin:2px 0 10px}
 .route .chips{flex-direction:column;align-items:flex-start}
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px;margin:10px 0 18px}
 .themes>div{border-top:2px solid var(--ink);padding-top:10px}
 .themes h3{margin:0 0 6px;font-size:17px}
 .themes p{font-size:15px;line-height:1.65;margin:0 0 10px}
-.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
-.flt button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:400}
-.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.flt input{font:16px Inter,"Noto Sans TC",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,20em)}
-.flt output{font-size:14px;color:var(--mute)}
-#repoTbl td:first-child code{background:none;padding:0;font-size:13.5px}
-#repoTbl td{font-size:14.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+.filters button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--background);color:var(--ink);font-weight:400}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--background);border-color:var(--ink)}
+.filters input{font:16px Inter,"Noto Sans TC",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--muted);border-radius:8px;background:var(--background);color:var(--ink);width:min(100%,20em)}
+.filters output{font-size:14px;color:var(--muted)}
+#repository-table td:first-child code{background:none;padding:0;font-size:13.5px}
+#repository-table td{font-size:14.5px}
 tr[hidden]{display:none!important}
-tr.hl td{background:var(--tint)}
+tr.highlighted td{background:var(--tint)}
 
-.mx th,.mx td{text-align:center;padding:8px 6px;font-size:14px}
-.mx th:first-child,.mx td:first-child{text-align:left}
-.mx thead th{vertical-align:bottom;line-height:1.3}
-.mx td.y::after{content:"●";color:var(--blue)}
-.mx td.o::after{content:"○";color:var(--blue)}
-.mx td small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+.matrix th,.matrix td{text-align:center;padding:8px 6px;font-size:14px}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix thead th{vertical-align:bottom;line-height:1.3}
+.matrix td.used::after{content:"●";color:var(--blue)}
+.matrix td.partially-used::after{content:"○";color:var(--blue)}
+.matrix td small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
 @media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}}
-@media(max-width:760px){.lay{grid-template-columns:minmax(0,1fr)}.themes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.layer{grid-template-columns:minmax(0,1fr)}.themes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.route .chips{flex-direction:row}}
-.mx{min-width:980px}
-.mx td small{display:block;color:var(--mute);font-weight:400;font-size:12.5px;line-height:1.4;margin-top:2px}
-.mx td.t{text-align:left;font-size:13.5px;line-height:1.45}
-.mx tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;border-bottom:1px solid var(--rule)}
-#hw td.hn{white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;border-bottom:1px solid var(--rule)}
-.mx thead th:nth-child(2),.mx thead th:nth-child(3),.mx thead th:nth-child(10),.mx thead th:nth-child(11){text-align:left}
-.nw{white-space:nowrap}
+.matrix{min-width:980px}
+.matrix td small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;line-height:1.4;margin-top:2px}
+.matrix td.text-cell{text-align:left;font-size:13.5px;line-height:1.45}
+.matrix tr.group-heading th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;border-bottom:1px solid var(--rule)}
+#hardware td.guide-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.group-heading th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;border-bottom:1px solid var(--rule)}
+.matrix thead th:nth-child(2),.matrix thead th:nth-child(3),.matrix thead th:nth-child(10),.matrix thead th:nth-child(11){text-align:left}
+.no-wrap{white-space:nowrap}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const cell of document.querySelectorAll('.stack td:not([data-label])')){let columnIndex=0,previous=cell;while(previous=previous.previousElementSibling)columnIndex+=previous.colSpan;cell.dataset.label=cell.closest('table').rows[0].cells[columnIndex]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="wrap">
@@ -231,9 +231,9 @@ tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;bord
 
 <section class="hero wrap" id="map">
 <figure>
-<div class="fig" id="hero"><svg class="dg" role="img" aria-label="llm-d 的資料路徑：Client 把請求送到 Proxy，Proxy 經 ext_proc 詢問 EPP，EPP 經過解析、准入、過濾、打分、挑選後回傳目的地，Proxy 直接把請求送到 InferencePool 裡選中的 vLLM Pod；Pod 以 /metrics 與 KV 事件回饋給 EPP。"></svg></div>
+<div class="figure-canvas" id="hero"><svg class="diagram" role="img" aria-label="llm-d 的資料路徑：Client 把請求送到 Proxy，Proxy 經 ext_proc 詢問 EPP，EPP 經過解析、准入、過濾、打分、挑選後回傳目的地，Proxy 直接把請求送到 InferencePool 裡選中的 vLLM Pod；Pod 以 /metrics 與 KV 事件回饋給 EPP。"></svg></div>
 <figcaption><b>圖 1　資料路徑與兩條回饋線。</b>Proxy 只搬運位元組，送去哪個 Pod 由 EPP 決定。EPP 的依據有兩個來源：每 50ms 從各 Pod 抓一次的 /metrics，以及 precise 模式下 vLLM 經 ZMQ 主動推送的 KV cache 事件。Pod 裡的十個方塊代表這個請求的 prompt blocks，橘紅色表示該 block 已在這個 Pod 快取。數據為示意，與下方的打分算例相同。</figcaption>
-<div class="legend"><span>請求</span><span class="k-r">串流回應</span><span class="k-kv">KV cache 事件與傳輸</span><span class="k-g">指標回饋</span><span class="k-sq">已快取的 prompt block</span></div>
+<div class="legend"><span>請求</span><span class="legend-response">串流回應</span><span class="legend-key-value">KV cache 事件與傳輸</span><span class="legend-feedback">指標回饋</span><span class="legend-cached-block">已快取的 prompt block</span></div>
 </figure>
 <div class="trio">
 <div><h3>Proxy：搬運</h3><p>Envoy、agentgateway、Istio、GKE Gateway、NGINX Gateway Fabric 都可以。它只做兩件事：把請求交給 EPP 過目（ext_proc），再照 EPP 回的 header 轉發。standalone 模式下 Envoy 以 sidecar 與 EPP 同 Pod；Gateway 模式則是 Gateway → HTTPRoute → InferencePool。</p></div>
@@ -242,17 +242,17 @@ tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;bord
 </div>
 </section>
 
-<nav class="toc" aria-label="章節"><div class="wrap"><a href="#stack">全景</a><a href="#contracts">介面</a><a href="#life">請求的一生</a><a href="#epp">EPP 內部</a><a href="#score">排程打分</a><a href="#flow">Flow control</a><a href="#prefix">Prefix 路由</a><a href="#pd">P/D 分離</a><a href="#kv">KV 分層</a><a href="#ops">擴縮與高可用</a><a href="#guides">指南組合</a><a href="#hw">硬體</a><a href="#features">功能總表</a><a href="#tools">工具鏈</a><a href="#incubation">孵化</a><a href="#repos">Repo 索引</a><a href="#read">讀碼路線</a></div></nav>
+<nav class="table-of-contents" aria-label="章節"><div class="wrap"><a href="#stack">全景</a><a href="#contracts">介面</a><a href="#lifecycle">請求的一生</a><a href="#endpoint-picker">EPP 內部</a><a href="#score">排程打分</a><a href="#flow">Flow control</a><a href="#prefix">Prefix 路由</a><a href="#prefill-decode-disaggregation">P/D 分離</a><a href="#key-value-cache">KV 分層</a><a href="#operations">擴縮與高可用</a><a href="#guides">指南組合</a><a href="#hardware">硬體</a><a href="#features">功能總表</a><a href="#tools">工具鏈</a><a href="#incubation">孵化</a><a href="#repositories">Repo 索引</a><a href="#read">讀碼路線</a></div></nav>
 
 <section class="wrap" id="stack">
-<h2>全景：一百多個 repo，請求路徑上只有一小段是 <span class="nw">llm-d</span> 寫的</h2>
+<h2>全景：一百多個 repo，請求路徑上只有一小段是 <span class="no-wrap">llm-d</span> 寫的</h2>
 <div class="row"><div>
 <p>llm-d 是用「元件在 API 邊界上相接」的方式組起來的。真正由 llm-d 維護、又在請求路徑上的，幾乎只有 <code>llm-d-router</code>；Gateway、引擎、KV 傳輸、編排都是上游專案，llm-d 負責把它們組成測過的組合，再補上規劃、驗證、量測的工具。下圖把本機 clone 的每一個 repo 放進它所在的層。</p>
 <p>顏色代表身分，依 <a href="https://github.com/llm-d/llm-d/blob/b6d85b7520912f47b371080c3fc16a6a6090217a/COMPONENTS.md">COMPONENTS.md</a> 的定義：<b>核心</b>在請求路徑上，跟著 llm-d 的發布節奏與語意化版本，不得破壞已發布的 API；<b>生態系</b>由專案維護但不在熱路徑上；<b>孵化</b>放在 llm-d-incubation，沒有穩定性承諾；<b>第三方</b>是 llm-d 組裝的上游專案。點任何一個名稱可以跳到下方索引看它的角色。</p>
 </div>
 <p class="note">名冊上的生態系元件有四個（planner、semantic-classifier、hermes、inference-cost）repo 仍放在 llm-d-incubation 組織，這裡依名冊算作生態系。</p>
 </div>
-<div class="akey"><span class="chip c-core">核心</span><span class="chip c-eco">生態系</span><span class="chip c-org">llm-d 組織的其他 repo</span><span class="chip c-inc">孵化</span><span class="chip">第三方</span><span class="chip c-tp dep">已棄用或併入</span><span class="chip p1">每個請求都經過</span><span class="chip p2">用到該功能才經過</span></div>
+<div class="atlas-key"><span class="chip chip-core">核心</span><span class="chip chip-ecosystem">生態系</span><span class="chip chip-organization">llm-d 組織的其他 repo</span><span class="chip chip-incubation">孵化</span><span class="chip">第三方</span><span class="chip chip-third-party deprecated">已棄用或併入</span><span class="chip path-every-request">每個請求都經過</span><span class="chip path-feature">用到該功能才經過</span></div>
 <div class="atlas" id="atlas"></div>
 <p class="note" id="atlasCount"></p>
 </section>
@@ -265,24 +265,24 @@ tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;bord
 <p class="note">「定義在」連到本機 clone 的同一個 commit。表中的 header 與指標名稱都是程式碼裡的實際字串。</p>
 </div>
 <div class="wide"><table class="stack"><thead><tr><th>邊界</th><th>協定</th><th>傳什麼</th><th>定義在</th></tr></thead><tbody>
-<tr class="gh"><th colspan="4">資料面：每個請求</th></tr>
-<tr><td>Client → Gateway</td><td>OpenAI 相容 HTTP（HTTP/1.1 或 h2c）</td><td>EPP 依路徑後綴挑 parser：chat/completions、completions、embeddings、responses、images、audio、videos 等；另有 Anthropic messages、vLLM generate 與 SGLang、Vertex AI 的 parser。從 body 取出 model、stream、prompt 與 max tokens。</td><td><a data-s="r:pkg/epp/framework/plugins/requesthandling/parsers/openai/openai.go#L127">parsers/openai/openai.go:127</a></td></tr>
-<tr><td>HTTPRoute → InferencePool</td><td>Gateway API backendRef（group <code>inference.networking.k8s.io</code>）</td><td>Pool 宣告 selector、targetPorts、appProtocol，以及 endpointPickerRef 與 failureMode（FailOpen 或 FailClose）</td><td><a data-s="g:api/v1/inferencepool_types.go#L60">inferencepool_types.go:60</a></td></tr>
-<tr><td>Gateway ⇄ IPP</td><td>另一個 ext_proc，排在路由之前</td><td>讀 body，把 model 寫進 <code>X-Gateway-Model-Name</code>（LoRA 對應的 base model 寫進 <code>X-Gateway-Base-Model-Name</code>）；HTTPRoute 依 header 選 pool，EPP 再選 Pod</td><td><a data-s="ipp:pkg/config/loader/defaults.go#L43">ipp config/loader/defaults.go:43</a></td></tr>
-<tr><td>Gateway ⇄ EPP</td><td>ext_proc gRPC 串流（Endpoint Picker Protocol）</td><td>Gateway 可附候選子集（<code>envoy.lb.subset_hint</code>）；EPP 回 <code>x-gateway-destination-endpoint</code>（可列多個，依序備援）與 <code>envoy.lb</code> metadata，或直接回 503、429；回程由 Gateway 回報實際服務的 endpoint</td><td><a data-s="g:docs/proposals/004-endpoint-picker-protocol/README.md">004-endpoint-picker-protocol</a></td></tr>
-<tr><td>EPP → P/D sidecar</td><td>HTTP header</td><td><code>x-llm-d-prefiller-host-port</code>、<code>x-llm-d-encoder-hosts-ports</code>、data-parallel rank、P2P 來源與 pin 位址</td><td><a data-s="r:pkg/common/routing/common.go#L31">routing/common.go:31</a></td></tr>
-<tr><td>Sidecar → vLLM</td><td>原本的 OpenAI body 加上 <code>kv_transfer_params</code></td><td>prefill 端收到 <code>do_remote_decode: true</code>，回傳的參數轉交 decode；sidecar 支援 nixlv2、mooncake、sglang、offloading、shared-storage 等 connector</td><td><a data-s="r:pkg/sidecar/proxy/connector_nixlv2.go#L94">connector_nixlv2.go:94</a></td></tr>
-<tr><td>Prefill vLLM ⇄ Decode vLLM</td><td>NIXL：TCP 側通道加 RDMA 讀取</td><td>側通道交換 metadata，decode 直接讀 prefill GPU 上的 KV blocks，讀完通知釋放</td><td><a data-s="v:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py#L169">nixl/pull_worker.py:169</a></td></tr>
-<tr class="gh"><th colspan="4">回饋面：讓決策看得見狀態</th></tr>
-<tr><td>引擎 → EPP</td><td>Prometheus <code>/metrics</code>，引擎種類看 Pod label <code>llm-d.ai/engine-type</code></td><td>vLLM：<code>num_requests_waiting</code>、<code>num_requests_running</code>、<code>kv_cache_usage_perc</code>、<code>lora_requests_info</code>、<code>cache_config_info</code>；SGLang：<code>num_queue_reqs</code>、<code>num_running_reqs</code>、<code>token_usage</code>。另內建 vLLM-Omni、ATOM、TRT-LLM、Triton 的對應</td><td><a data-s="r:pkg/epp/framework/plugins/datalayer/extractor/metrics/factories.go#L119">metrics/factories.go:119</a></td></tr>
-<tr><td>引擎 → KV 索引器</td><td>ZMQ PUB/SUB，<code>tcp://*:5557</code></td><td>三個 frame：topic <code>kv@&lt;pod&gt;@&lt;model&gt;</code>、8 bytes 序號、msgpack 的 KVEventBatch（BlockStored、BlockRemoved、AllBlocksCleared）；序號跳號就重抓快照</td><td><a data-s="r:pkg/kvevents/zmq_subscriber.go#L117">zmq_subscriber.go:117</a></td></tr>
-<tr><td>EPP ⇄ 延遲預測器</td><td>HTTP/JSON</td><td><code>POST /predict</code> 與 <code>/predict/bulk</code> 回傳 <code>ttft_ms</code>、<code>tpot_ms</code>；EPP 把實測值送到訓練端 <code>/add_training_data_bulk</code>，預測端定期拉新模型</td><td><a data-s="p:prediction/prediction_server.py#L997">prediction_server.py:997</a></td></tr>
-<tr><td>Prometheus → KEDA → HPA</td><td>KEDA 的 prometheus trigger</td><td>EPP 的 <code>llm_d_epp_inflight_requests</code>（預設）、<code>flow_control_queue_size</code>、<code>flow_control_pool_saturation</code>、<code>inflight_tokens</code>；vLLM 的 KV 使用率與等待數</td><td><a data-s="d:docs/architecture/autoscaling/keda-epp.md#L49">keda-epp.md:49</a></td></tr>
-<tr><td>llm-d-async、batch-gateway → Gateway</td><td>從佇列取出後以 HTTP POST 送入</td><td>async：Redis sorted set（建議）、GCP Pub/Sub 或 SQL，附 objective header，依 Prometheus 指標開關派送；batch：<code>/v1/batches</code>、<code>/v1/files</code>，直接送（AIMD 控制併發）或推進 async 的 Redis 佇列，Postgres 存 metadata，S3 或檔案系統存檔案</td><td><a data-s="as:docs/transports.md#L95">async transports.md:95</a><br><a data-s="bg:README.md#L58">batch-gateway README:58</a></td></tr>
-<tr class="gh"><th colspan="4">設定面：Kubernetes 物件</th></tr>
-<tr><td>InferenceObjective、InferenceModelRewrite</td><td><code>llm-d.ai</code> CRD，已從 GAIE 搬到 llm-d-router</td><td>Objective 定義 priority 與適用的 pool，請求以 <code>x-llm-d-inference-objective</code> 選用；Rewrite 依 model 名稱比對，按權重改寫成目標 model</td><td><a data-s="r:apix/v1/inferenceobjective_types.go#L56">inferenceobjective_types.go:56</a></td></tr>
-<tr><td>LeaderWorkerSet、DisaggregatedSet</td><td><code>x-k8s.io</code> CRD</td><td>LWS：replicas、leader 與 worker 模板、group size，Pod 拿到 <code>LWS_LEADER_ADDRESS</code> 等環境變數；DisaggregatedSet：多個 role（各含 LWS 模板）、slices、滾動策略，Pod 帶 role 與 revision label，EPP 的 rollout screener 依此把請求固定在同一版本</td><td><a data-s="lw:api/disaggregatedset/v1/disaggregatedset_types.go#L267">disaggregatedset_types.go:267</a></td></tr>
-<tr><td>vLLM endpoint plugin</td><td>llm-d-api-extensions，經 <code>VLLM_PLUGINS</code> 啟用</td><td><code>/plugins/llm-d-server-introspection/</code> 下的 config、devices、kv-cache；目前 router 端還沒有呼叫者</td><td><a data-s="ae:vllm/README.md#L9">api-extensions vllm/README:9</a></td></tr>
+<tr class="group-heading"><th colspan="4">資料面：每個請求</th></tr>
+<tr><td>Client → Gateway</td><td>OpenAI 相容 HTTP（HTTP/1.1 或 h2c）</td><td>EPP 依路徑後綴挑 parser：chat/completions、completions、embeddings、responses、images、audio、videos 等；另有 Anthropic messages、vLLM generate 與 SGLang、Vertex AI 的 parser。從 body 取出 model、stream、prompt 與 max tokens。</td><td><a data-source="router:pkg/epp/framework/plugins/requesthandling/parsers/openai/openai.go#L127">parsers/openai/openai.go:127</a></td></tr>
+<tr><td>HTTPRoute → InferencePool</td><td>Gateway API backendRef（group <code>inference.networking.k8s.io</code>）</td><td>Pool 宣告 selector、targetPorts、appProtocol，以及 endpointPickerRef 與 failureMode（FailOpen 或 FailClose）</td><td><a data-source="gateway-api-inference-extension:api/v1/inferencepool_types.go#L60">inferencepool_types.go:60</a></td></tr>
+<tr><td>Gateway ⇄ IPP</td><td>另一個 ext_proc，排在路由之前</td><td>讀 body，把 model 寫進 <code>X-Gateway-Model-Name</code>（LoRA 對應的 base model 寫進 <code>X-Gateway-Base-Model-Name</code>）；HTTPRoute 依 header 選 pool，EPP 再選 Pod</td><td><a data-source="inference-payload-processor:pkg/config/loader/defaults.go#L43">ipp config/loader/defaults.go:43</a></td></tr>
+<tr><td>Gateway ⇄ EPP</td><td>ext_proc gRPC 串流（Endpoint Picker Protocol）</td><td>Gateway 可附候選子集（<code>envoy.lb.subset_hint</code>）；EPP 回 <code>x-gateway-destination-endpoint</code>（可列多個，依序備援）與 <code>envoy.lb</code> metadata，或直接回 503、429；回程由 Gateway 回報實際服務的 endpoint</td><td><a data-source="gateway-api-inference-extension:docs/proposals/004-endpoint-picker-protocol/README.md">004-endpoint-picker-protocol</a></td></tr>
+<tr><td>EPP → P/D sidecar</td><td>HTTP header</td><td><code>x-llm-d-prefiller-host-port</code>、<code>x-llm-d-encoder-hosts-ports</code>、data-parallel rank、P2P 來源與 pin 位址</td><td><a data-source="router:pkg/common/routing/common.go#L31">routing/common.go:31</a></td></tr>
+<tr><td>Sidecar → vLLM</td><td>原本的 OpenAI body 加上 <code>kv_transfer_params</code></td><td>prefill 端收到 <code>do_remote_decode: true</code>，回傳的參數轉交 decode；sidecar 支援 nixlv2、mooncake、sglang、offloading、shared-storage 等 connector</td><td><a data-source="router:pkg/sidecar/proxy/connector_nixlv2.go#L94">connector_nixlv2.go:94</a></td></tr>
+<tr><td>Prefill vLLM ⇄ Decode vLLM</td><td>NIXL：TCP 側通道加 RDMA 讀取</td><td>側通道交換 metadata，decode 直接讀 prefill GPU 上的 KV blocks，讀完通知釋放</td><td><a data-source="vllm:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py#L169">nixl/pull_worker.py:169</a></td></tr>
+<tr class="group-heading"><th colspan="4">回饋面：讓決策看得見狀態</th></tr>
+<tr><td>引擎 → EPP</td><td>Prometheus <code>/metrics</code>，引擎種類看 Pod label <code>llm-d.ai/engine-type</code></td><td>vLLM：<code>num_requests_waiting</code>、<code>num_requests_running</code>、<code>kv_cache_usage_perc</code>、<code>lora_requests_info</code>、<code>cache_config_info</code>；SGLang：<code>num_queue_reqs</code>、<code>num_running_reqs</code>、<code>token_usage</code>。另內建 vLLM-Omni、ATOM、TRT-LLM、Triton 的對應</td><td><a data-source="router:pkg/epp/framework/plugins/datalayer/extractor/metrics/factories.go#L119">metrics/factories.go:119</a></td></tr>
+<tr><td>引擎 → KV 索引器</td><td>ZMQ PUB/SUB，<code>tcp://*:5557</code></td><td>三個 frame：topic <code>kv@&lt;pod&gt;@&lt;model&gt;</code>、8 bytes 序號、msgpack 的 KVEventBatch（BlockStored、BlockRemoved、AllBlocksCleared）；序號跳號就重抓快照</td><td><a data-source="router:pkg/kvevents/zmq_subscriber.go#L117">zmq_subscriber.go:117</a></td></tr>
+<tr><td>EPP ⇄ 延遲預測器</td><td>HTTP/JSON</td><td><code>POST /predict</code> 與 <code>/predict/bulk</code> 回傳 <code>ttft_ms</code>、<code>tpot_ms</code>；EPP 把實測值送到訓練端 <code>/add_training_data_bulk</code>，預測端定期拉新模型</td><td><a data-source="latency-predictor:prediction/prediction_server.py#L997">prediction_server.py:997</a></td></tr>
+<tr><td>Prometheus → KEDA → HPA</td><td>KEDA 的 prometheus trigger</td><td>EPP 的 <code>llm_d_epp_inflight_requests</code>（預設）、<code>flow_control_queue_size</code>、<code>flow_control_pool_saturation</code>、<code>inflight_tokens</code>；vLLM 的 KV 使用率與等待數</td><td><a data-source="llm-d:docs/architecture/autoscaling/keda-epp.md#L49">keda-epp.md:49</a></td></tr>
+<tr><td>llm-d-async、batch-gateway → Gateway</td><td>從佇列取出後以 HTTP POST 送入</td><td>async：Redis sorted set（建議）、GCP Pub/Sub 或 SQL，附 objective header，依 Prometheus 指標開關派送；batch：<code>/v1/batches</code>、<code>/v1/files</code>，直接送（AIMD 控制併發）或推進 async 的 Redis 佇列，Postgres 存 metadata，S3 或檔案系統存檔案</td><td><a data-source="async:docs/transports.md#L95">async transports.md:95</a><br><a data-source="batch-gateway:README.md#L58">batch-gateway README:58</a></td></tr>
+<tr class="group-heading"><th colspan="4">設定面：Kubernetes 物件</th></tr>
+<tr><td>InferenceObjective、InferenceModelRewrite</td><td><code>llm-d.ai</code> CRD，已從 GAIE 搬到 llm-d-router</td><td>Objective 定義 priority 與適用的 pool，請求以 <code>x-llm-d-inference-objective</code> 選用；Rewrite 依 model 名稱比對，按權重改寫成目標 model</td><td><a data-source="router:apix/v1/inferenceobjective_types.go#L56">inferenceobjective_types.go:56</a></td></tr>
+<tr><td>LeaderWorkerSet、DisaggregatedSet</td><td><code>x-k8s.io</code> CRD</td><td>LWS：replicas、leader 與 worker 模板、group size，Pod 拿到 <code>LWS_LEADER_ADDRESS</code> 等環境變數；DisaggregatedSet：多個 role（各含 LWS 模板）、slices、滾動策略，Pod 帶 role 與 revision label，EPP 的 rollout screener 依此把請求固定在同一版本</td><td><a data-source="leader-worker-set:api/disaggregatedset/v1/disaggregatedset_types.go#L267">disaggregatedset_types.go:267</a></td></tr>
+<tr><td>vLLM endpoint plugin</td><td>llm-d-api-extensions，經 <code>VLLM_PLUGINS</code> 啟用</td><td><code>/plugins/llm-d-server-introspection/</code> 下的 config、devices、kv-cache；目前 router 端還沒有呼叫者</td><td><a data-source="api-extensions:vllm/README.md#L9">api-extensions vllm/README:9</a></td></tr>
 </tbody></table></div>
 <div class="row"><div>
 <h3>文件之間的出入</h3>
@@ -296,35 +296,35 @@ tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;bord
 </div></div>
 </section>
 
-<section class="wrap" id="life">
+<section class="wrap" id="lifecycle">
 <h2>請求的一生：Proxy 問一次 EPP，然後直連 Pod</h2>
 <div class="row"><p>以下是聚合模式（每個 Pod 同時做 prefill 與 decode，也就是 optimized baseline）下，一個串流聊天請求的完整路徑。P/D 分離只是在第 7 步多跑一個 profile、在 Pod 前多一個 sidecar，後面另有一節。</p></div>
 <figure>
-<div class="scroll"><svg class="dg seq" id="seqA" role="img" aria-label="聚合模式時序圖：Client 送請求給 Envoy，Envoy 經 ext_proc 交給 EPP，EPP 解析、准入、過濾、打分、挑選後回傳目的地 header，Envoy 轉發到 vLLM Pod，回應以 SSE 串流經 Envoy 與 EPP 回到 Client。"></svg></div>
+<div class="scroll"><svg class="diagram sequence-diagram" id="sequence-aggregated" role="img" aria-label="聚合模式時序圖：Client 送請求給 Envoy，Envoy 經 ext_proc 交給 EPP，EPP 解析、准入、過濾、打分、挑選後回傳目的地 header，Envoy 轉發到 vLLM Pod，回應以 SSE 串流經 Envoy 與 EPP 回到 Client。"></svg></div>
 <figcaption><b>圖 2　聚合模式的時序。</b>Envoy 與 EPP 之間是一條 ext_proc gRPC 雙向串流，請求與回應的 headers、body 都會經過 EPP；推論流量本身則由 Envoy 直接送到選中的 Pod。</figcaption>
 </figure>
 <ol class="steps">
-<li class="row"><div><b>進入 Proxy。</b>Client 以 OpenAI 相容 API 送出 <code>POST /v1/chat/completions</code>。Gateway 模式下，HTTPRoute 以 InferencePool 當 backendRef，InferencePool 的 endpointPickerRef 指向 EPP；standalone 模式下 Envoy 與 EPP 同 Pod，也可設 <code>router.proxy.mode=service</code> 分開部署。</div><aside class="note"><a data-s="g:api/v1/inferencepool_types.go">api/v1/inferencepool_types.go</a>InferencePool：selector、targetPorts、endpointPickerRef、failureMode</aside></li>
-<li class="row"><div><b>開 ext_proc 串流。</b>Envoy 的 ext_proc filter 對 EPP 的 gRPC 埠 9002 開一條雙向串流，模式是 <code>FULL_DUPLEX_STREAMED</code>（唯一支援的 body 模式），依序送出 RequestHeaders 與一段段的 RequestBody。EPP 在 headers 階段產生 request id、開 tracing span。</div><aside class="note"><a data-s="r:pkg/epp/handlers/server.go#L637">handlers/server.go:637</a>Process()，整個 ext_proc 迴圈<a data-s="r:pkg/epp/server/options.go#L48">server/options.go:48</a>DefaultGrpcPort = 9002</aside></li>
-<li class="row"><div><b>解析與清洗。</b>EPP 把 body 緩衝到 end_of_stream，交給 parser 取出 model、messages、stream 等欄位。openai-parser 支援 /chat/completions、/completions、/responses、/conversations、/embeddings，另有 vLLM gRPC、Anthropic、SGLang、Vertex AI 等 parser。只屬於 router 的欄位，例如 <code>kv_transfer_params</code>、<code>prompt_token_ids</code>，預設會被剝除，避免 Client 偽造 KV 傳輸指令；也可改成直接拒絕，或以 HMAC 簽章信任特定呼叫端。</div><aside class="note"><a data-s="r:pkg/epp/handlers/server.go#L1017">handlers/server.go:1017</a>解析完成後呼叫 HandleRequest</aside></li>
-<li class="row"><div><b>改寫與分級。</b>若有 InferenceModelRewrite，先依權重改寫 model 名稱（canary、LoRA 分流）。再依 <code>x-llm-d-inference-objective</code> header 找到 InferenceObjective，取得 priority，負數代表可丟棄；fairness ID 取自 <code>x-llm-d-inference-fairness-id</code>，agent 類 plugin 也能依 session 推導。</div><aside class="note"><a data-s="r:pkg/epp/requestcontrol/director.go#L230">requestcontrol/director.go:230</a>HandleRequest()，以下第 4 到 8 步都在這裡</aside></li>
-<li class="row"><div><b>准入。</b>開啟 flow control 時，請求進入 (fairness ID, priority) 對應的佇列，<code>EnqueueAndWait</code> 會等到 pool 不飽和且輪到它才放行；超過容量、排隊逾時或被驅逐則回 429。沒開時只做一件事：pool 飽和就丟棄 priority &lt; 0 的請求。</div><aside class="note"><a data-s="r:pkg/epp/requestcontrol/admission.go#L242">requestcontrol/admission.go:242</a>FlowControlAdmissionController.Admit()<a data-s="r:pkg/epp/flowcontrol/controller/controller.go#L281">flowcontrol/controller/controller.go:281</a>EnqueueAndWait()</aside></li>
-<li class="row"><div><b>找候選、備資料、先篩一輪。</b>取出 InferencePool selector 選中且 Ready 的 Pod。DataProducer 為每個 Pod 算出附加資料，例如 prefix 命中長度、在途 tokens、預測延遲；Screener 先排除不合格的 Pod，例如 rollout 期間只留同一個版本；Admitter 還有一次拒絕的機會，例如沒有 Pod 能達到 SLO。</div><aside class="note"><a data-s="r:pkg/epp/requestcontrol/director.go#L452">director.go:452</a>runScreeners()<a data-s="r:pkg/epp/requestcontrol/director.go#L473">director.go:473</a>runAdmissionPlugins()</aside></li>
-<li class="row"><div><b>排程。</b>ProfileHandler 決定要跑哪些 scheduling profile，聚合模式只有一個。每個 profile 依序執行：Filter 刪去不合格的 Pod，每個 Scorer 給 0 到 1 分、乘上權重相加，最後 Picker 選出 Pod，還可附帶備援 Pod。</div><aside class="note"><a data-s="r:pkg/epp/scheduling/scheduler.go#L63">scheduling/scheduler.go:63</a>Schedule()<a data-s="r:pkg/epp/scheduling/scheduler_profile.go#L142">scheduling/scheduler_profile.go:142</a>Run()：filter → score → pick</aside></li>
-<li class="row"><div><b>PreRequest 記帳。</b>送出前，各 plugin 更新自己的狀態：approximate prefix 索引記下「這段 prefix 送去了 10.0.3.7」，在途 token 計數加上這個請求；P/D 時寫入 prefill Pod 的位址。</div><aside class="note"><a data-s="r:pkg/epp/requestcontrol/director.go#L1038">director.go:1038</a>prepareRequest()</aside></li>
-<li class="row"><div><b>告訴 Proxy 目的地。</b>EPP 回一個 header mutation：<code>x-gateway-destination-endpoint: 10.0.3.7:8000</code>（可用逗號列出備援），同時寫進 dynamic metadata 的 <code>envoy.lb</code> namespace，並清掉 route cache。standalone 的 Envoy 用 <code>ORIGINAL_DST</code> cluster 讀這個 header，直接連到該 Pod IP。</div><aside class="note"><a data-s="r:pkg/epp/handlers/request.go#L223">handlers/request.go:223</a>generateRequestHeaderResponse()<a data-s="r:pkg/epp/metadata/consts.go#L34">metadata/consts.go:34</a>envoy.lb 與 header 名稱<a data-s="r:config/charts/llm-d-router-standalone/values.yaml#L421">standalone/values.yaml:421</a>ORIGINAL_DST cluster</aside></li>
-<li class="row"><div><b>vLLM 推論。</b>vLLM 的自動 prefix 快取（APC）以 block hash 找到已存在的 KV blocks 直接重用，只對未命中的 tokens 做 prefill，接著逐 token decode，以 SSE 串流回傳。路由選得好不好，差別就在這一步：命中 9/10 的 Pod 只需要算最後一個 block。</div><aside class="note"><a data-s="d:docs/architecture/kv-management/prefix-cache-aware-routing.md">prefix-cache-aware-routing.md</a>llm-d 對 prefix 路由的說明</aside></li>
-<li class="row"><div><b>回程也經過 EPP。</b>回應 headers 與每個 body chunk 一樣走 ext_proc：EPP 從 usage 取得 token 數、記錄 TTFT 與 TPOT、必要時把 model 名稱改回 Client 原本送來的名字；串流結束時釋放在途計數與 flow control 名額，latency predictor 收下一筆訓練樣本。</div><aside class="note"><a data-s="r:pkg/epp/handlers/server.go#L1082">server.go:1082</a>ResponseHeaders<a data-s="r:pkg/epp/handlers/server.go#L1134">server.go:1134</a>ResponseBody</aside></li>
-<li class="row"><div><b>背景迴圈。</b>這些與單一請求無關，一直在跑：EPP 每 50ms 抓一次各 Pod 的 /metrics（<code>vllm:num_requests_waiting</code>、<code>vllm:num_requests_running</code>、<code>vllm:kv_cache_usage_perc</code> 等）；k8s reconciler 監看 Pod、InferencePool、InferenceObjective 的變化；precise 模式下 vLLM 經 ZMQ 推送 KV 事件。</div><aside class="note"><a data-s="r:pkg/epp/server/options.go#L58">server/options.go:58</a>抓取間隔最短 50ms</aside></li>
+<li class="row"><div><b>進入 Proxy。</b>Client 以 OpenAI 相容 API 送出 <code>POST /v1/chat/completions</code>。Gateway 模式下，HTTPRoute 以 InferencePool 當 backendRef，InferencePool 的 endpointPickerRef 指向 EPP；standalone 模式下 Envoy 與 EPP 同 Pod，也可設 <code>router.proxy.mode=service</code> 分開部署。</div><aside class="note"><a data-source="gateway-api-inference-extension:api/v1/inferencepool_types.go">api/v1/inferencepool_types.go</a>InferencePool：selector、targetPorts、endpointPickerRef、failureMode</aside></li>
+<li class="row"><div><b>開 ext_proc 串流。</b>Envoy 的 ext_proc filter 對 EPP 的 gRPC 埠 9002 開一條雙向串流，模式是 <code>FULL_DUPLEX_STREAMED</code>（唯一支援的 body 模式），依序送出 RequestHeaders 與一段段的 RequestBody。EPP 在 headers 階段產生 request id、開 tracing span。</div><aside class="note"><a data-source="router:pkg/epp/handlers/server.go#L637">handlers/server.go:637</a>Process()，整個 ext_proc 迴圈<a data-source="router:pkg/epp/server/options.go#L48">server/options.go:48</a>DefaultGrpcPort = 9002</aside></li>
+<li class="row"><div><b>解析與清洗。</b>EPP 把 body 緩衝到 end_of_stream，交給 parser 取出 model、messages、stream 等欄位。openai-parser 支援 /chat/completions、/completions、/responses、/conversations、/embeddings，另有 vLLM gRPC、Anthropic、SGLang、Vertex AI 等 parser。只屬於 router 的欄位，例如 <code>kv_transfer_params</code>、<code>prompt_token_ids</code>，預設會被剝除，避免 Client 偽造 KV 傳輸指令；也可改成直接拒絕，或以 HMAC 簽章信任特定呼叫端。</div><aside class="note"><a data-source="router:pkg/epp/handlers/server.go#L1017">handlers/server.go:1017</a>解析完成後呼叫 HandleRequest</aside></li>
+<li class="row"><div><b>改寫與分級。</b>若有 InferenceModelRewrite，先依權重改寫 model 名稱（canary、LoRA 分流）。再依 <code>x-llm-d-inference-objective</code> header 找到 InferenceObjective，取得 priority，負數代表可丟棄；fairness ID 取自 <code>x-llm-d-inference-fairness-id</code>，agent 類 plugin 也能依 session 推導。</div><aside class="note"><a data-source="router:pkg/epp/requestcontrol/director.go#L230">requestcontrol/director.go:230</a>HandleRequest()，以下第 4 到 8 步都在這裡</aside></li>
+<li class="row"><div><b>准入。</b>開啟 flow control 時，請求進入 (fairness ID, priority) 對應的佇列，<code>EnqueueAndWait</code> 會等到 pool 不飽和且輪到它才放行；超過容量、排隊逾時或被驅逐則回 429。沒開時只做一件事：pool 飽和就丟棄 priority &lt; 0 的請求。</div><aside class="note"><a data-source="router:pkg/epp/requestcontrol/admission.go#L242">requestcontrol/admission.go:242</a>FlowControlAdmissionController.Admit()<a data-source="router:pkg/epp/flowcontrol/controller/controller.go#L281">flowcontrol/controller/controller.go:281</a>EnqueueAndWait()</aside></li>
+<li class="row"><div><b>找候選、備資料、先篩一輪。</b>取出 InferencePool selector 選中且 Ready 的 Pod。DataProducer 為每個 Pod 算出附加資料，例如 prefix 命中長度、在途 tokens、預測延遲；Screener 先排除不合格的 Pod，例如 rollout 期間只留同一個版本；Admitter 還有一次拒絕的機會，例如沒有 Pod 能達到 SLO。</div><aside class="note"><a data-source="router:pkg/epp/requestcontrol/director.go#L452">director.go:452</a>runScreeners()<a data-source="router:pkg/epp/requestcontrol/director.go#L473">director.go:473</a>runAdmissionPlugins()</aside></li>
+<li class="row"><div><b>排程。</b>ProfileHandler 決定要跑哪些 scheduling profile，聚合模式只有一個。每個 profile 依序執行：Filter 刪去不合格的 Pod，每個 Scorer 給 0 到 1 分、乘上權重相加，最後 Picker 選出 Pod，還可附帶備援 Pod。</div><aside class="note"><a data-source="router:pkg/epp/scheduling/scheduler.go#L63">scheduling/scheduler.go:63</a>Schedule()<a data-source="router:pkg/epp/scheduling/scheduler_profile.go#L142">scheduling/scheduler_profile.go:142</a>Run()：filter → score → pick</aside></li>
+<li class="row"><div><b>PreRequest 記帳。</b>送出前，各 plugin 更新自己的狀態：approximate prefix 索引記下「這段 prefix 送去了 10.0.3.7」，在途 token 計數加上這個請求；P/D 時寫入 prefill Pod 的位址。</div><aside class="note"><a data-source="router:pkg/epp/requestcontrol/director.go#L1038">director.go:1038</a>prepareRequest()</aside></li>
+<li class="row"><div><b>告訴 Proxy 目的地。</b>EPP 回一個 header mutation：<code>x-gateway-destination-endpoint: 10.0.3.7:8000</code>（可用逗號列出備援），同時寫進 dynamic metadata 的 <code>envoy.lb</code> namespace，並清掉 route cache。standalone 的 Envoy 用 <code>ORIGINAL_DST</code> cluster 讀這個 header，直接連到該 Pod IP。</div><aside class="note"><a data-source="router:pkg/epp/handlers/request.go#L223">handlers/request.go:223</a>generateRequestHeaderResponse()<a data-source="router:pkg/epp/metadata/consts.go#L34">metadata/consts.go:34</a>envoy.lb 與 header 名稱<a data-source="router:config/charts/llm-d-router-standalone/values.yaml#L421">standalone/values.yaml:421</a>ORIGINAL_DST cluster</aside></li>
+<li class="row"><div><b>vLLM 推論。</b>vLLM 的自動 prefix 快取（APC）以 block hash 找到已存在的 KV blocks 直接重用，只對未命中的 tokens 做 prefill，接著逐 token decode，以 SSE 串流回傳。路由選得好不好，差別就在這一步：命中 9/10 的 Pod 只需要算最後一個 block。</div><aside class="note"><a data-source="llm-d:docs/architecture/kv-management/prefix-cache-aware-routing.md">prefix-cache-aware-routing.md</a>llm-d 對 prefix 路由的說明</aside></li>
+<li class="row"><div><b>回程也經過 EPP。</b>回應 headers 與每個 body chunk 一樣走 ext_proc：EPP 從 usage 取得 token 數、記錄 TTFT 與 TPOT、必要時把 model 名稱改回 Client 原本送來的名字；串流結束時釋放在途計數與 flow control 名額，latency predictor 收下一筆訓練樣本。</div><aside class="note"><a data-source="router:pkg/epp/handlers/server.go#L1082">server.go:1082</a>ResponseHeaders<a data-source="router:pkg/epp/handlers/server.go#L1134">server.go:1134</a>ResponseBody</aside></li>
+<li class="row"><div><b>背景迴圈。</b>這些與單一請求無關，一直在跑：EPP 每 50ms 抓一次各 Pod 的 /metrics（<code>vllm:num_requests_waiting</code>、<code>vllm:num_requests_running</code>、<code>vllm:kv_cache_usage_perc</code> 等）；k8s reconciler 監看 Pod、InferencePool、InferenceObjective 的變化；precise 模式下 vLLM 經 ZMQ 推送 KV 事件。</div><aside class="note"><a data-source="router:pkg/epp/server/options.go#L58">server/options.go:58</a>抓取間隔最短 50ms</aside></li>
 </ol>
-<div class="row" style="margin-top:18px"><p><b>出錯時。</b>EPP 整組失效時，由 InferencePool 的 failureMode 決定：FailOpen（llm-d recipe 的設定）讓 Proxy 繞過 EPP 照常轉發，但沒有智慧路由也沒有 flow control；FailClose（API 預設）直接回錯。沒有可用 Pod 回 503；被丟棄回 429，原因寫在 <code>x-llm-d-request-dropped-reason</code>。</p><aside class="note"><a data-s="g:docs/proposals/004-endpoint-picker-protocol/README.md">endpoint-picker-protocol</a>Proxy 與 EPP 之間的約定<a data-s="d:docs/api-reference/epp-http-headers.md">epp-http-headers.md</a>所有 header 一覽</aside></div>
+<div class="row" style="margin-top:18px"><p><b>出錯時。</b>EPP 整組失效時，由 InferencePool 的 failureMode 決定：FailOpen（llm-d recipe 的設定）讓 Proxy 繞過 EPP 照常轉發，但沒有智慧路由也沒有 flow control；FailClose（API 預設）直接回錯。沒有可用 Pod 回 503；被丟棄回 429，原因寫在 <code>x-llm-d-request-dropped-reason</code>。</p><aside class="note"><a data-source="gateway-api-inference-extension:docs/proposals/004-endpoint-picker-protocol/README.md">endpoint-picker-protocol</a>Proxy 與 EPP 之間的約定<a data-source="llm-d:docs/api-reference/epp-http-headers.md">epp-http-headers.md</a>所有 header 一覽</aside></div>
 </section>
 
-<section class="wrap" id="epp">
+<section class="wrap" id="endpoint-picker">
 <h2>EPP 內部：三段管線，每一站都是 plugin</h2>
 <div class="row"><p>EPP 本身幾乎沒有寫死的策略。它提供一串插槽，由 EndpointPickerConfig 決定每個插槽放哪些 plugin。下面依執行順序列出插槽與常見 plugin，名稱就是設定檔裡的 <code>type</code>。</p></div>
 <div class="zones">
-<div class="zone"><h4>請求處理</h4><small>每個請求跑一次</small><ol class="sta">
+<div class="zone"><h4>請求處理</h4><small>每個請求跑一次</small><ol class="stations">
 <li><b>Parser：解析 body</b><i>openai-parser · vllmgrpc-parser · anthropic-parser · sglanghttp-parser · passthrough-parser</i></li>
 <li><b>Header 處理：定 fairness ID 與優先權</b><i>agent-identity · agent-lineage · qos-contract</i></li>
 <li><b>准入：flow control 排隊</b><i>round-robin-fairness-policy · fcfs-ordering-policy · utilization-detector</i></li>
@@ -332,13 +332,13 @@ tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;bord
 <li><b>Screener：先排除候選</b><i>disaggregatedset-rollout-screener · endpoint-pin-screener</i></li>
 <li><b>Admitter：最後一次拒絕</b><i>latency-slo-admitter · prefix-cache-aware-admitter · probabilistic-admitter</i></li>
 </ol></div>
-<div class="zone"><h4>排程</h4><small>每個 profile 跑一次</small><ol class="sta">
+<div class="zone"><h4>排程</h4><small>每個 profile 跑一次</small><ol class="stations">
 <li><b>ProfileHandler：決定跑哪些 profile</b><i>single-profile-handler · disagg-profile-handler · header-profile-handler</i></li>
 <li><b>Filter：刪去不合格的 Pod</b><i>prefix-cache-affinity-filter · prefill-filter · decode-filter · slo-headroom-tier-filter · endpoint-health-filter</i></li>
 <li><b>Scorer：0 到 1 分，乘上權重</b><i>token-load-scorer · queue-scorer · kv-cache-utilization-scorer · prefix-cache-scorer · latency-scorer · session-affinity-scorer · lora-affinity-scorer</i></li>
 <li><b>Picker：選出最終 Pod</b><i>max-score-picker · weighted-random-picker · random-picker</i></li>
 </ol></div>
-<div class="zone"><h4>收尾與背景</h4><small>送出前後，以及持續進行</small><ol class="sta">
+<div class="zone"><h4>收尾與背景</h4><small>送出前後，以及持續進行</small><ol class="stations">
 <li><b>PreRequest：記帳、注入 header</b><i>prefix 索引、在途計數、P/D 的 prefill 位址</i></li>
 <li><b>Response 處理：讀 usage、記延遲</b><i>latency-reporter · destination-endpoint-served-verifier</i></li>
 <li><b>資料層：抓指標、收事件</b><i>metrics-data-source · core-metrics-extractor · kv-events-source · k8s-notification-source</i></li>
@@ -347,7 +347,7 @@ tr.gh th{text-align:left;color:var(--ink);font-size:14.5px;padding-top:18px;bord
 <div class="row"><div>
 <h3 style="margin-top:6px">推薦起點：optimized baseline 只用四個 plugin</h3>
 <p><code>plugins</code> 宣告實例，<code>schedulingProfiles</code> 決定每個 profile 裡的執行順序。沒有列出 picker 時，EPP 會自動補上 max-score-picker。這份設定的意思是：先用 prefix 親和性決定候選，再在候選裡挑在途 tokens 最少的 Pod。</p>
-<div class="code"><div class="codeh"><span>optimized-baseline-plugins.yaml</span><button type="button" data-for="cfg1">複製</button></div><pre id="cfg1">apiVersion: llm-d.ai/v1
+<div class="code"><div class="code-header"><span>optimized-baseline-plugins.yaml</span><button type="button" data-for="configuration-1">複製</button></div><pre id="configuration-1">apiVersion: llm-d.ai/v1
 kind: EndpointPickerConfig
 plugins:
 - type: approx-prefix-cache-producer
@@ -359,14 +359,14 @@ schedulingProfiles:
   plugins:
   - pluginRef: prefix-cache-affinity-filter
   - pluginRef: token-load-scorer</pre></div>
-</div><aside class="note"><a data-s="d:guides/optimized-baseline/router/optimized-baseline.values.yaml">optimized-baseline.values.yaml</a>指南原檔<a data-s="r:pkg/epp/config/loader/defaults.go#L249">config/loader/defaults.go:249</a>未指定時自動補 max-score-picker</aside></div>
+</div><aside class="note"><a data-source="llm-d:guides/optimized-baseline/router/optimized-baseline.values.yaml">optimized-baseline.values.yaml</a>指南原檔<a data-source="router:pkg/epp/config/loader/defaults.go#L249">config/loader/defaults.go:249</a>未指定時自動補 max-score-picker</aside></div>
 </section>
 
 <section class="wrap" id="score">
 <h2>排程打分：prefix 命中最多的 Pod 不一定贏</h2>
 <div class="row"><p>以 Helm chart 的預設設定為例：queue-scorer 權重 2、kv-cache-utilization-scorer 權重 2、prefix-cache-scorer 權重 3，再用 max-score-picker 取最高分。四個 Pod、一個 10 個 block 的 prompt：</p></div>
 <figure>
-<div class="scroll"><table class="num"><thead><tr><th>Pod</th><th>等待佇列</th><th>KV 使用率</th><th>prefix 命中</th><th>佇列分 ×2</th><th>KV 分 ×2</th><th>prefix 分 ×3</th><th>加權總分</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+<div class="scroll"><table class="numeric-table"><thead><tr><th>Pod</th><th>等待佇列</th><th>KV 使用率</th><th>prefix 命中</th><th>佇列分 ×2</th><th>KV 分 ×2</th><th>prefix 分 ×3</th><th>加權總分</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
 <figcaption><b>表 1　加權打分算例（示意數據）。</b>佇列分＝(最長佇列 − 本 Pod 佇列) ÷ (最長 − 最短)；KV 分＝1 − KV 使用率；prefix 分＝命中 blocks ÷ 總 blocks。總分＝各分數乘上權重後相加。</figcaption>
 </figure>
 <div class="row"><div>
@@ -377,7 +377,7 @@ schedulingProfiles:
 <p>分數 ＝ 1 − min(1, 在途 tokens ÷ 4,194,304)。在途 tokens 由 inflight-load-producer 維護：PreRequest 時加上，請求結束時扣除。五個長 prompt 和五個短 prompt 的負載差很多，所以 token 數比請求數準。</p>
 <h3>預測式排程：直接以 SLO 為目標</h3>
 <p>請求可帶 <code>x-llm-d-slo-ttft-ms</code>、<code>x-llm-d-slo-tpot-ms</code>。EPP Pod 裡的 training sidecar 用 XGBoost，以 KV 使用率、佇列、prefix 命中、輸入長度等特徵線上學習 TTFT 與 TPOT，每 10 秒重訓一次，並分層取樣以免資料偏向某種負載；prediction sidecar 每 30 秒同步模型，為每個候選 Pod 預測延遲。slo-headroom-tier-filter 把 Pod 分成能達標與不能達標兩層，latency-scorer 依剩餘餘裕打分，weighted-random-picker 依分數隨機挑；latency-slo-admitter 可在沒有 Pod 能達標時拒絕低優先權請求。預測失敗時退回啟發式分數。官方數據：誤差約 5% MAPE，每個 prediction sidecar 約 300 QPS；前提是 pool 內的 Pod 同質。</p>
-</div><aside class="note"><a data-s="r:pkg/epp/framework/plugins/scheduling/scorer/queuedepth/queue.go">scorer/queuedepth/queue.go</a>min-max 正規化的佇列分<a data-s="r:pkg/epp/framework/plugins/scheduling/scorer/kvcacheutilization/kvcache_utilization.go#L93">kvcache_utilization.go:93</a>1 − KVCacheUsagePercent<a data-s="r:pkg/epp/framework/plugins/scheduling/scorer/prefix/plugin.go#L163">scorer/prefix/plugin.go:163</a>matchBlocks ÷ totalBlocks<a data-s="r:pkg/epp/scheduling/scheduler_profile.go#L234">scheduler_profile.go:234</a>分數乘權重相加<a data-s="r:pkg/epp/framework/plugins/scheduling/filter/prefixcacheaffinity/plugin.go#L148">prefixcacheaffinity/plugin.go:148</a>DefaultConfig 各預設值<a data-s="r:pkg/epp/framework/plugins/scheduling/scorer/tokenload/README.md">scorer/tokenload/README.md</a>token-load 公式<a data-s="p:training/training_server.py#L243">training_server.py:243</a>latency predictor 的分層取樣</aside></div>
+</div><aside class="note"><a data-source="router:pkg/epp/framework/plugins/scheduling/scorer/queuedepth/queue.go">scorer/queuedepth/queue.go</a>min-max 正規化的佇列分<a data-source="router:pkg/epp/framework/plugins/scheduling/scorer/kvcacheutilization/kvcache_utilization.go#L93">kvcache_utilization.go:93</a>1 − KVCacheUsagePercent<a data-source="router:pkg/epp/framework/plugins/scheduling/scorer/prefix/plugin.go#L163">scorer/prefix/plugin.go:163</a>matchBlocks ÷ totalBlocks<a data-source="router:pkg/epp/scheduling/scheduler_profile.go#L234">scheduler_profile.go:234</a>分數乘權重相加<a data-source="router:pkg/epp/framework/plugins/scheduling/filter/prefixcacheaffinity/plugin.go#L148">prefixcacheaffinity/plugin.go:148</a>DefaultConfig 各預設值<a data-source="router:pkg/epp/framework/plugins/scheduling/scorer/tokenload/README.md">scorer/tokenload/README.md</a>token-load 公式<a data-source="latency-predictor:training/training_server.py#L243">training_server.py:243</a>latency predictor 的分層取樣</aside></div>
 </section>
 
 <section class="wrap" id="flow">
@@ -385,15 +385,15 @@ schedulingProfiles:
 <div class="row"><div>
 <p>沒有 flow control 時，EPP 一收到請求就挑 Pod 送出，請求改在 vLLM 的佇列裡等。送出後就收不回來：之後有更空的 Pod 也用不上（scheduling regret）；大量低優先權請求塞滿 vLLM 佇列，高優先權的只能排在後面（priority inversion）；一個租戶狂送請求，所有人一起變慢（noisy neighbour）。</p>
 <p>Flow control 把等待移到 EPP 裡。pool 飽和時，請求留在 EPP 的佇列，直到飽和偵測器判定有空位才派送；派送的那一刻才挑 Pod，用的是最新的指標（late binding）。只要 pool 有空就立刻派送，vLLM 端只保留一個健康的緩衝。它不會增加產能，只是讓等待發生在 TTFT 而不是 TPOT，並決定誰先等。</p>
-</div><aside class="note"><a data-s="d:docs/architecture/router/flow-control.md">router/flow-control.md</a>設計文件；以 feature gate flowControl 開啟</aside></div>
+</div><aside class="note"><a data-source="llm-d:docs/architecture/router/flow-control.md">router/flow-control.md</a>設計文件；以 feature gate flowControl 開啟</aside></div>
 <figure>
-<div class="fc">
-<div class="fcq">
-<div class="brow"><span><b>priority 100</b><small>互動，最先服務</small></span><div class="flows"><span class="flow">chat-app<i style="--n:3"></i></span><span class="flow">copilot<i style="--n:1"></i></span></div></div>
-<div class="brow"><span><b>priority 0</b><small>一般</small></span><div class="flows"><span class="flow">team-a<i style="--n:5"></i></span><span class="flow">team-b<i style="--n:2"></i></span></div></div>
-<div class="brow shed"><span><b>priority −1</b><small>可丟棄</small></span><div class="flows"><span class="flow">batch-eval<i style="--n:7"></i></span></div></div>
+<div class="flow-control">
+<div class="flow-control-queues">
+<div class="priority-band"><span><b>priority 100</b><small>互動，最先服務</small></span><div class="flows"><span class="flow">chat-app<i style="--count:3"></i></span><span class="flow">copilot<i style="--count:1"></i></span></div></div>
+<div class="priority-band"><span><b>priority 0</b><small>一般</small></span><div class="flows"><span class="flow">team-a<i style="--count:5"></i></span><span class="flow">team-b<i style="--count:2"></i></span></div></div>
+<div class="priority-band shed"><span><b>priority −1</b><small>可丟棄</small></span><div class="flows"><span class="flow">batch-eval<i style="--count:7"></i></span></div></div>
 </div>
-<div class="fcd"><h4>派送順序</h4><ol>
+<div class="flow-control-dispatch"><h4>派送順序</h4><ol>
 <li><b>優先權 band：</b>嚴格優先，先服務最高的非空 band。</li>
 <li><b>公平性：</b>band 內每個 fairness ID 一條 flow，由 fairness policy 決定輪到誰：round-robin、global-strict、program-aware、weighted fair share。</li>
 <li><b>排序：</b>flow 內由 ordering policy 決定先後：fcfs、edf、slo-deadline。</li>
@@ -405,7 +405,7 @@ schedulingProfiles:
 <h3 style="margin-top:0">限制、驅逐與丟棄原因</h3>
 <p><code>maxBytes</code>、<code>maxRequests</code> 可設全域與每個 band 的上限，超過就回 429；排隊中的請求有 TTL；也可以驅逐正在執行的負優先權請求，讓位給高優先權請求。agent 工作負載可用 program-aware fairness 的 turn-priority：分數 ＝ 回合數 ＋ w × 隊首等待秒數，讓已經跑了很多輪的 agent 先完成（實驗性）。丟棄原因寫在 response header <code>x-llm-d-request-dropped-reason</code>：</p>
 <dl class="drop"><dt>rejected-saturated</dt><dd>容量已滿</dd><dt>rejected-ttl-expired</dt><dd>排隊逾時</dd><dt>evicted</dt><dd>執行中被驅逐</dd><dt>rejected-no-endpoints</dt><dd>沒有可用 Pod</dd><dt>rejected-context-cancelled</dt><dd>Client 已斷線</dd><dt>rejected-shutting-down</dt><dd>EPP 正在關閉</dd><dt>rejected-internal</dt><dd>內部錯誤</dd></dl>
-</div><aside class="note"><a data-s="d:docs/api-reference/epp-http-headers.md">epp-http-headers.md</a>header 與丟棄原因的完整定義</aside></div>
+</div><aside class="note"><a data-source="llm-d:docs/api-reference/epp-http-headers.md">epp-http-headers.md</a>header 與丟棄原因的完整定義</aside></div>
 </section>
 
 <section class="wrap" id="prefix">
@@ -423,24 +423,24 @@ schedulingProfiles:
 <tr><td>多個 EPP 副本</td><td>副本之間可同步 prefix 視窗</td><td>pod discovery 模式下，每個 EPP 各自訂閱每個 Pod 的 :5557</td></tr>
 <tr><td>成本</td><td>很低</td><td>每個請求一次 tokenization，加上索引的記憶體</td></tr>
 </tbody></table></div>
-<div class="row"><p>Precise 的細節：EPP 自己算的 key（request key）與 vLLM 的 block hash（engine key）不同。request key ＝ FNV-64a(CBOR(parentHash, tokenChunk, extra))，以 hashSeed 與模型名稱為種子；EPP 另外記一張 engine key 對 request key 的表，收到 BlockRemoved 時才知道要刪哪一筆。多模態的 extra_keys 與 LoRA 名稱也會併入 key。事件依 Pod id 的 FNV-1a 分片處理，同一 Pod 的事件保證依序套用。索引可放在記憶體（兩層 LRU，預設）、成本感知的 Ristretto，或 Redis / Valkey。vLLM 端以 <code>--kv-events-config</code> 開啟事件發布。</p><aside class="note"><a data-s="r:pkg/kvcache/indexer.go#L182">pkg/kvcache/indexer.go:182</a>ScoreTokens()<a data-s="r:pkg/kvevents/zmq_subscriber.go#L143">pkg/kvevents/zmq_subscriber.go:143</a>ZMQ 訂閱<a data-s="v:vllm/distributed/kv_events.py#L59">vllm kv_events.py:59</a>BlockStored 的欄位<a data-s="v:vllm/distributed/kv_events.py#L321">vllm kv_events.py:321</a>ZmqEventPublisher，預設 tcp://*:5557</aside></div>
+<div class="row"><p>Precise 的細節：EPP 自己算的 key（request key）與 vLLM 的 block hash（engine key）不同。request key ＝ FNV-64a(CBOR(parentHash, tokenChunk, extra))，以 hashSeed 與模型名稱為種子；EPP 另外記一張 engine key 對 request key 的表，收到 BlockRemoved 時才知道要刪哪一筆。多模態的 extra_keys 與 LoRA 名稱也會併入 key。事件依 Pod id 的 FNV-1a 分片處理，同一 Pod 的事件保證依序套用。索引可放在記憶體（兩層 LRU，預設）、成本感知的 Ristretto，或 Redis / Valkey。vLLM 端以 <code>--kv-events-config</code> 開啟事件發布。</p><aside class="note"><a data-source="router:pkg/kvcache/indexer.go#L182">pkg/kvcache/indexer.go:182</a>ScoreTokens()<a data-source="router:pkg/kvevents/zmq_subscriber.go#L143">pkg/kvevents/zmq_subscriber.go:143</a>ZMQ 訂閱<a data-source="vllm:vllm/distributed/kv_events.py#L59">vllm kv_events.py:59</a>BlockStored 的欄位<a data-source="vllm:vllm/distributed/kv_events.py#L321">vllm kv_events.py:321</a>ZmqEventPublisher，預設 tcp://*:5557</aside></div>
 </section>
 
-<section class="wrap" id="pd">
+<section class="wrap" id="prefill-decode-disaggregation">
 <h2>P/D 分離：長 prompt 交給別台算，KV 用 RDMA 搬過來</h2>
-<div class="row"><p>prefill 一次處理整段 prompt，吃的是算力；decode 每步只產生一個 token，卻要讀完全部 KV，吃的是記憶體頻寬。兩者擠在同一台時，長 prompt 的 prefill 會卡住其他請求的 decode，TPOT 跟著抖動，也沒辦法依各自的需求擴縮。P/D 分離把兩種工作放到不同 Pod（label <code>llm-d.ai/role</code> 為 prefill 或 decode），中間用 NIXL 搬 KV。</p><aside class="note"><a data-s="d:docs/architecture/disaggregation/pd-disaggregation.md">pd-disaggregation.md</a>設計文件</aside></div>
+<div class="row"><p>prefill 一次處理整段 prompt，吃的是算力；decode 每步只產生一個 token，卻要讀完全部 KV，吃的是記憶體頻寬。兩者擠在同一台時，長 prompt 的 prefill 會卡住其他請求的 decode，TPOT 跟著抖動，也沒辦法依各自的需求擴縮。P/D 分離把兩種工作放到不同 Pod（label <code>llm-d.ai/role</code> 為 prefill 或 decode），中間用 NIXL 搬 KV。</p><aside class="note"><a data-source="llm-d:docs/architecture/disaggregation/pd-disaggregation.md">pd-disaggregation.md</a>設計文件</aside></div>
 <figure>
-<div class="scroll"><svg class="dg seq" id="seqB" role="img" aria-label="P/D 分離時序圖：EPP 選出 decode Pod 與 prefill Pod；Envoy 把請求送到 decode Pod 的 sidecar；sidecar 先請 prefill vLLM 做 prefill 並取得 KV 參數，再把參數交給 decode vLLM；decode vLLM 透過 NIXL RDMA 從 prefill GPU 讀取 KV blocks，然後串流回應。"></svg></div>
+<div class="scroll"><svg class="diagram sequence-diagram" id="sequence-prefill-decode" role="img" aria-label="P/D 分離時序圖：EPP 選出 decode Pod 與 prefill Pod；Envoy 把請求送到 decode Pod 的 sidecar；sidecar 先請 prefill vLLM 做 prefill 並取得 KV 參數，再把參數交給 decode vLLM；decode vLLM 透過 NIXL RDMA 從 prefill GPU 讀取 KV blocks，然後串流回應。"></svg></div>
 <figcaption><b>圖 5　P/D 分離的時序（vLLM，nixlv2 connector）。</b>EPP 只做一次決定，兩階段的協調由 decode Pod 前面的 routing sidecar 執行。KV 不經過 Proxy 也不經過 sidecar，而是 GPU 對 GPU 直接傳。</figcaption>
 </figure>
 <ol class="steps">
-<li class="row"><div><b>EPP 決定拆不拆。</b>disagg-profile-handler 一定先跑 decode profile 選出 decode Pod，再問 decider 要不要另外 prefill。always-disagg-pd-decider 一律拆，是 P/D 指南的設定；prefix-based-pd-decider 只在 decode Pod 上未命中的 tokens ≥ nonCachedTokens、且 prompt ≥ promptTokens 時才拆，因為已快取的部分不值得搬。要拆就再跑 prefill profile，把 prefill Pod 位址放進 <code>x-llm-d-prefiller-host-port</code>。指南的兩個 profile：prefill ＝ prefill-filter → prefix-cache-affinity-filter → token-load-scorer；decode ＝ decode-filter → active-request-scorer。</div><aside class="note"><a data-s="d:guides/pd-disaggregation/router/pd-disaggregation.values.yaml">pd-disaggregation.values.yaml</a>指南的 EPP 設定<a data-s="r:pkg/epp/framework/plugins/scheduling/profilehandler/disagg/README.md">profilehandler/disagg/README.md</a>decider 規則</aside></li>
-<li class="row"><div><b>sidecar 先送 prefill。</b>Envoy 把請求送到 decode Pod 的 sidecar（:8000）。sidecar 對 prefill Pod 送同一個請求，但 max_tokens 改成 1，並附上 <code>kv_transfer_params: {do_remote_decode: true}</code>。prefill vLLM 算完整段 prompt 後不釋放這些 KV blocks，而是以租約保留（可由心跳延長），回應裡帶回 <code>do_remote_prefill</code>、<code>remote_block_ids</code>、<code>remote_engine_id</code>、<code>remote_host</code>、<code>remote_port</code> 等參數。</div><aside class="note"><a data-s="r:pkg/sidecar/proxy/connector_nixlv2.go#L292">sidecar/proxy/connector_nixlv2.go:292</a>runNIXLV2Serial()<a data-s="v:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py#L196">nixl/pull_scheduler.py:196</a>prefill 端 request_finished()：延後釋放並回傳參數</aside></li>
-<li class="row"><div><b>decode 拉 KV。</b>sidecar 把這組參數注入原請求，轉給同 Pod 的 decode vLLM（:8200）。decode 端的 NixlConnector 看到 do_remote_prefill，就把遠端 blocks 當成可非同步載入的命中，透過 NIXL（UCX、UCCL 或 libfabric，走 InfiniBand、RoCE 或 EFA 的 GPUDirect RDMA）直接從 prefill GPU 讀進自己的 GPU，讀完通知 prefill 端釋放。兩端第一次往來時以 ZMQ 交換 NIXL metadata（側通道埠 5600）。</div><aside class="note"><a data-s="v:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py#L37">nixl/pull_scheduler.py:37</a>decode 端 get_num_new_matched_tokens()：回報可非同步載入<a data-s="v:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py#L169">nixl/pull_worker.py:169</a>_read_blocks_for_req()：NIXL 讀取</aside></li>
-<li class="row"><div><b>正常 decode 與失敗處理。</b>之後就是一般的 decode，SSE 經 sidecar、Envoy 回到 Client。prefill 回伺服器錯誤時，sidecar 改由 decode Pod 自己 prefill；KV 拉取失敗時，<code>kv_load_failure_policy=recompute</code> 讓 decode 端重算。SGLang 的做法不同：用 bootstrap_host、bootstrap_port、bootstrap_room 讓兩端同時開工。</div><aside class="note"><a data-s="d:guides/pd-disaggregation/modelserver/gpu/vllm/base/disaggregatedset.yaml#L182">disaggregatedset.yaml:182</a>sidecar 參數<a data-s="d:guides/pd-disaggregation/modelserver/gpu/vllm/base/disaggregatedset.yaml#L207">disaggregatedset.yaml:207</a>decode 的 kv-transfer-config</aside></li>
+<li class="row"><div><b>EPP 決定拆不拆。</b>disagg-profile-handler 一定先跑 decode profile 選出 decode Pod，再問 decider 要不要另外 prefill。always-disagg-pd-decider 一律拆，是 P/D 指南的設定；prefix-based-pd-decider 只在 decode Pod 上未命中的 tokens ≥ nonCachedTokens、且 prompt ≥ promptTokens 時才拆，因為已快取的部分不值得搬。要拆就再跑 prefill profile，把 prefill Pod 位址放進 <code>x-llm-d-prefiller-host-port</code>。指南的兩個 profile：prefill ＝ prefill-filter → prefix-cache-affinity-filter → token-load-scorer；decode ＝ decode-filter → active-request-scorer。</div><aside class="note"><a data-source="llm-d:guides/pd-disaggregation/router/pd-disaggregation.values.yaml">pd-disaggregation.values.yaml</a>指南的 EPP 設定<a data-source="router:pkg/epp/framework/plugins/scheduling/profilehandler/disagg/README.md">profilehandler/disagg/README.md</a>decider 規則</aside></li>
+<li class="row"><div><b>sidecar 先送 prefill。</b>Envoy 把請求送到 decode Pod 的 sidecar（:8000）。sidecar 對 prefill Pod 送同一個請求，但 max_tokens 改成 1，並附上 <code>kv_transfer_params: {do_remote_decode: true}</code>。prefill vLLM 算完整段 prompt 後不釋放這些 KV blocks，而是以租約保留（可由心跳延長），回應裡帶回 <code>do_remote_prefill</code>、<code>remote_block_ids</code>、<code>remote_engine_id</code>、<code>remote_host</code>、<code>remote_port</code> 等參數。</div><aside class="note"><a data-source="router:pkg/sidecar/proxy/connector_nixlv2.go#L292">sidecar/proxy/connector_nixlv2.go:292</a>runNIXLV2Serial()<a data-source="vllm:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py#L196">nixl/pull_scheduler.py:196</a>prefill 端 request_finished()：延後釋放並回傳參數</aside></li>
+<li class="row"><div><b>decode 拉 KV。</b>sidecar 把這組參數注入原請求，轉給同 Pod 的 decode vLLM（:8200）。decode 端的 NixlConnector 看到 do_remote_prefill，就把遠端 blocks 當成可非同步載入的命中，透過 NIXL（UCX、UCCL 或 libfabric，走 InfiniBand、RoCE 或 EFA 的 GPUDirect RDMA）直接從 prefill GPU 讀進自己的 GPU，讀完通知 prefill 端釋放。兩端第一次往來時以 ZMQ 交換 NIXL metadata（側通道埠 5600）。</div><aside class="note"><a data-source="vllm:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py#L37">nixl/pull_scheduler.py:37</a>decode 端 get_num_new_matched_tokens()：回報可非同步載入<a data-source="vllm:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py#L169">nixl/pull_worker.py:169</a>_read_blocks_for_req()：NIXL 讀取</aside></li>
+<li class="row"><div><b>正常 decode 與失敗處理。</b>之後就是一般的 decode，SSE 經 sidecar、Envoy 回到 Client。prefill 回伺服器錯誤時，sidecar 改由 decode Pod 自己 prefill；KV 拉取失敗時，<code>kv_load_failure_policy=recompute</code> 讓 decode 端重算。SGLang 的做法不同：用 bootstrap_host、bootstrap_port、bootstrap_room 讓兩端同時開工。</div><aside class="note"><a data-source="llm-d:guides/pd-disaggregation/modelserver/gpu/vllm/base/disaggregatedset.yaml#L182">disaggregatedset.yaml:182</a>sidecar 參數<a data-source="llm-d:guides/pd-disaggregation/modelserver/gpu/vllm/base/disaggregatedset.yaml#L207">disaggregatedset.yaml:207</a>decode 的 kv-transfer-config</aside></li>
 </ol>
 <div class="row" style="margin-top:18px"><div>
-<div class="code"><div class="codeh"><span>vLLM 參數（取自 P/D 指南）</span><button type="button" data-for="cfg2">複製</button></div><pre id="cfg2"># prefill Pod
+<div class="code"><div class="code-header"><span>vLLM 參數（取自 P/D 指南）</span><button type="button" data-for="configuration-2">複製</button></div><pre id="configuration-2"># prefill Pod
 --kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_producer","kv_buffer_device":"cuda","kv_connector_extra_config":{"backends":["UCX"]}}'
 
 # decode Pod：sidecar 監聽 :8000，vLLM 監聽 :8200
@@ -450,17 +450,17 @@ schedulingProfiles:
 <p>針對 DeepSeek、Kimi 這類大型 MoE 模型。attention 以 data parallel 複製，MLP 的專家分散到多張 GPU（expert parallel），token 透過 DeepEP 或 MoRI-EP 做 all-to-all 交換；多節點由 LeaderWorkerSet 當成一組排程、一起重啟。對 EPP 來說，每個 DP rank 的埠都是一個 endpoint（DP-aware routing）。通常與 P/D 一起使用。</p>
 <h3>Coordinator：多階段流程（實驗性）</h3>
 <p>多模態請求要先把圖片編碼（encode），再 prefill、decode。Coordinator 接下請求後依序執行 replace-media-urls → render → conditional-decode → encode → prefill → decode，每個階段各呼叫一次 EPP，以 <code>x-llm-d-epp-profile</code> header 指定 profile。conditional-decode 帶 <code>Prefer: if-available</code>，EPP 若無法直接服務就回 412，再走完整流程。</p>
-</div><aside class="note"><a data-s="d:docs/architecture/disaggregation/wide-expert-parallelism.md">wide-expert-parallelism.md</a>Wide-EP 設計<a data-s="r:README.coord.md">llm-d-router README.coord.md</a>Coordinator 說明<a data-s="d:guides/coord-disaggregation/README.md">guides/coord-disaggregation</a>Coordinator 指南</aside></div>
+</div><aside class="note"><a data-source="llm-d:docs/architecture/disaggregation/wide-expert-parallelism.md">wide-expert-parallelism.md</a>Wide-EP 設計<a data-source="router:README.coord.md">llm-d-router README.coord.md</a>Coordinator 說明<a data-source="llm-d:guides/coord-disaggregation/README.md">guides/coord-disaggregation</a>Coordinator 指南</aside></div>
 </section>
 
-<section class="wrap" id="kv">
+<section class="wrap" id="key-value-cache">
 <h2>KV cache 分層：GPU 放不下的，往下一層放</h2>
 <figure>
 <div class="tiers">
-<div class="tier t1"><span style="--w:36%">GPU HBM</span><p>attention 直接讀取；vLLM 的 KV cache 與 APC。每張 GPU 約幾十 GB 可用。</p></div>
-<div class="tier t2"><span style="--w:56%">CPU DRAM</span><p>OffloadingConnector 以非同步 GPU DMA 搬進搬出，是分層的主層。</p></div>
-<div class="tier t3"><span style="--w:78%">本機或共享檔案系統</span><p>TieringOffloadingSpec 的 fs 次層；不會自己淘汰，由 PVC Evictor 清理。</p></div>
-<div class="tier t4"><span style="--w:100%">物件儲存、其他 Pod</span><p>obj 與 p2p 次層；P2P 經 NIXL 做 CPU 到 CPU 的搬運（實驗性）。</p></div>
+<div class="tier tier-1"><span style="--width:36%">GPU HBM</span><p>attention 直接讀取；vLLM 的 KV cache 與 APC。每張 GPU 約幾十 GB 可用。</p></div>
+<div class="tier tier-2"><span style="--width:56%">CPU DRAM</span><p>OffloadingConnector 以非同步 GPU DMA 搬進搬出，是分層的主層。</p></div>
+<div class="tier tier-3"><span style="--width:78%">本機或共享檔案系統</span><p>TieringOffloadingSpec 的 fs 次層；不會自己淘汰，由 PVC Evictor 清理。</p></div>
+<div class="tier tier-4"><span style="--width:100%">物件儲存、其他 Pod</span><p>obj 與 p2p 次層；P2P 經 NIXL 做 CPU 到 CPU 的搬運（實驗性）。</p></div>
 </div>
 <figcaption><b>圖 6　KV cache 的四層。</b>越往下容量越大、越慢；從下層載入的成本，仍遠低於對長 prompt 重做 prefill。</figcaption>
 </figure>
@@ -468,16 +468,16 @@ schedulingProfiles:
 <p>vLLM 的 OffloadingConnector（<code>--kv-offloading-backend native --kv-offloading-size</code>）以非同步 GPU DMA 把 KV blocks 搬到 CPU；TieringOffloadingSpec 以 CPU 為主層，再接 fs、obj、p2p 次層。llm-d-kv-cache 原本的 fs backend 已被 vLLM 內建的 fs 層取代（最後版本 0.23），repo 只剩 PVC Evictor 等工具。對長 prompt，從下層載入最多可比重算快 16 倍。也可以改用 LMCache、Mooncake、NVIDIA KVBM；SGLang 則用 HiCache。precise 模式下，KV 事件也會回報 block 在哪一層，EPP 計分時 GPU 命中權重 1.0、CPU 命中 0.8。</p>
 <h3>P2P KV 共享（實驗性）</h3>
 <p>被排到的 Pod 沒有快取、另一個 Pod 的 CPU 層卻有時，p2p-source-producer 找出來源 Pod（多出的命中 tokens 要超過 minCachedTokenDelta 才值得搬），sidecar 在請求裡注入 <code>kv_transfer_params.remote_kv_source</code>，目標 vLLM 透過 NIXL 做 CPU 到 CPU 的搬運。前提：PYTHONHASHSEED 與 block size 相同、TP 配置相同、開啟 KV 事件，且 CPU 層比 GPU KV 大。</p>
-</div><aside class="note"><a data-s="v:vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py">offloading_connector.py</a>vLLM 的卸載 connector<a data-s="d:docs/architecture/kv-management/kv-offloader.md">kv-offloader.md</a>分層設計<a data-s="d:docs/architecture/kv-management/p2p-kv-cache-sharing.md">p2p-kv-cache-sharing.md</a>P2P 設計</aside></div>
+</div><aside class="note"><a data-source="vllm:vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py">offloading_connector.py</a>vLLM 的卸載 connector<a data-source="llm-d:docs/architecture/kv-management/kv-offloader.md">kv-offloader.md</a>分層設計<a data-source="llm-d:docs/architecture/kv-management/p2p-kv-cache-sharing.md">p2p-kv-cache-sharing.md</a>P2P 設計</aside></div>
 </section>
 
-<section class="wrap" id="ops">
+<section class="wrap" id="operations">
 <h2>擴縮、高可用與上線</h2>
 <div class="row"><div>
 <h3 style="margin-top:0">自動擴縮：KEDA 直接讀推論指標</h3>
 <p>原本的 WVA（Workload Variant Autoscaler）在 main 已棄用，最後版本是 release-0.9 分支的 v0.9.0；repo 已改名 llm-d-autoscaling，現在放 KEDA 範本、評估平台，以及只讀不改的 scaling-advisor 工具。擴縮由 KEDA 負責：ScaledObject 從 Prometheus 讀 EPP 與 vLLM 的指標，經 KEDA 管理的 HPA 調整 Deployment 副本數，中間沒有自訂 controller，也不需要 Prometheus Adapter。prefill 與 decode 各有自己的 ScaledObject。可用訊號包括在途請求、佇列深度、飽和度、token backlog、未命中並行量與預估延遲，並支援 scale-to-zero。</p>
 <p>SLO-aware 範本的控制律：s ＝ max(P90 TTFT ÷ TTFT 目標, P90 TPOT ÷ TPOT 目標)，上限 2，取 45 秒平均；s 高於 0.55 擴容、低於 0.40 縮容，並把 Pod 約 100 秒的暖機時間算進去。</p>
-</div><aside class="note"><a data-s="a:README.md">llm-d-autoscaling README</a>WVA 棄用說明與 KEDA 範本<a data-s="d:docs/architecture/autoscaling/keda-epp.md">keda-epp.md</a>KEDA 與 EPP 指標<a data-s="d:docs/architecture/autoscaling/slo-aware-keda.md">slo-aware-keda.md</a>SLO-aware 控制律</aside></div>
+</div><aside class="note"><a data-source="workload-variant-autoscaler:README.md">llm-d-autoscaling README</a>WVA 棄用說明與 KEDA 範本<a data-source="llm-d:docs/architecture/autoscaling/keda-epp.md">keda-epp.md</a>KEDA 與 EPP 指標<a data-source="llm-d:docs/architecture/autoscaling/slo-aware-keda.md">slo-aware-keda.md</a>SLO-aware 控制律</aside></div>
 <h3>Router 高可用</h3>
 <div class="wide"><table class="stack"><thead><tr><th>模式</th><th>做法</th><th>效果</th></tr></thead><tbody>
 <tr><td>All-active</td><td>多個 EPP 副本同時服務 ext_proc 串流</td><td>吞吐：2 副本 2.0×、3 副本 2.7×、4 副本 3.5×</td></tr>
@@ -489,7 +489,7 @@ schedulingProfiles:
 <p>每個副本的 prefix 索引與 flow control 佇列各自維護（approximate 模式可同步 prefix 視窗，precise 模式各自訂閱 KV 事件）。EPP 全部失效時，failureMode: FailOpen 讓流量繞過 EPP。</p>
 <h3>上線與編排</h3>
 <p>DisaggregatedSet 把一組 prefill 與 decode 當成有版本的 slice 管理；滾動更新時，disaggregatedset-rollout-screener 讓每個請求的 prefill 與 decode 落在同一個版本，因為不同版本之間的 KV 不一定能互通。LeaderWorkerSet 讓多節點的 wide-EP 以 gang 方式排程，任一成員失敗就整組重啟。InferenceModelRewrite 依權重改寫 model 名稱，做 canary 或 LoRA 流量切分。Fast model actuation（launcher Pod 預先就位、sleep/wake）、Pod snapshot 與 ModelExpress P2P 權重傳輸，則是用來縮短擴容與換模型時的冷啟動。</p>
-</div><aside class="note"><a data-s="d:docs/operations/components/router-high-availability.md">router-high-availability.md</a>HA 模式與數據<a data-s="d:docs/architecture/model-server-orchestration/disaggregatedset.md">disaggregatedset.md</a>版本化的 P/D slice<a data-s="d:docs/architecture/model-server-orchestration/leaderworkerset.md">leaderworkerset.md</a>多節點 gang 排程</aside></div>
+</div><aside class="note"><a data-source="llm-d:docs/operations/components/router-high-availability.md">router-high-availability.md</a>HA 模式與數據<a data-source="llm-d:docs/architecture/model-server-orchestration/disaggregatedset.md">disaggregatedset.md</a>版本化的 P/D slice<a data-source="llm-d:docs/architecture/model-server-orchestration/leaderworkerset.md">leaderworkerset.md</a>多節點 gang 排程</aside></div>
 </section>
 
 <section class="wrap" id="guides">
@@ -499,41 +499,41 @@ schedulingProfiles:
 </div>
 <p class="note">● 使用　○ 部分變體使用。Prefix 欄：近似＝EPP 依自己的路由紀錄估計，精確＝依 vLLM 的 KV 事件。編排欄：Deploy＝Deployment，DS＝DisaggregatedSet，LWS＝LeaderWorkerSet。成熟度依 guides/README.md 與各指南 README；只有少數指南寫明 Tier。</p>
 </div>
-<div class="scroll"><table class="mx"><thead><tr><th>指南與成熟度</th><th>引擎</th><th>Prefix</th><th>Flow control</th><th>延遲預測</th><th>P/D 分離</th><th>KV 卸載</th><th>NIXL</th><th>KEDA</th><th>編排</th><th>其他元件</th></tr></thead><tbody>
-<tr class="gh"><th colspan="11" scope="colgroup">基礎路由</th></tr>
-<tr><td><a data-s="d:guides/optimized-baseline/README.md">Optimized Baseline</a><small>列出</small></td><td class="t">vLLM、SGLang、TRT-LLM、ATOM</td><td class="t">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">14 種加速器；TPU 動態切片用 LWS 與 Kueue</td></tr>
-<tr><td><a data-s="d:guides/predicted-latency-routing/README.md">Predicted Latency</a><small>列出</small></td><td class="t">vLLM、SGLang</td><td class="t">近似</td><td></td><td class="y"></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">llm-d-latency-predictor；SLO 模式加 admitter</td></tr>
-<tr><td><a data-s="d:guides/precise-prefix-cache-routing/README.md">Precise Prefix Cache</a><small>列出</small></td><td class="t">vLLM、SGLang</td><td class="t">精確</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">vLLM KV 事件（ZMQ）；render tokenizer 池</td></tr>
-<tr class="gh"><th colspan="11" scope="colgroup">KV cache 管理</th></tr>
-<tr><td><a data-s="d:guides/tiered-prefix-cache/README.md">Tiered Prefix Cache</a><small>列出</small></td><td class="t">vLLM、SGLang</td><td class="t">近似</td><td></td><td></td><td></td><td class="y"></td><td></td><td></td><td class="t">Deploy</td><td class="t">原生卸載、LMCache 或 Mooncake Store 三選一</td></tr>
-<tr><td><a data-s="d:guides/p2p-kv-cache-sharing/README.md">P2P KV Cache Sharing</a><small>實驗</small></td><td class="t">vLLM</td><td class="t">精確</td><td></td><td></td><td></td><td class="y"></td><td class="y"></td><td></td><td class="t">Deploy</td><td class="t">p2p-source-producer；NIXL 走 TCP 或 RDMA</td></tr>
-<tr><td><a data-s="d:guides/hyperconverged-cephfs/README.md">Hyperconverged CephFS</a><small>列出</small></td><td class="t">vLLM</td><td class="t">近似</td><td></td><td></td><td></td><td class="y"></td><td></td><td></td><td class="t">Deploy</td><td class="t">Rook-Ceph：HBM → CPU → CephFS</td></tr>
-<tr class="gh"><th colspan="11" scope="colgroup">大模型</th></tr>
-<tr><td><a data-s="d:guides/pd-disaggregation/README.md">P/D Disaggregation</a><small>列出</small></td><td class="t">vLLM、SGLang</td><td class="t">近似</td><td></td><td></td><td class="y"></td><td></td><td class="y"></td><td></td><td class="t">DS</td><td class="t">可換 Mooncake、MoRI-IO 等傳輸；TPU 子切片用 Kueue</td></tr>
-<tr><td><a data-s="d:guides/wide-ep/README.md">Wide-EP</a><small>列出</small></td><td class="t">vLLM</td><td class="t">近似</td><td></td><td></td><td class="y"></td><td></td><td class="y"></td><td></td><td class="t">DS、LWS</td><td class="t">DeepEP（NVIDIA）、MoRI-EP（AMD）、XCCL（Intel）</td></tr>
-<tr class="gh"><th colspan="11" scope="colgroup">多模態</th></tr>
-<tr><td><a data-s="d:guides/multimodal-serving/README.md">Multimodal Serving</a><small>聚合版列出；E/PD、E/P/D 實驗</small></td><td class="t">vLLM、SGLang</td><td class="t">近似</td><td></td><td></td><td class="o"></td><td></td><td class="o"></td><td></td><td class="t">Deploy、DS</td><td class="t">編碼器快取經 NIXL 傳遞（ECCPU）</td></tr>
-<tr><td><a data-s="d:guides/omni-serving/README.md">Omni Serving</a><small>列出</small></td><td class="t">vLLM-Omni、SGLang</td><td class="t"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">語音、影像、影片輸出</td></tr>
-<tr class="gh"><th colspan="11" scope="colgroup">Agent 與多輪對話</th></tr>
-<tr><td><a data-s="d:guides/agentic-api/README.md">Agentic API</a><small>實驗</small></td><td class="t">vLLM、SGLang</td><td class="t">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">agentic-api 與 PostgreSQL</td></tr>
-<tr><td><a data-s="d:guides/agent-substrate/README.md">Agent Substrate</a><small>Tier 1 實驗</small></td><td class="t">vLLM</td><td class="t">近似</td><td class="y"></td><td></td><td></td><td class="y"></td><td></td><td></td><td class="t">Deploy</td><td class="t">Agent Substrate、gVisor 沙箱、三個優先權帶</td></tr>
-<tr><td><a data-s="d:guides/turn-priority-fairness/README.md">Turn-Priority Fairness</a><small>Tier 2，列於實驗區</small></td><td class="t">vLLM</td><td class="t"></td><td class="y"></td><td></td><td></td><td class="y"></td><td></td><td></td><td class="t">Deploy</td><td class="t">依對話輪數排隊（program-aware-fairness）</td></tr>
-<tr><td><a data-s="d:guides/thunder-agent/README.md">ThunderAgent</a><small>Tier 2，列於實驗區</small></td><td class="t">vLLM</td><td class="t"></td><td class="y"></td><td></td><td></td><td class="y"></td><td></td><td></td><td class="t">Deploy</td><td class="t">依每台 KV 用量做 session 准入</td></tr>
-<tr class="gh"><th colspan="11" scope="colgroup">營運</th></tr>
-<tr><td><a data-s="d:guides/flow-control/README.md">Flow Control</a><small>列出</small></td><td class="t">vLLM</td><td class="t">近似</td><td class="y"></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">InferenceObjective；優先權帶 100、0、-10</td></tr>
-<tr><td><a data-s="d:guides/workload-autoscaling/README.md">Workload Autoscaling</a><small>列出；Kueue 重新平衡為實驗</small></td><td class="t">vLLM</td><td class="t">近似</td><td></td><td></td><td></td><td></td><td></td><td class="y"></td><td class="t">Deploy</td><td class="t">Kueue；Prometheus Adapter 路徑已棄用</td></tr>
-<tr><td><a data-s="d:guides/fast-model-actuation/README.md">Fast Model Actuation</a><small>列出</small></td><td class="t">vLLM</td><td class="t"></td><td class="o"></td><td></td><td></td><td></td><td></td><td class="o"></td><td class="t">launcher</td><td class="t">fma-controllers；KEDA 版加上 flow control</td></tr>
-<tr><td><a data-s="d:guides/pod-snapshot/README.md">Pod Snapshot</a><small>列出</small></td><td class="t">vLLM、SGLang</td><td class="t">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">GKE Pod Snapshot、gVisor、GCS</td></tr>
-<tr><td><a data-s="d:guides/modelexpress-p2p/README.md">ModelExpress P2P</a><small>列出</small></td><td class="t">vLLM</td><td class="t"></td><td></td><td></td><td></td><td></td><td class="y"></td><td></td><td class="t">Deploy</td><td class="t">ModelExpress：NIXL 搬的是權重，不是 KV</td></tr>
-<tr><td><a data-s="d:guides/multi-model-routing/README.md">Multi-Model Routing</a><small>列出</small></td><td class="t">vLLM</td><td class="t">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">—</td><td class="t">需 Gateway 模式；IPP 依 model 選 pool</td></tr>
-<tr><td><a data-s="d:guides/rollouts/README.md">Rollouts</a><small>列出</small></td><td class="t">—</td><td class="t"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">—</td><td class="t">InferenceModelRewrite；Blue-Green 需 Gateway 模式</td></tr>
-<tr><td><a data-s="d:guides/runtime-inventory/README.md">Runtime Inventory</a><small>列出（僅文件）</small></td><td class="t">—</td><td class="t"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">—</td><td class="t">k8s-aibom 產生 ML-BOM</td></tr>
-<tr class="gh"><th colspan="11" scope="colgroup">實驗、批次與其他</th></tr>
-<tr><td><a data-s="d:guides/multi-cluster-routing/README.md">Multi-Cluster Routing</a><small>實驗，plugin 為 Alpha</small></td><td class="t">vLLM</td><td class="t"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">hub EPP 以 multicluster plugin 挑叢集</td></tr>
-<tr><td><a data-s="d:guides/coord-disaggregation/README.md">Coordinator Disaggregation</a><small>實驗</small></td><td class="t">vLLM</td><td class="t"></td><td></td><td></td><td class="y"></td><td></td><td class="y"></td><td></td><td class="t">DS</td><td class="t">Coordinator 逐階段呼叫 EPP；預設 Istio</td></tr>
-<tr><td><a data-s="d:guides/batch-serving/README.md">Batch Serving</a><small>非同步多租戶為 Tier 3</small></td><td class="t">vLLM</td><td class="t"></td><td class="y"></td><td></td><td></td><td></td><td></td><td></td><td class="t">Deploy</td><td class="t">llm-d-batch-gateway、llm-d-async</td></tr>
-<tr><td><a data-s="d:guides/no-kubernetes-deployment/README.md">No-Kubernetes</a><small>未列入索引</small></td><td class="t">vLLM</td><td class="t">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">行程</td><td class="t">EPP、Envoy、vLLM 以一般行程執行</td></tr>
-<tr><td><a data-s="d:guides/rl/README.md">RL</a><small>列出（僅文件）</small></td><td class="t">—</td><td class="t"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="t">—</td><td class="t">verl、py-inference-scheduler；Ray 或 Slurm</td></tr>
+<div class="scroll"><table class="matrix"><thead><tr><th>指南與成熟度</th><th>引擎</th><th>Prefix</th><th>Flow control</th><th>延遲預測</th><th>P/D 分離</th><th>KV 卸載</th><th>NIXL</th><th>KEDA</th><th>編排</th><th>其他元件</th></tr></thead><tbody>
+<tr class="group-heading"><th colspan="11" scope="colgroup">基礎路由</th></tr>
+<tr><td><a data-source="llm-d:guides/optimized-baseline/README.md">Optimized Baseline</a><small>列出</small></td><td class="text-cell">vLLM、SGLang、TRT-LLM、ATOM</td><td class="text-cell">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">14 種加速器；TPU 動態切片用 LWS 與 Kueue</td></tr>
+<tr><td><a data-source="llm-d:guides/predicted-latency-routing/README.md">Predicted Latency</a><small>列出</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">近似</td><td></td><td class="used"></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">llm-d-latency-predictor；SLO 模式加 admitter</td></tr>
+<tr><td><a data-source="llm-d:guides/precise-prefix-cache-routing/README.md">Precise Prefix Cache</a><small>列出</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">精確</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">vLLM KV 事件（ZMQ）；render tokenizer 池</td></tr>
+<tr class="group-heading"><th colspan="11" scope="colgroup">KV cache 管理</th></tr>
+<tr><td><a data-source="llm-d:guides/tiered-prefix-cache/README.md">Tiered Prefix Cache</a><small>列出</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">近似</td><td></td><td></td><td></td><td class="used"></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">原生卸載、LMCache 或 Mooncake Store 三選一</td></tr>
+<tr><td><a data-source="llm-d:guides/p2p-kv-cache-sharing/README.md">P2P KV Cache Sharing</a><small>實驗</small></td><td class="text-cell">vLLM</td><td class="text-cell">精確</td><td></td><td></td><td></td><td class="used"></td><td class="used"></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">p2p-source-producer；NIXL 走 TCP 或 RDMA</td></tr>
+<tr><td><a data-source="llm-d:guides/hyperconverged-cephfs/README.md">Hyperconverged CephFS</a><small>列出</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td></td><td></td><td></td><td class="used"></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">Rook-Ceph：HBM → CPU → CephFS</td></tr>
+<tr class="group-heading"><th colspan="11" scope="colgroup">大模型</th></tr>
+<tr><td><a data-source="llm-d:guides/pd-disaggregation/README.md">P/D Disaggregation</a><small>列出</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">近似</td><td></td><td></td><td class="used"></td><td></td><td class="used"></td><td></td><td class="text-cell">DS</td><td class="text-cell">可換 Mooncake、MoRI-IO 等傳輸；TPU 子切片用 Kueue</td></tr>
+<tr><td><a data-source="llm-d:guides/wide-ep/README.md">Wide-EP</a><small>列出</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td></td><td></td><td class="used"></td><td></td><td class="used"></td><td></td><td class="text-cell">DS、LWS</td><td class="text-cell">DeepEP（NVIDIA）、MoRI-EP（AMD）、XCCL（Intel）</td></tr>
+<tr class="group-heading"><th colspan="11" scope="colgroup">多模態</th></tr>
+<tr><td><a data-source="llm-d:guides/multimodal-serving/README.md">Multimodal Serving</a><small>聚合版列出；E/PD、E/P/D 實驗</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">近似</td><td></td><td></td><td class="partially-used"></td><td></td><td class="partially-used"></td><td></td><td class="text-cell">Deploy、DS</td><td class="text-cell">編碼器快取經 NIXL 傳遞（ECCPU）</td></tr>
+<tr><td><a data-source="llm-d:guides/omni-serving/README.md">Omni Serving</a><small>列出</small></td><td class="text-cell">vLLM-Omni、SGLang</td><td class="text-cell"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">語音、影像、影片輸出</td></tr>
+<tr class="group-heading"><th colspan="11" scope="colgroup">Agent 與多輪對話</th></tr>
+<tr><td><a data-source="llm-d:guides/agentic-api/README.md">Agentic API</a><small>實驗</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">agentic-api 與 PostgreSQL</td></tr>
+<tr><td><a data-source="llm-d:guides/agent-substrate/README.md">Agent Substrate</a><small>Tier 1 實驗</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td class="used"></td><td></td><td></td><td class="used"></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">Agent Substrate、gVisor 沙箱、三個優先權帶</td></tr>
+<tr><td><a data-source="llm-d:guides/turn-priority-fairness/README.md">Turn-Priority Fairness</a><small>Tier 2，列於實驗區</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td class="used"></td><td></td><td></td><td class="used"></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">依對話輪數排隊（program-aware-fairness）</td></tr>
+<tr><td><a data-source="llm-d:guides/thunder-agent/README.md">ThunderAgent</a><small>Tier 2，列於實驗區</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td class="used"></td><td></td><td></td><td class="used"></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">依每台 KV 用量做 session 准入</td></tr>
+<tr class="group-heading"><th colspan="11" scope="colgroup">營運</th></tr>
+<tr><td><a data-source="llm-d:guides/flow-control/README.md">Flow Control</a><small>列出</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td class="used"></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">InferenceObjective；優先權帶 100、0、-10</td></tr>
+<tr><td><a data-source="llm-d:guides/workload-autoscaling/README.md">Workload Autoscaling</a><small>列出；Kueue 重新平衡為實驗</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td></td><td></td><td></td><td></td><td></td><td class="used"></td><td class="text-cell">Deploy</td><td class="text-cell">Kueue；Prometheus Adapter 路徑已棄用</td></tr>
+<tr><td><a data-source="llm-d:guides/fast-model-actuation/README.md">Fast Model Actuation</a><small>列出</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td class="partially-used"></td><td></td><td></td><td></td><td></td><td class="partially-used"></td><td class="text-cell">launcher</td><td class="text-cell">fma-controllers；KEDA 版加上 flow control</td></tr>
+<tr><td><a data-source="llm-d:guides/pod-snapshot/README.md">Pod Snapshot</a><small>列出</small></td><td class="text-cell">vLLM、SGLang</td><td class="text-cell">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">GKE Pod Snapshot、gVisor、GCS</td></tr>
+<tr><td><a data-source="llm-d:guides/modelexpress-p2p/README.md">ModelExpress P2P</a><small>列出</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td></td><td></td><td></td><td></td><td class="used"></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">ModelExpress：NIXL 搬的是權重，不是 KV</td></tr>
+<tr><td><a data-source="llm-d:guides/multi-model-routing/README.md">Multi-Model Routing</a><small>列出</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">—</td><td class="text-cell">需 Gateway 模式；IPP 依 model 選 pool</td></tr>
+<tr><td><a data-source="llm-d:guides/rollouts/README.md">Rollouts</a><small>列出</small></td><td class="text-cell">—</td><td class="text-cell"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">—</td><td class="text-cell">InferenceModelRewrite；Blue-Green 需 Gateway 模式</td></tr>
+<tr><td><a data-source="llm-d:guides/runtime-inventory/README.md">Runtime Inventory</a><small>列出（僅文件）</small></td><td class="text-cell">—</td><td class="text-cell"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">—</td><td class="text-cell">k8s-aibom 產生 ML-BOM</td></tr>
+<tr class="group-heading"><th colspan="11" scope="colgroup">實驗、批次與其他</th></tr>
+<tr><td><a data-source="llm-d:guides/multi-cluster-routing/README.md">Multi-Cluster Routing</a><small>實驗，plugin 為 Alpha</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">hub EPP 以 multicluster plugin 挑叢集</td></tr>
+<tr><td><a data-source="llm-d:guides/coord-disaggregation/README.md">Coordinator Disaggregation</a><small>實驗</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td></td><td></td><td class="used"></td><td></td><td class="used"></td><td></td><td class="text-cell">DS</td><td class="text-cell">Coordinator 逐階段呼叫 EPP；預設 Istio</td></tr>
+<tr><td><a data-source="llm-d:guides/batch-serving/README.md">Batch Serving</a><small>非同步多租戶為 Tier 3</small></td><td class="text-cell">vLLM</td><td class="text-cell"></td><td class="used"></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">Deploy</td><td class="text-cell">llm-d-batch-gateway、llm-d-async</td></tr>
+<tr><td><a data-source="llm-d:guides/no-kubernetes-deployment/README.md">No-Kubernetes</a><small>未列入索引</small></td><td class="text-cell">vLLM</td><td class="text-cell">近似</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">行程</td><td class="text-cell">EPP、Envoy、vLLM 以一般行程執行</td></tr>
+<tr><td><a data-source="llm-d:guides/rl/README.md">RL</a><small>列出（僅文件）</small></td><td class="text-cell">—</td><td class="text-cell"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="text-cell">—</td><td class="text-cell">verl、py-inference-scheduler；Ray 或 Slurm</td></tr>
 </tbody></table></div>
 <div class="row"><div>
 <p>幾個看得出的模式：<b>P/D 與 Wide-EP 都配 NIXL 與 DisaggregatedSet</b>（Intel XPU 的 Wide-EP 改用 LWS），因為兩階段需要搬 KV、兩種角色需要一起版本化上線；<b>多輪 agent 類指南（Agent Substrate、Turn-Priority、ThunderAgent）都疊上 flow control 與 KV 卸載</b>，因為多輪對話的前綴要留得住、長任務不能餓死短請求；<b>KEDA 只出現在 Workload Autoscaling 與 Fast Model Actuation</b>，其餘指南的副本數是固定的。</p>
@@ -541,7 +541,7 @@ schedulingProfiles:
 </div></div>
 </section>
 
-<section class="wrap" id="hw">
+<section class="wrap" id="hardware">
 <h2>硬體：router 只有一份，差異都在模型伺服器的 overlay</h2>
 <div class="row"><div>
 <p>每份指南的目錄結構說明了 llm-d 怎麼支援這麼多種加速器：<code>router/</code> 只有一份設定，<code>modelserver/</code> 底下才依加速器分資料夾。EPP 看的是 OpenAI API、Prometheus 指標與 KV 事件這些共通介面，所以換硬體時要換的只有三樣：引擎映像、KV 傳輸後端、裝置與網路的申請方式。</p>
@@ -549,18 +549,18 @@ schedulingProfiles:
 <p class="note">指南數依各指南 <code>modelserver/</code> 下的加速器資料夾計算（共 12 種）。AWS 是 NVIDIA 加 EFA，在 P/D 指南以 <code>backends: ["LIBFABRIC"]</code> 的 overlay 提供。Intel Gaudi 目前沒有支援，只出現在範本的假想例子。</p>
 </div>
 <div class="wide"><table class="stack"><thead><tr><th>加速器</th><th>支援的指南數</th><th>引擎</th><th>KV 傳輸與 all-to-all</th><th>裝置與網路</th></tr></thead><tbody>
-<tr><td>NVIDIA GPU</td><td class="hn"><span class="bar"><i style="width:100%"></i></span>18</td><td>vLLM、SGLang、TensorRT-LLM、vLLM-Omni</td><td>NixlConnector＋UCX（預設）；Mooncake；Wide-EP 用 DeepEP</td><td>nvidia.com/gpu 或 DRA；RDMA 依雲端：GKE 的 DRANET、CoreWeave 的 rdma/ib、OpenShift 的 roce_gdr</td></tr>
-<tr><td>AMD ROCm</td><td class="hn"><span class="bar"><i style="width:39%"></i></span>7</td><td>vLLM、SGLang、ATOM、vLLM-Omni</td><td>NixlConnector 或 MoRIIOConnector；Wide-EP 用 MoRI-EP</td><td>amd.com/gpu</td></tr>
-<tr><td>Intel XPU</td><td class="hn"><span class="bar"><i style="width:50%"></i></span>9</td><td>vLLM、SGLang</td><td>NixlConnector＋UCX；Wide-EP 用 XCCL（oneCCL）</td><td>DRA gpu.intel.com；RDMA 經 DRANET 與 Intel Network Operator</td></tr>
-<tr><td>Google TPU</td><td class="hn"><span class="bar"><i style="width:39%"></i></span>7</td><td>vLLM TPU、vLLM-TorchTPU、SGLang TPU</td><td>tpu_inference 的 TPUConnector 系列，走 ICI、DCN</td><td>google.com/tpu；動態切片經 Kueue</td></tr>
-<tr><td>Rebellions NPU</td><td class="hn"><span class="bar"><i style="width:28%"></i></span>5</td><td>rbln-serve（vLLM 外掛平台）</td><td>RblnNixlConnector，RoCE VF</td><td>RBLN NPU Operator、DRA npu.rebellions.ai、DRANET</td></tr>
-<tr><td>x86 CPU</td><td class="hn"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM CPU、SGLang Xeon</td><td>無（沒有 P/D overlay）</td><td>每副本 64 核、64 GiB</td></tr>
-<tr><td>海光 BW1000</td><td class="hn"><span class="bar"><i style="width:11%"></i></span>2</td><td>SGLang</td><td>SGLang Mooncake，RoCE</td><td>hygon.com/hcunum、HAMi 排程器</td></tr>
-<tr><td>沐曦 C500X</td><td class="hn"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM（HAMi 映像）</td><td>NIXL，TCP</td><td>metax-tech.com/gpu</td></tr>
-<tr><td>天數智芯 BI-V150</td><td class="hn"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM</td><td>IluNixlConnector＋UCX</td><td>iluvatar.com/gpu</td></tr>
-<tr><td>壁仞 166M</td><td class="hn"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM</td><td>NIXL，RDMA，KV buffer 在 CPU</td><td>birentech.com/gpu、rdma/ib</td></tr>
-<tr><td>摩爾線程 S5000</td><td class="hn"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM、SGLang</td><td>MooncakeConnector；SGLang 的 MoE 用 DeepEP</td><td>mthreads.com/gpu、rdma</td></tr>
-<tr><td>燧原 S60</td><td class="hn"><span class="bar"><i style="width:6%"></i></span>1</td><td>vLLM（TopsRider）</td><td>無</td><td>DRA gcu.gcu-dra.enflame.com</td></tr>
+<tr><td>NVIDIA GPU</td><td class="guide-count"><span class="bar"><i style="width:100%"></i></span>18</td><td>vLLM、SGLang、TensorRT-LLM、vLLM-Omni</td><td>NixlConnector＋UCX（預設）；Mooncake；Wide-EP 用 DeepEP</td><td>nvidia.com/gpu 或 DRA；RDMA 依雲端：GKE 的 DRANET、CoreWeave 的 rdma/ib、OpenShift 的 roce_gdr</td></tr>
+<tr><td>AMD ROCm</td><td class="guide-count"><span class="bar"><i style="width:39%"></i></span>7</td><td>vLLM、SGLang、ATOM、vLLM-Omni</td><td>NixlConnector 或 MoRIIOConnector；Wide-EP 用 MoRI-EP</td><td>amd.com/gpu</td></tr>
+<tr><td>Intel XPU</td><td class="guide-count"><span class="bar"><i style="width:50%"></i></span>9</td><td>vLLM、SGLang</td><td>NixlConnector＋UCX；Wide-EP 用 XCCL（oneCCL）</td><td>DRA gpu.intel.com；RDMA 經 DRANET 與 Intel Network Operator</td></tr>
+<tr><td>Google TPU</td><td class="guide-count"><span class="bar"><i style="width:39%"></i></span>7</td><td>vLLM TPU、vLLM-TorchTPU、SGLang TPU</td><td>tpu_inference 的 TPUConnector 系列，走 ICI、DCN</td><td>google.com/tpu；動態切片經 Kueue</td></tr>
+<tr><td>Rebellions NPU</td><td class="guide-count"><span class="bar"><i style="width:28%"></i></span>5</td><td>rbln-serve（vLLM 外掛平台）</td><td>RblnNixlConnector，RoCE VF</td><td>RBLN NPU Operator、DRA npu.rebellions.ai、DRANET</td></tr>
+<tr><td>x86 CPU</td><td class="guide-count"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM CPU、SGLang Xeon</td><td>無（沒有 P/D overlay）</td><td>每副本 64 核、64 GiB</td></tr>
+<tr><td>海光 BW1000</td><td class="guide-count"><span class="bar"><i style="width:11%"></i></span>2</td><td>SGLang</td><td>SGLang Mooncake，RoCE</td><td>hygon.com/hcunum、HAMi 排程器</td></tr>
+<tr><td>沐曦 C500X</td><td class="guide-count"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM（HAMi 映像）</td><td>NIXL，TCP</td><td>metax-tech.com/gpu</td></tr>
+<tr><td>天數智芯 BI-V150</td><td class="guide-count"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM</td><td>IluNixlConnector＋UCX</td><td>iluvatar.com/gpu</td></tr>
+<tr><td>壁仞 166M</td><td class="guide-count"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM</td><td>NIXL，RDMA，KV buffer 在 CPU</td><td>birentech.com/gpu、rdma/ib</td></tr>
+<tr><td>摩爾線程 S5000</td><td class="guide-count"><span class="bar"><i style="width:11%"></i></span>2</td><td>vLLM、SGLang</td><td>MooncakeConnector；SGLang 的 MoE 用 DeepEP</td><td>mthreads.com/gpu、rdma</td></tr>
+<tr><td>燧原 S60</td><td class="guide-count"><span class="bar"><i style="width:6%"></i></span>1</td><td>vLLM（TopsRider）</td><td>無</td><td>DRA gcu.gcu-dra.enflame.com</td></tr>
 </tbody></table></div>
 <div class="row"><p>每份含模型伺服器設定的指南都支援 NVIDIA；AMD、Intel XPU、TPU 涵蓋主要的路由、KV 與 P/D 指南；其餘國產加速器多半只到 Optimized Baseline 與 P/D 兩份。KV 傳輸的選擇大致跟著硬體走：NVIDIA 與 Intel 用 NIXL 加 UCX，AMD 可改用 MoRI-IO，TPU 用 tpu_inference 自己的 connector，部分國產卡用 Mooncake 或各自的 NIXL 分支。</p></div>
 </section>
@@ -609,7 +609,7 @@ schedulingProfiles:
 </section>
 
 <section class="wrap" id="incubation">
-<h2>孵化中的方向：<span class="nw">llm-d</span> 接下來想解決什麼</h2>
+<h2>孵化中的方向：<span class="no-wrap">llm-d</span> 接下來想解決什麼</h2>
 <div class="row"><p>llm-d-incubation 的 repo 沒有穩定性承諾，但它們標出了專案正在探索的問題。依主題整理如下；名冊上的生態系元件與已併入的專案不在此列。</p></div>
 <div class="themes">
 <div><h3>RL 訓練的 rollout</h3><p>把 llm-d 當後訓練的生成後端：各家 RL 框架共用的 rollout 基礎設施、針對 RL 取樣的排程器，以及讓訓練與推論分時共用加速器的 snapshot 機制。</p><div class="chips" data-chips="llm-d-rl py-inference-scheduler llm-d-rl-time-slicing"></div></div>
@@ -622,11 +622,11 @@ schedulingProfiles:
 <div class="row"><p>已經畢業或被取代的：Coordinator 併入 llm-d-router；llm-d-modelservice 的 Helm chart 被指南的 kustomize 與 DisaggregatedSet 取代；incubation 的 llm-d-infra 是早期的 gateway Helm charts。</p></div>
 </section>
 
-<section class="wrap" id="repos">
+<section class="wrap" id="repositories">
 <h2>Repo 索引：本機 clone 的每一個 repo</h2>
 <div class="row"><p>每個 repo 都 clone 在同一層資料夾，資料夾名稱就是第一欄。llm-d 與孵化組織的 repo 是完整歷史；第三方多半是 shallow（只有最新 commit），要看歷史可在該 repo 執行 <code>git fetch --unshallow</code>。Git LFS 檔案只取了指標。</p></div>
-<div class="flt" role="group" aria-label="依身分篩選"><button type="button" data-k="all" aria-pressed="true">全部</button><button type="button" data-k="core" aria-pressed="false">核心</button><button type="button" data-k="eco" aria-pressed="false">生態系</button><button type="button" data-k="org" aria-pressed="false">llm-d 組織</button><button type="button" data-k="inc" aria-pressed="false">孵化</button><button type="button" data-k="tp" aria-pressed="false">第三方</button><button type="button" data-k="x" aria-pressed="false">已棄用</button><input id="repoQ" type="search" placeholder="搜尋名稱或角色" aria-label="搜尋 repo"><output id="repoN"></output></div>
-<div class="wide"><table class="stack" id="repoTbl"><thead><tr><th>資料夾</th><th>身分</th><th>層</th><th>角色</th><th>上游</th><th>Clone</th></tr></thead><tbody id="repoRows"></tbody></table></div>
+<div class="filters" role="group" aria-label="依身分篩選"><button type="button" data-category="all" aria-pressed="true">全部</button><button type="button" data-category="core" aria-pressed="false">核心</button><button type="button" data-category="ecosystem" aria-pressed="false">生態系</button><button type="button" data-category="organization" aria-pressed="false">llm-d 組織</button><button type="button" data-category="incubation" aria-pressed="false">孵化</button><button type="button" data-category="third-party" aria-pressed="false">第三方</button><button type="button" data-category="deprecated" aria-pressed="false">已棄用</button><input id="repository-search" type="search" placeholder="搜尋名稱或角色" aria-label="搜尋 repo"><output id="repository-count"></output></div>
+<div class="wide"><table class="stack" id="repository-table"><thead><tr><th>資料夾</th><th>身分</th><th>層</th><th>角色</th><th>上游</th><th>Clone</th></tr></thead><tbody id="repository-rows"></tbody></table></div>
 <div class="row"><p>沒有 clone 的：GKE Gateway（閉源）；llm-d 組織的 <code>.github</code> 與 <code>.project</code>（組織設定）；上游的上游，例如 Ray、JAX、XLA、Ceph；只出現在文件連結裡的個人 fork 與開發工具（yq、helm、kustomize 等）；只以映像提供、沒有公開原始碼位置的硬體廠商映像。</p></div>
 </section>
 
@@ -634,16 +634,16 @@ schedulingProfiles:
 <section class="wrap" id="read">
 <h2>讀碼路線：照請求的順序讀</h2>
 <div class="row"><div><ol>
-<li><a data-s="g:api/v1/inferencepool_types.go">inferencepool_types.go</a>：EPP 從哪裡知道有哪些 Pod</li>
-<li><a data-s="g:docs/proposals/004-endpoint-picker-protocol/README.md">Endpoint Picker Protocol</a>：Proxy 與 EPP 之間的約定</li>
-<li><a data-s="r:pkg/epp/handlers/server.go#L637">handlers/server.go:637</a>：ext_proc 主迴圈</li>
-<li><a data-s="r:pkg/epp/requestcontrol/director.go#L230">requestcontrol/director.go:230</a>：一個請求的總指揮</li>
-<li><a data-s="r:pkg/epp/requestcontrol/admission.go#L242">admission.go:242</a> 與 <a data-s="r:pkg/epp/flowcontrol/controller/controller.go#L281">controller.go:281</a>：排隊與派送</li>
-<li><a data-s="r:pkg/epp/scheduling/scheduler_profile.go#L142">scheduler_profile.go:142</a>：filter、score、pick</li>
-<li><a data-s="r:pkg/epp/framework/plugins/scheduling/filter/prefixcacheaffinity/plugin.go#L148">prefixcacheaffinity/plugin.go</a>：推薦設定的核心邏輯</li>
-<li><a data-s="r:pkg/epp/handlers/request.go#L223">handlers/request.go:223</a>：把目的地告訴 Proxy</li>
-<li><a data-s="r:pkg/sidecar/proxy/connector_nixlv2.go#L292">connector_nixlv2.go:292</a> 與 <a data-s="v:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py#L196">vLLM pull_scheduler.py:196</a>：P/D 的兩端</li>
-<li><a data-s="r:pkg/kvevents/zmq_subscriber.go#L143">zmq_subscriber.go:143</a> 與 <a data-s="r:pkg/kvcache/indexer.go#L182">indexer.go:182</a>：precise prefix 索引</li>
+<li><a data-source="gateway-api-inference-extension:api/v1/inferencepool_types.go">inferencepool_types.go</a>：EPP 從哪裡知道有哪些 Pod</li>
+<li><a data-source="gateway-api-inference-extension:docs/proposals/004-endpoint-picker-protocol/README.md">Endpoint Picker Protocol</a>：Proxy 與 EPP 之間的約定</li>
+<li><a data-source="router:pkg/epp/handlers/server.go#L637">handlers/server.go:637</a>：ext_proc 主迴圈</li>
+<li><a data-source="router:pkg/epp/requestcontrol/director.go#L230">requestcontrol/director.go:230</a>：一個請求的總指揮</li>
+<li><a data-source="router:pkg/epp/requestcontrol/admission.go#L242">admission.go:242</a> 與 <a data-source="router:pkg/epp/flowcontrol/controller/controller.go#L281">controller.go:281</a>：排隊與派送</li>
+<li><a data-source="router:pkg/epp/scheduling/scheduler_profile.go#L142">scheduler_profile.go:142</a>：filter、score、pick</li>
+<li><a data-source="router:pkg/epp/framework/plugins/scheduling/filter/prefixcacheaffinity/plugin.go#L148">prefixcacheaffinity/plugin.go</a>：推薦設定的核心邏輯</li>
+<li><a data-source="router:pkg/epp/handlers/request.go#L223">handlers/request.go:223</a>：把目的地告訴 Proxy</li>
+<li><a data-source="router:pkg/sidecar/proxy/connector_nixlv2.go#L292">connector_nixlv2.go:292</a> 與 <a data-source="vllm:vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py#L196">vLLM pull_scheduler.py:196</a>：P/D 的兩端</li>
+<li><a data-source="router:pkg/kvevents/zmq_subscriber.go#L143">zmq_subscriber.go:143</a> 與 <a data-source="router:pkg/kvcache/indexer.go#L182">indexer.go:182</a>：precise prefix 索引</li>
 </ol>
 <h3>第三方 repo：從哪個檔案切入</h3>
 <p>上游專案都很大，但跟 llm-d 接合的地方通常只有一兩個檔案。連結指向本機 clone 的同一個 commit。</p>
@@ -679,255 +679,256 @@ schedulingProfiles:
 
 <script>
 {
-const GH={ipp:'https://github.com/llm-d/llm-d-inference-payload-processor/blob/373c6b25056a848be71792395ce4add108d9d682/',as:'https://github.com/llm-d/llm-d-async/blob/94830428cd1ee47e1a9182f4982e757e7701d022/',bg:'https://github.com/llm-d/llm-d-batch-gateway/blob/56ec8400e3cd0c72b2f71a01b6c55a1f565b994a/',ae:'https://github.com/llm-d/llm-d-api-extensions/blob/ef39afc0b28024347a420c513427ea1d706076b2/',lw:'https://github.com/kubernetes-sigs/lws/blob/0d035248cffb392dc8415805adb69a9a5c118251/',r:'https://github.com/llm-d/llm-d-router/blob/d40d35861332ddab412a0ceb4ea85177801592cd/',g:'https://github.com/kubernetes-sigs/gateway-api-inference-extension/blob/f6274684049e1fdda587d8adfe6d7f07032c083e/',v:'https://github.com/vllm-project/vllm/blob/d4167fa44dcdf9d5ff0fb202b9aa8833172f1d92/',d:'https://github.com/llm-d/llm-d/blob/b6d85b7520912f47b371080c3fc16a6a6090217a/',p:'https://github.com/llm-d/llm-d-latency-predictor/blob/51e801acb515d2cd49342ce63da04ffd5cea0f7c/',a:'https://github.com/llm-d/llm-d-workload-variant-autoscaler/blob/d571e68013c2d9de1205f54cdf36de51b10a0eec/'};
-for(const a of document.querySelectorAll('a[data-s]')){const s=a.dataset.s,i=s.indexOf(':'),b=GH[s.slice(0,i)];if(b)a.href=b+s.slice(i+1)}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const tw=s=>[...String(s)].reduce((a,c)=>a+(c.charCodeAt(0)>0x2e7f?13:7.4),0);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const defs=id=>'<defs>'+[['b','--blue'],['k','--kv'],['g','--mute']].map(([c,v])=>`<marker id="${id}${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${v})"/></marker>`).join('')+'</defs>';
-const r1=n=>Math.round(n*10)/10;
-const R=(x,y,w,h,c)=>`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="6" class="${c}"/>`;
-const T=(x,y,s,c='',a='start')=>`<text x="${r1(x)}" y="${r1(y)}" class="${c}" text-anchor="${a}">${esc(s)}</text>`;
-const P=(pts,c,id,m)=>`<polyline points="${pts.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" class="ln ${c}"${m?` marker-end="url(#${id}${m})"`:''}/>`;
+const sourceBases={'inference-payload-processor':'https://github.com/llm-d/llm-d-inference-payload-processor/blob/373c6b25056a848be71792395ce4add108d9d682/','async':'https://github.com/llm-d/llm-d-async/blob/94830428cd1ee47e1a9182f4982e757e7701d022/','batch-gateway':'https://github.com/llm-d/llm-d-batch-gateway/blob/56ec8400e3cd0c72b2f71a01b6c55a1f565b994a/','api-extensions':'https://github.com/llm-d/llm-d-api-extensions/blob/ef39afc0b28024347a420c513427ea1d706076b2/','leader-worker-set':'https://github.com/kubernetes-sigs/lws/blob/0d035248cffb392dc8415805adb69a9a5c118251/','router':'https://github.com/llm-d/llm-d-router/blob/d40d35861332ddab412a0ceb4ea85177801592cd/','gateway-api-inference-extension':'https://github.com/kubernetes-sigs/gateway-api-inference-extension/blob/f6274684049e1fdda587d8adfe6d7f07032c083e/','vllm':'https://github.com/vllm-project/vllm/blob/d4167fa44dcdf9d5ff0fb202b9aa8833172f1d92/','llm-d':'https://github.com/llm-d/llm-d/blob/b6d85b7520912f47b371080c3fc16a6a6090217a/','latency-predictor':'https://github.com/llm-d/llm-d-latency-predictor/blob/51e801acb515d2cd49342ce63da04ffd5cea0f7c/','workload-variant-autoscaler':'https://github.com/llm-d/llm-d-workload-variant-autoscaler/blob/d571e68013c2d9de1205f54cdf36de51b10a0eec/'};
+for(const link of document.querySelectorAll('a[data-source]')){const source=link.dataset.source,separatorIndex=source.indexOf(':'),base=sourceBases[source.slice(0,separatorIndex)];if(base)link.href=base+source.slice(separatorIndex+1)}
+const escapeHtml=text=>String(text).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+const estimateTextWidth=text=>[...String(text)].reduce((total,character)=>total+(character.charCodeAt(0)>0x2e7f?13:7.4),0);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const markerDefinitions=prefix=>'<defs>'+[['blue','--blue'],['key-value','--key-value'],['muted','--muted']].map(([name,variable])=>`<marker id="${prefix}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${variable})"/></marker>`).join('')+'</defs>';
+const roundToTenth=value=>Math.round(value*10)/10;
+const rectangle=(x,y,width,height,className)=>`<rect x="${roundToTenth(x)}" y="${roundToTenth(y)}" width="${roundToTenth(width)}" height="${roundToTenth(height)}" rx="6" class="${className}"/>`;
+const svgText=(x,y,text,className='',anchor='start')=>`<text x="${roundToTenth(x)}" y="${roundToTenth(y)}" class="${className}" text-anchor="${anchor}">${escapeHtml(text)}</text>`;
+const polyline=(points,className,markerPrefix,marker)=>`<polyline points="${points.map(point=>roundToTenth(point[0])+','+roundToTenth(point[1])).join(' ')}" class="line ${className}"${marker?` marker-end="url(#${markerPrefix}-${marker})"`:''}/>`;
 
-const pods=[{ip:'10.0.3.5',q:0,kv:.62,hit:1},{ip:'10.0.3.6',q:9,kv:.81,hit:10},{ip:'10.0.3.7',q:4,kv:.35,hit:9},{ip:'10.0.3.8',q:2,kv:.5,hit:0}];
-const qa=pods.map(p=>p.q),qmin=Math.min(...qa),qmax=Math.max(...qa);
-for(const p of pods){p.sq=qmax===qmin?1:(qmax-p.q)/(qmax-qmin);p.sk=1-p.kv;p.sp=p.hit/10;p.tot=2*p.sq+2*p.sk+3*p.sp}
-const best=pods.reduce((a,b)=>b.tot>a.tot?b:a);
+const pods=[{ipAddress:'10.0.3.5',queueLength:0,keyValueUsage:.62,prefixHits:1},{ipAddress:'10.0.3.6',queueLength:9,keyValueUsage:.81,prefixHits:10},{ipAddress:'10.0.3.7',queueLength:4,keyValueUsage:.35,prefixHits:9},{ipAddress:'10.0.3.8',queueLength:2,keyValueUsage:.5,prefixHits:0}];
+const queueLengths=pods.map(pod=>pod.queueLength),shortestQueue=Math.min(...queueLengths),longestQueue=Math.max(...queueLengths);
+for(const pod of pods){pod.queueScore=longestQueue===shortestQueue?1:(longestQueue-pod.queueLength)/(longestQueue-shortestQueue);pod.keyValueScore=1-pod.keyValueUsage;pod.prefixScore=pod.prefixHits/10;pod.totalScore=2*pod.queueScore+2*pod.keyValueScore+3*pod.prefixScore}
+const best=pods.reduce((leader,pod)=>pod.totalScore>leader.totalScore?pod:leader);
 
-const podBox=(p,x,y,w,h)=>{const sq=Math.min(12,(w-47)/10);let o=R(x,y,w,h,p===best?'box pick':'box')+T(x+10,y+20,p.ip,'t-b')+T(x+10,y+38,`佇列 ${p.q} · KV ${Math.round(p.kv*100)}%`,'t-m');
- for(let j=0;j<10;j++)o+=`<rect x="${r1(x+10+j*(sq+3))}" y="${r1(y+h-12-sq)}" width="${r1(sq)}" height="${r1(sq)}" rx="2" class="${j<p.hit?'hit':'miss'}"/>`;
- return o+(p===best?T(x+w-10,y+20,'選中','t-blue t-b','end'):'')};
-const ST=[['解析','parser'],['准入','flow control'],['過濾','filter'],['打分','scorer'],['挑選','picker']];
-const hb=document.getElementById('hero'),hs=hb.querySelector('svg');
-function hero(){
- const W=hb.clientWidth;if(!W)return;
- const wide=W>=760,H=wide?440:528,m=16;
- if(hb.style.height!==H+'px')hb.style.height=H+'px';
- hs.setAttribute('viewBox',`0 0 ${W} ${H}`);
- let o=defs('h'),tok='';
+const podBox=(pod,x,y,width,height)=>{const squareSize=Math.min(12,(width-47)/10);let markup=rectangle(x,y,width,height,pod===best?'box pick':'box')+svgText(x+10,y+20,pod.ipAddress,'text-bold')+svgText(x+10,y+38,`佇列 ${pod.queueLength} · KV ${Math.round(pod.keyValueUsage*100)}%`,'text-muted');
+ for(let blockIndex=0;blockIndex<10;blockIndex++)markup+=`<rect x="${roundToTenth(x+10+blockIndex*(squareSize+3))}" y="${roundToTenth(y+height-12-squareSize)}" width="${roundToTenth(squareSize)}" height="${roundToTenth(squareSize)}" rx="2" class="${blockIndex<pod.prefixHits?'hit':'miss'}"/>`;
+ return markup+(pod===best?svgText(x+width-10,y+20,'選中','text-blue text-bold','end'):'')};
+const endpointPickerStages=[['解析','parser'],['准入','flow control'],['過濾','filter'],['打分','scorer'],['挑選','picker']];
+const heroContainer=document.getElementById('hero'),heroSvg=heroContainer.querySelector('svg');
+function drawHero(){
+ const width=heroContainer.clientWidth;if(!width)return;
+ const wide=width>=760,height=wide?440:528,margin=16;
+ if(heroContainer.style.height!==height+'px')heroContainer.style.height=height+'px';
+ heroSvg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ let markup=markerDefinitions('hero'),tokenPath='';
  if(wide){
-  const cw=76,pw=Math.min(170,W*.17),poolW=Math.min(224,W*.24),poolX=W-m-poolW,gap=W>=1000?210:120;
-  const pcx=m+cw+gap+pw/2,ex1=m+cw+24,ex2=poolX-150,eT=20,eB=160,podT=48,ph=(H-28-podT-36)/4,y0=podT+2*(ph+12)+ph/2;
-  o+=R(poolX,16,poolW,H-32,'pool')+T(poolX+12,36,'InferencePool','t-b t-m');
-  pods.forEach((p,i)=>{o+=podBox(p,poolX+12,podT+i*(ph+12),poolW-24,ph)});
-  o+=R(ex1,eT,ex2-ex1,eB-eT,'box')+T(ex1+14,eT+24,'EPP · Endpoint Picker','t-b')+T(ex1+14,eT+44,'llm-d Router 的決策核心 · gRPC :9002','t-m');
-  const sw=(ex2-ex1-60)/5,sy=eT+64;
-  o+=P([[ex1+14,sy+20],[ex2-14,sy+20]],'lb');
-  ST.forEach(([a,b],k)=>{const x=ex1+14+k*(sw+8);o+=R(x,sy,sw,40,'st')+(sw>=84?T(x+sw/2,sy+17,a,'t-b','middle')+T(x+sw/2,sy+33,b,'t-s','middle'):T(x+sw/2,sy+25,a,'t-b','middle'))});
-  o+=R(m,y0-28,cw,56,'box')+T(m+cw/2,y0+5,'Client','t-b','middle');
-  o+=R(pcx-pw/2,y0-38,pw,76,'box')+T(pcx,y0-5,'Proxy','t-b','middle')+T(pcx,y0+15,'Envoy · Gateway','t-m','middle');
-  o+=P([[m+cw,y0],[pcx-pw/2,y0]],'lb','h','b')+T(m+cw+gap/2,y0-9,gap>=200?'POST /v1/chat/completions':'請求',gap>=200?'lbl mono':'lbl','middle');
-  o+=P([[pcx-pw/2,y0+18],[m+cw,y0+18]],'lr','h','b');
-  const my=(eB+y0-38)/2;
-  o+=P([[pcx-10,y0-38],[pcx-10,eB]],'lb','h','b')+P([[pcx+10,eB],[pcx+10,y0-38]],'lb','h','b');
-  o+=T(pcx-18,my-3,'ext_proc 串流','lbl','end')+T(pcx-18,my+14,'headers + body','lbl t-m','end');
-  o+=T(pcx+18,my-3,'回傳目的地 Pod','lbl','start')+T(pcx+18,my+14,'x-gateway-destination-endpoint','lbl mono t-m','start');
-  const px2=pcx+pw/2,pl=poolX+12,mid=(px2+pl)/2;
-  o+=P([[px2,y0],[pl,y0]],'lb','h','b')+T(mid,y0-9,`依 header 直連 ${best.ip}:8000`,'lbl','middle');
-  o+=P([[pl,y0+18],[px2,y0+18]],'lr','h','b')+T(mid,y0+36,'SSE 逐 token 回傳','lbl t-m','middle');
-  const fm=(ex2+poolX)/2;
-  o+=P([[poolX,74],[ex2,74]],'lg','h','g')+T(fm,66,'/metrics 每 50ms','lbl t-m','middle');
-  o+=P([[poolX,122],[ex2,122]],'lk','h','k')+T(fm,114,'KV events · ZMQ','lbl t-kv','middle');
-  tok=`M${r1(m+cw)} ${r1(y0)}H${r1(pcx-10)}V${eB}H${r1(pcx+10)}V${r1(y0)}H${r1(pl)}`;
+  const clientBoxWidth=76,proxyWidth=Math.min(170,width*.17),poolWidth=Math.min(224,width*.24),poolX=width-margin-poolWidth,gap=width>=1000?210:120;
+  const proxyCenterX=margin+clientBoxWidth+gap+proxyWidth/2,pickerLeft=margin+clientBoxWidth+24,pickerRight=poolX-150,pickerTop=20,pickerBottom=160,podTop=48,podHeight=(height-28-podTop-36)/4,pathY=podTop+2*(podHeight+12)+podHeight/2;
+  markup+=rectangle(poolX,16,poolWidth,height-32,'pool')+svgText(poolX+12,36,'InferencePool','text-bold text-muted');
+  pods.forEach((pod,podIndex)=>{markup+=podBox(pod,poolX+12,podTop+podIndex*(podHeight+12),poolWidth-24,podHeight)});
+  markup+=rectangle(pickerLeft,pickerTop,pickerRight-pickerLeft,pickerBottom-pickerTop,'box')+svgText(pickerLeft+14,pickerTop+24,'EPP · Endpoint Picker','text-bold')+svgText(pickerLeft+14,pickerTop+44,'llm-d Router 的決策核心 · gRPC :9002','text-muted');
+  const stageWidth=(pickerRight-pickerLeft-60)/5,stageY=pickerTop+64;
+  markup+=polyline([[pickerLeft+14,stageY+20],[pickerRight-14,stageY+20]],'line-request');
+  endpointPickerStages.forEach(([chineseName,englishName],stageIndex)=>{const x=pickerLeft+14+stageIndex*(stageWidth+8);markup+=rectangle(x,stageY,stageWidth,40,'stage-box')+(stageWidth>=84?svgText(x+stageWidth/2,stageY+17,chineseName,'text-bold','middle')+svgText(x+stageWidth/2,stageY+33,englishName,'text-small','middle'):svgText(x+stageWidth/2,stageY+25,chineseName,'text-bold','middle'))});
+  markup+=rectangle(margin,pathY-28,clientBoxWidth,56,'box')+svgText(margin+clientBoxWidth/2,pathY+5,'Client','text-bold','middle');
+  markup+=rectangle(proxyCenterX-proxyWidth/2,pathY-38,proxyWidth,76,'box')+svgText(proxyCenterX,pathY-5,'Proxy','text-bold','middle')+svgText(proxyCenterX,pathY+15,'Envoy · Gateway','text-muted','middle');
+  markup+=polyline([[margin+clientBoxWidth,pathY],[proxyCenterX-proxyWidth/2,pathY]],'line-request','hero','blue')+svgText(margin+clientBoxWidth+gap/2,pathY-9,gap>=200?'POST /v1/chat/completions':'請求',gap>=200?'label monospace':'label','middle');
+  markup+=polyline([[proxyCenterX-proxyWidth/2,pathY+18],[margin+clientBoxWidth,pathY+18]],'line-response','hero','blue');
+  const middleY=(pickerBottom+pathY-38)/2;
+  markup+=polyline([[proxyCenterX-10,pathY-38],[proxyCenterX-10,pickerBottom]],'line-request','hero','blue')+polyline([[proxyCenterX+10,pickerBottom],[proxyCenterX+10,pathY-38]],'line-request','hero','blue');
+  markup+=svgText(proxyCenterX-18,middleY-3,'ext_proc 串流','label','end')+svgText(proxyCenterX-18,middleY+14,'headers + body','label text-muted','end');
+  markup+=svgText(proxyCenterX+18,middleY-3,'回傳目的地 Pod','label','start')+svgText(proxyCenterX+18,middleY+14,'x-gateway-destination-endpoint','label monospace text-muted','start');
+  const proxyRight=proxyCenterX+proxyWidth/2,podLeft=poolX+12,middleX=(proxyRight+podLeft)/2;
+  markup+=polyline([[proxyRight,pathY],[podLeft,pathY]],'line-request','hero','blue')+svgText(middleX,pathY-9,`依 header 直連 ${best.ipAddress}:8000`,'label','middle');
+  markup+=polyline([[podLeft,pathY+18],[proxyRight,pathY+18]],'line-response','hero','blue')+svgText(middleX,pathY+36,'SSE 逐 token 回傳','label text-muted','middle');
+  const feedbackMiddleX=(pickerRight+poolX)/2;
+  markup+=polyline([[poolX,74],[pickerRight,74]],'line-feedback','hero','muted')+svgText(feedbackMiddleX,66,'/metrics 每 50ms','label text-muted','middle');
+  markup+=polyline([[poolX,122],[pickerRight,122]],'line-key-value','hero','key-value')+svgText(feedbackMiddleX,114,'KV events · ZMQ','label text-key-value','middle');
+  tokenPath=`M${roundToTenth(margin+clientBoxWidth)} ${roundToTenth(pathY)}H${roundToTenth(proxyCenterX-10)}V${pickerBottom}H${roundToTenth(proxyCenterX+10)}V${roundToTenth(pathY)}H${roundToTenth(podLeft)}`;
  }else{
-  const pw=Math.min(220,(W-2*m)*.42),pcx=m+pw/2,g=Math.max(56,(W-2*m)*.14),ex=m+pw+g,ew=W-m-ex,eT=84,eH=44+5*23+8,eB=eT+eH,pT=Math.round(eT+eH/2-36),pB=pT+72,poolT=eB+56,pt=poolT+30,pw2=(W-2*m-34)/2,ph2=74;
-  o+=R(m,16,pw,44,'box')+T(pcx,43,'Client','t-b','middle');
-  o+=P([[pcx,60],[pcx,pT]],'lb','h','b')+T(pcx+8,(60+pT)/2+5,'請求','lbl','start');
-  o+=R(m,pT,pw,72,'box')+T(pcx,pT+31,'Proxy','t-b','middle')+T(pcx,pT+51,'Envoy · Gateway','t-m','middle');
-  o+=R(ex,eT,ew,eH,'box')+T(ex+12,eT+22,'EPP','t-b')+T(ex+12,eT+40,'決策核心','t-m');
-  ST.forEach(([a,b],k)=>{const y=eT+52+k*23;o+=R(ex+12,y,ew-24,18,'st')+T(ex+ew/2,y+13.5,ew>=200?a+' '+b:a,'t-b','middle')});
-  o+=P([[m+pw,pT+24],[ex,pT+24]],'lb','h','b')+T(m+pw+g/2,pT+17,'詢問','lbl','middle');
-  o+=P([[ex,pT+52],[m+pw,pT+52]],'lb','h','b')+T(m+pw+g/2,pT+45,'目的地','lbl','middle');
-  o+=R(m,poolT,W-2*m,30+2*ph2+22,'pool')+T(W-m-12,poolT+20,'InferencePool','t-b t-m','end');
-  [2,0,1,3].forEach((pi,k)=>{o+=podBox(pods[pi],m+12+(k%2)*(pw2+10),pt+Math.floor(k/2)*(ph2+10),pw2,ph2)});
-  o+=P([[pcx,pB],[pcx,pt]],'lb','h','b')+T(pcx+8,pB+26,best.ip+':8000','lbl mono','start');
-  o+=P([[pcx-14,pt],[pcx-14,pB]],'lr','h','b')+T(pcx-20,pB+26,'SSE','lbl t-m','end');
-  const f1=ex+ew*.22,f2=ex+ew*.5;
-  o+=P([[f1,poolT],[f1,eB]],'lg','h','g')+T(f1-6,eB+26,'指標 50ms','lbl t-m','end');
-  o+=P([[f2,poolT],[f2,eB]],'lk','h','k')+T(f2+6,eB+42,'KV 事件','lbl t-kv','start');
-  tok=`M${r1(pcx)} 60V${pT+24}H${r1(ex)}V${pT+52}H${r1(pcx)}V${pt}`;
+  const proxyWidth=Math.min(220,(width-2*margin)*.42),proxyCenterX=margin+proxyWidth/2,gapWidth=Math.max(56,(width-2*margin)*.14),pickerLeft=margin+proxyWidth+gapWidth,pickerWidth=width-margin-pickerLeft,pickerTop=84,pickerHeight=44+5*23+8,pickerBottom=pickerTop+pickerHeight,proxyTop=Math.round(pickerTop+pickerHeight/2-36),proxyBottom=proxyTop+72,poolTop=pickerBottom+56,podsTop=poolTop+30,podWidth=(width-2*margin-34)/2,podHeight=74;
+  markup+=rectangle(margin,16,proxyWidth,44,'box')+svgText(proxyCenterX,43,'Client','text-bold','middle');
+  markup+=polyline([[proxyCenterX,60],[proxyCenterX,proxyTop]],'line-request','hero','blue')+svgText(proxyCenterX+8,(60+proxyTop)/2+5,'請求','label','start');
+  markup+=rectangle(margin,proxyTop,proxyWidth,72,'box')+svgText(proxyCenterX,proxyTop+31,'Proxy','text-bold','middle')+svgText(proxyCenterX,proxyTop+51,'Envoy · Gateway','text-muted','middle');
+  markup+=rectangle(pickerLeft,pickerTop,pickerWidth,pickerHeight,'box')+svgText(pickerLeft+12,pickerTop+22,'EPP','text-bold')+svgText(pickerLeft+12,pickerTop+40,'決策核心','text-muted');
+  endpointPickerStages.forEach(([chineseName,englishName],stageIndex)=>{const y=pickerTop+52+stageIndex*23;markup+=rectangle(pickerLeft+12,y,pickerWidth-24,18,'stage-box')+svgText(pickerLeft+pickerWidth/2,y+13.5,pickerWidth>=200?chineseName+' '+englishName:chineseName,'text-bold','middle')});
+  markup+=polyline([[margin+proxyWidth,proxyTop+24],[pickerLeft,proxyTop+24]],'line-request','hero','blue')+svgText(margin+proxyWidth+gapWidth/2,proxyTop+17,'詢問','label','middle');
+  markup+=polyline([[pickerLeft,proxyTop+52],[margin+proxyWidth,proxyTop+52]],'line-request','hero','blue')+svgText(margin+proxyWidth+gapWidth/2,proxyTop+45,'目的地','label','middle');
+  markup+=rectangle(margin,poolTop,width-2*margin,30+2*podHeight+22,'pool')+svgText(width-margin-12,poolTop+20,'InferencePool','text-bold text-muted','end');
+  [2,0,1,3].forEach((podIndex,position)=>{markup+=podBox(pods[podIndex],margin+12+(position%2)*(podWidth+10),podsTop+Math.floor(position/2)*(podHeight+10),podWidth,podHeight)});
+  markup+=polyline([[proxyCenterX,proxyBottom],[proxyCenterX,podsTop]],'line-request','hero','blue')+svgText(proxyCenterX+8,proxyBottom+26,best.ipAddress+':8000','label monospace','start');
+  markup+=polyline([[proxyCenterX-14,podsTop],[proxyCenterX-14,proxyBottom]],'line-response','hero','blue')+svgText(proxyCenterX-20,proxyBottom+26,'SSE','label text-muted','end');
+  const metricsX=pickerLeft+pickerWidth*.22,eventsX=pickerLeft+pickerWidth*.5;
+  markup+=polyline([[metricsX,poolTop],[metricsX,pickerBottom]],'line-feedback','hero','muted')+svgText(metricsX-6,pickerBottom+26,'指標 50ms','label text-muted','end');
+  markup+=polyline([[eventsX,poolTop],[eventsX,pickerBottom]],'line-key-value','hero','key-value')+svgText(eventsX+6,pickerBottom+42,'KV 事件','label text-key-value','start');
+  tokenPath=`M${roundToTenth(proxyCenterX)} 60V${proxyTop+24}H${roundToTenth(pickerLeft)}V${proxyTop+52}H${roundToTenth(proxyCenterX)}V${podsTop}`;
  }
- if(!still)o+=`<circle r="5" class="tok"><animateMotion dur="5s" repeatCount="indefinite" path="${tok}"/></circle>`;
- hs.innerHTML=o;
+ if(!reducedMotion)markup+=`<circle r="5" class="token"><animateMotion dur="5s" repeatCount="indefinite" path="${tokenPath}"/></circle>`;
+ heroSvg.innerHTML=markup;
 }
-const heroObs=new ResizeObserver(hero);heroObs.observe(hb);
+const heroResizeObserver=new ResizeObserver(drawHero);heroResizeObserver.observe(heroContainer);
 
-function seq(id,A,M,W){
- const s=document.getElementById(id),n=A.length,cw=(W-20)/n,X=i=>10+cw*(i+.5),cls={b:'lb',r:'lr',k:'lk',g:'lg'},mk={b:'b',r:'b',k:'k',g:'g'};
+function drawSequence(elementId,actors,messages,width){
+ const svg=document.getElementById(elementId),actorCount=actors.length,columnWidth=(width-20)/actorCount,columnCenter=index=>10+columnWidth*(index+.5),lineClassByKind={request:'line-request',response:'line-response','key-value':'line-key-value',feedback:'line-feedback'},markerByKind={request:'blue',response:'blue','key-value':'key-value',feedback:'muted'};
  let y=56,body='';
- for(const [f,t,lab,k] of M){
-  if(k==='s'){const ls=lab.split('|'),bw=Math.min(Math.max(...ls.map(tw))+28,W-12),bh=14+ls.length*18,bx=Math.max(6,Math.min(X(f)-bw/2,W-6-bw));
-   y+=10;body+=R(bx,y,bw,bh,'st')+ls.map((l,j)=>T(bx+bw/2,y+22+j*18,l,'','middle')).join('');y+=bh+6;continue}
-  y+=30;const x1=X(f),x2=X(t),w=tw(lab),cx=Math.max(8+w/2,Math.min((x1+x2)/2,W-8-w/2));
-  body+=P([[x1,y],[x2+(x2>x1?-2:2),y]],cls[k],id,mk[k])+T(cx,y-7,lab,'lbl'+(k==='k'?' t-kv':k==='g'?' t-m':''),'middle');
+ for(const [fromIndex,toIndex,label,kind] of messages){
+  if(kind==='note'){const lines=label.split('|'),boxWidth=Math.min(Math.max(...lines.map(estimateTextWidth))+28,width-12),boxHeight=14+lines.length*18,boxX=Math.max(6,Math.min(columnCenter(fromIndex)-boxWidth/2,width-6-boxWidth));
+   y+=10;body+=rectangle(boxX,y,boxWidth,boxHeight,'stage-box')+lines.map((line,lineIndex)=>svgText(boxX+boxWidth/2,y+22+lineIndex*18,line,'','middle')).join('');y+=boxHeight+6;continue}
+  y+=30;const x1=columnCenter(fromIndex),x2=columnCenter(toIndex),labelWidth=estimateTextWidth(label),labelX=Math.max(8+labelWidth/2,Math.min((x1+x2)/2,width-8-labelWidth/2));
+  body+=polyline([[x1,y],[x2+(x2>x1?-2:2),y]],lineClassByKind[kind],elementId,markerByKind[kind])+svgText(labelX,y-7,label,'label'+(kind==='key-value'?' text-key-value':kind==='feedback'?' text-muted':''),'middle');
  }
- const H=y+24;
- s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.minWidth=Math.round(W*.94)+'px';s.style.maxWidth=Math.round(W*1.15)+'px';
- s.innerHTML=defs(id)+A.map((a,i)=>P([[X(i),44],[X(i),H-6]],'life')).join('')+A.map((a,i)=>R(X(i)-cw/2+8,8,cw-16,36,'box')+T(X(i),31,a,'t-b','middle')).join('')+body;
+ const height=y+24;
+ svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.style.minWidth=Math.round(width*.94)+'px';svg.style.maxWidth=Math.round(width*1.15)+'px';
+ svg.innerHTML=markerDefinitions(elementId)+actors.map((actor,actorIndex)=>polyline([[columnCenter(actorIndex),44],[columnCenter(actorIndex),height-6]],'lifeline')).join('')+actors.map((actor,actorIndex)=>rectangle(columnCenter(actorIndex)-columnWidth/2+8,8,columnWidth-16,36,'box')+svgText(columnCenter(actorIndex),31,actor,'text-bold','middle')).join('')+body;
 }
-seq('seqA',['Client','Envoy','EPP','vLLM Pod'],[
- [0,1,'POST /v1/chat/completions','b'],
- [1,2,'ext_proc：RequestHeaders、RequestBody','b'],
- [2,2,'解析 → 准入 → 過濾 → 打分 → 挑選','s'],
- [2,1,'x-gateway-destination-endpoint: 10.0.3.7:8000','b'],
- [1,3,'轉發到 10.0.3.7:8000','b'],
- [3,3,'重用已快取的 blocks|只 prefill 未命中的 tokens，再逐 token decode','s'],
- [3,1,'SSE chunks','r'],
- [1,2,'ResponseHeaders、ResponseBody','r'],
- [2,2,'讀 usage、記錄 TTFT 與 TPOT|釋放在途計數與佇列名額','s'],
- [2,1,'放行（必要時改回 model 名稱）','r'],
- [1,0,'SSE 串流','r'],
- [3,2,'背景：/metrics 每 50ms、KV 事件','g']
+drawSequence('sequence-aggregated',['Client','Envoy','EPP','vLLM Pod'],[
+ [0,1,'POST /v1/chat/completions','request'],
+ [1,2,'ext_proc：RequestHeaders、RequestBody','request'],
+ [2,2,'解析 → 准入 → 過濾 → 打分 → 挑選','note'],
+ [2,1,'x-gateway-destination-endpoint: 10.0.3.7:8000','request'],
+ [1,3,'轉發到 10.0.3.7:8000','request'],
+ [3,3,'重用已快取的 blocks|只 prefill 未命中的 tokens，再逐 token decode','note'],
+ [3,1,'SSE chunks','response'],
+ [1,2,'ResponseHeaders、ResponseBody','response'],
+ [2,2,'讀 usage、記錄 TTFT 與 TPOT|釋放在途計數與佇列名額','note'],
+ [2,1,'放行（必要時改回 model 名稱）','response'],
+ [1,0,'SSE 串流','response'],
+ [3,2,'背景：/metrics 每 50ms、KV 事件','feedback']
 ],760);
-seq('seqB',['Client','Envoy','EPP','Decode sidecar','Decode vLLM','Prefill vLLM'],[
- [0,1,'POST /v1/chat/completions','b'],
- [1,2,'ext_proc','b'],
- [2,2,'decode profile 選 decode Pod|decider 決定要拆，prefill profile 選 prefill Pod','s'],
- [2,1,'目的地 decode Pod:8000 + x-llm-d-prefiller-host-port','b'],
- [1,3,'轉發到 decode Pod 的 sidecar（:8000）','b'],
- [3,5,'同一請求，max_tokens=1，do_remote_decode=true','b'],
- [5,5,'完整 prefill|KV blocks 先不釋放（租約）','s'],
- [5,3,'回傳 kv_transfer_params：block ids、engine id、host、port','r'],
- [3,4,'原請求 + kv_transfer_params（do_remote_prefill）到 :8200','b'],
- [4,5,'NIXL RDMA：直接讀取 prefill GPU 上的 KV blocks','k'],
- [4,5,'讀完通知，prefill 釋放 blocks','g'],
- [4,3,'SSE tokens','r'],
- [3,0,'經 Envoy 串流回 Client','r']
+drawSequence('sequence-prefill-decode',['Client','Envoy','EPP','Decode sidecar','Decode vLLM','Prefill vLLM'],[
+ [0,1,'POST /v1/chat/completions','request'],
+ [1,2,'ext_proc','request'],
+ [2,2,'decode profile 選 decode Pod|decider 決定要拆，prefill profile 選 prefill Pod','note'],
+ [2,1,'目的地 decode Pod:8000 + x-llm-d-prefiller-host-port','request'],
+ [1,3,'轉發到 decode Pod 的 sidecar（:8000）','request'],
+ [3,5,'同一請求，max_tokens=1，do_remote_decode=true','request'],
+ [5,5,'完整 prefill|KV blocks 先不釋放（租約）','note'],
+ [5,3,'回傳 kv_transfer_params：block ids、engine id、host、port','response'],
+ [3,4,'原請求 + kv_transfer_params（do_remote_prefill）到 :8200','request'],
+ [4,5,'NIXL RDMA：直接讀取 prefill GPU 上的 KV blocks','key-value'],
+ [4,5,'讀完通知，prefill 釋放 blocks','feedback'],
+ [4,3,'SSE tokens','response'],
+ [3,0,'經 Envoy 串流回 Client','response']
 ],920);
 
-document.getElementById('scoreRows').innerHTML=pods.map(p=>`<tr${p===best?' class="win"':''}><td>${p.ip}</td><td>${p.q}</td><td>${Math.round(p.kv*100)}%</td><td>${p.hit}/10</td><td>${p.sq.toFixed(2)}</td><td>${p.sk.toFixed(2)}</td><td>${p.sp.toFixed(2)}</td><td><span class="bar"><i style="width:${(p.tot/best.tot*100).toFixed(1)}%"></i></span><b>${p.tot.toFixed(2)}</b></td></tr>`).join('');
-document.getElementById('strip').innerHTML=`<div class="sr hd"><span></span><span class="cells">${Array.from({length:10},(_,j)=>`<i>h${j+1}</i>`).join('')}</span><span></span></div>`+pods.map(p=>`<div class="sr${p===best?' win':''}"><span class="ip">${p.ip}</span><span class="cells">${Array.from({length:10},(_,j)=>`<i class="${j<p.hit?'on':''}"></i>`).join('')}</span><span class="n">${p.hit}/10</span></div>`).join('');
+document.getElementById('scoreRows').innerHTML=pods.map(pod=>`<tr${pod===best?' class="winner"':''}><td>${pod.ipAddress}</td><td>${pod.queueLength}</td><td>${Math.round(pod.keyValueUsage*100)}%</td><td>${pod.prefixHits}/10</td><td>${pod.queueScore.toFixed(2)}</td><td>${pod.keyValueScore.toFixed(2)}</td><td>${pod.prefixScore.toFixed(2)}</td><td><span class="bar"><i style="width:${(pod.totalScore/best.totalScore*100).toFixed(1)}%"></i></span><b>${pod.totalScore.toFixed(2)}</b></td></tr>`).join('');
+document.getElementById('strip').innerHTML=`<div class="strip-row header"><span></span><span class="cells">${Array.from({length:10},(unused,blockIndex)=>`<i>h${blockIndex+1}</i>`).join('')}</span><span></span></div>`+pods.map(pod=>`<div class="strip-row${pod===best?' winner':''}"><span class="ip-address">${pod.ipAddress}</span><span class="cells">${Array.from({length:10},(unused,blockIndex)=>`<i class="${blockIndex<pod.prefixHits?'on':''}"></i>`).join('')}</span><span class="count">${pod.prefixHits}/10</span></div>`).join('');
 
-const RAW=`
-llm-d-batch-gateway|llm-d/llm-d-batch-gateway|core|entry|2|f||OpenAI 相容的 Batch API（/v1/files、/v1/batches），把離線工作排程送進 gateway
-llm-d-async|llm-d/llm-d-async|core|entry|2|f||從 Redis 或 Pub/Sub 佇列取出請求，趁閒置容量送進 gateway，可重試
-agentic-api|vllm-project/agentic-api|tp|entry|2|s||有狀態的 /v1/responses 服務（Rust、PostgreSQL），保存對話與工具呼叫
-litellm|BerriAI/litellm|tp|entry|2|s||多供應商 LLM 代理：一個 OpenAI 相容入口同時接 llm-d 與外部 API
-substrate|agent-substrate/substrate|tp|entry|0|s||Agent Substrate：大量有狀態 agent 沙箱的執行平台，以 llm-d 為推論後端
-substrate-gke|ai-on-gke/substrate-gke|tp|entry|0|s||Agent Substrate 的 GKE 部署
-verl|volcengine/verl|tp|entry|0|s||RL 後訓練框架；rl 指南以 llm-d 承接 rollout 生成
-llm-d-rl|llm-d-incubation/llm-d-rl|inc|entry|0|f||RL 框架（veRL、OpenRLHF、NeMo-RL 等）共用的 rollout 基礎設施
-gateway-api|kubernetes-sigs/gateway-api|tp|gw|1|s||Gateway、HTTPRoute 等 CRD；HTTPRoute 的 backendRef 指向 InferencePool
-envoy|envoyproxy/envoy|tp|gw|1|s||資料面代理：ext_proc filter 詢問 EPP；standalone 模式的預設 proxy
-istio|istio/istio|tp|gw|1|s||Gateway 實作；控制面替 Envoy 設定通往 EPP 的 ext_proc
-agentgateway|agentgateway/agentgateway|tp|gw|1|s||Rust 寫的 Gateway 實作，也能取代 Envoy 當 standalone proxy
-envoy-gateway|envoyproxy/gateway|tp|gw|1|s||Envoy Gateway，Envoy AI Gateway 的底座
-envoy-ai-gateway|envoyproxy/ai-gateway|tp|gw|1|s||Envoy AI Gateway：支援 InferencePool 的 Gateway 實作
-nginx-gateway-fabric|nginx/nginx-gateway-fabric|tp|gw|1|s||以 NGINX 為資料面的 Gateway 實作
-kgateway|kgateway-dev/kgateway|tp|gw|0|s|x|llm-d 已棄用這個 Gateway 選項，下一版移除，建議改用 agentgateway
-llm-d-inference-payload-processor|llm-d/llm-d-inference-payload-processor|org|gw|2|f||IPP：讀 body 的 ext_proc，依 model 名稱選 pool，撐起多模型入口
-inference-payload-processor-rs|llm-d-incubation/inference-payload-processor-rs|inc|gw|0|f||IPP 的 Rust 實作，早期階段
-secure-inference|llm-d-incubation/secure-inference|inc|gw|0|f||ext-authz 服務：JWT 驗證加 OPA 屬性式存取控制，擋在 InferencePool 前
-llm-d-router|llm-d/llm-d-router|core|router|1|f||EPP、flow control、排程 plugin、P/D sidecar、Coordinator、KV 索引器
-gateway-api-inference-extension|kubernetes-sigs/gateway-api-inference-extension|tp|router|1|f||InferencePool CRD 與 Endpoint Picker Protocol（Kubernetes SIG 專案）
-llm-d-latency-predictor|llm-d/llm-d-latency-predictor|core|router|2|f||EPP Pod 內的 XGBoost 訓練與預測 sidecar，供預測式排程
-llm-d-semantic-classifier|llm-d-incubation/llm-d-semantic-classifier|eco|router|0|f||Rust 服務：替請求做語意分類（目前是 prompt 複雜度），供路由參考
-llm-d-routing-sidecar|llm-d/llm-d-routing-sidecar|core|router|0|f|x|舊的 P/D sidecar；程式碼已在 llm-d-router 的 cmd/pd-sidecar
-coordinator|llm-d-incubation/coordinator|inc|router|0|f|x|E/P/D 多階段協調器；已併入 llm-d-router 的 cmd/coordinator
-py-inference-scheduler|llm-d-incubation/py-inference-scheduler|inc|router|0|f||Python 版排程器，聚焦 RL 取樣的排程改進
-vllm|vllm-project/vllm|tp|engine|1|s||預設引擎：APC、KV 事件、NixlConnector、OffloadingConnector
-sglang|sgl-project/sglang|tp|engine|1|s||另一個主流引擎；多數指南附 SGLang 版本
-TensorRT-LLM|NVIDIA/TensorRT-LLM|tp|engine|0|s||NVIDIA 的推論引擎（trtllm-serve）
-tpu-inference|vllm-project/tpu-inference|tp|engine|0|s||vLLM 的 TPU 後端（JAX）
-vllm-torchtpu|vllm-project/vllm-torchtpu|tp|engine|0|s||vLLM 經 torch_tpu 在 TPU 上執行
-torch_tpu|google-pytorch/torch_tpu|tp|engine|0|s||PyTorch 的 TPU 後端，不經 JAX
-sglang-jax|sgl-project/sglang-jax|tp|engine|0|s||以 JAX 實作、為 TPU 最佳化的 SGLang
-sglang-torchtpu|sgl-project/sglang-torchtpu|tp|engine|0|s||SGLang 經 torch_tpu 與 Pallas kernel 跑在 TPU
-tpu-recipes|AI-Hypercomputer/tpu-recipes|tp|engine|0|s||Google 的 TPU 推論部署範例（不經 llm-d）
-vllm-omni|vllm-project/vllm-omni|tp|engine|0|s||vLLM 的全模態擴充；omni-serving 指南使用
-llm-d-api-extensions|llm-d/llm-d-api-extensions|org|engine|0|f||vLLM endpoint plugin：回報啟動參數、硬體與 KV 容量給路由
-nixl|ai-dynamo/nixl|tp|kv|2|s||點對點 KV 傳輸程式庫；P/D 與 P2P 共享都靠它
-ucx|openucx/ucx|tp|kv|2|s||NIXL 的預設傳輸後端（RDMA、TCP）
-uccl|uccl-project/uccl|tp|kv|0|s||GPU 通訊程式庫：可當 NIXL 後端，也做 EP 與權重傳輸
-Mooncake|kvcache-ai/Mooncake|tp|kv|2|s||MooncakeConnector 做 P/D KV 傳輸；mooncake-store 當分層快取後端
-LMCache|LMCache/LMCache|tp|kv|2|s||分層 prefix cache 的卸載實作之一（lmcache-connector）
-DeepEP|deepseek-ai/DeepEP|tp|kv|2|s||Wide-EP 在 NVIDIA 上的 all-to-all（dispatch、combine）kernel
-mori|ROCm/mori|tp|kv|2|s||AMD 的 MoRI-EP（all-to-all）與 MoRI-IO（KV 傳輸）
-oneCCL|uxlfoundation/oneCCL|tp|kv|0|s||Intel 的集合通訊程式庫；XPU 上 TP 大於 1 時使用
-llm-d-kv-cache|llm-d/llm-d-kv-cache|core|kv|0|f||剩 fs connector（已被 vLLM 內建取代）與 PVC Evictor；索引器已搬到 router
-kv-cache-evictor|llm-d-incubation/kv-cache-evictor|inc|kv|0|f||分層卸載用的獨立 KV 淘汰後端（目前支援檔案系統）
-kubernetes|kubernetes/kubernetes|tp|orch|0|s||Kubernetes 本體；Gateway API、CRD、DRA 都建在它上面
-lws|kubernetes-sigs/lws|tp|orch|0|s||LeaderWorkerSet 與 DisaggregatedSet：多節點與 P/D 的工作負載 API
-kueue|kubernetes-sigs/kueue|tp|orch|0|s||工作佇列與拓撲感知排程，用於多主機推論與 TPU 切片
-llm-d-fast-model-actuation|llm-d-incubation/llm-d-fast-model-actuation|inc|orch|0|f||launcher 與 vLLM sleep/wake 的 controller，快速切換模型
-modelexpress|ai-dynamo/modelexpress|tp|orch|0|s||模型權重的 P2P 傳輸與快取，縮短冷啟動
-weight-propagation-interface|llm-d-incubation/weight-propagation-interface|inc|orch|0|f||WPI：把模型權重當一等資源，在加速器之間零拷貝搬移
-llm-d-resiliency-operator|llm-d-incubation/llm-d-resiliency-operator|inc|orch|0|f||多節點引擎有成員故障時就地剔除、重置再補回
-llm-d-rl-time-slicing|llm-d-incubation/llm-d-rl-time-slicing|inc|orch|0|f||RL 工作負載的加速器分時：snapshot agent 與 timeslice orchestrator
-k8s-aibom|GoogleCloudPlatform/k8s-aibom|tp|orch|0|s||為實際在跑的模型與 runtime 產生 CycloneDX ML-BOM
-llm-d-infra-providers|llm-d-incubation/llm-d-infra-providers|inc|orch|0|f||社群維護的叢集準備工具與一致性規範
-llm-d-infra-incubation|llm-d-incubation/llm-d-infra|inc|orch|0|f||早期的 gateway Helm charts 與部署工具
-llm-d-modelservice|llm-d-incubation/llm-d-modelservice|inc|orch|0|f|x|部署模型的 Helm chart；已被指南的 kustomize 與 DisaggregatedSet 取代
-llm-d-model-service|llm-d/llm-d-model-service|org|orch|0|f|x|ModelService 的早期版本，2025-07 之後沒有更新
-llm-d-deployer|llm-d/llm-d-deployer|org|orch|0|f|x|早期的 llm-d Helm charts，已封存
-gpu-operator|NVIDIA/gpu-operator|tp|dev|0|s||在節點上裝好 NVIDIA 驅動、container toolkit 與 device plugin
-k8s-device-plugin|NVIDIA/k8s-device-plugin|tp|dev|0|s||把 nvidia.com/gpu 資源回報給 kubelet
-k8s-dra-driver-gpu|NVIDIA/k8s-dra-driver-gpu|tp|dev|0|s||NVIDIA GPU 的 DRA 驅動
-network-operator|Mellanox/network-operator|tp|dev|0|s||NVIDIA 網路 operator：RDMA、SR-IOV 等網路堆疊
-intel-resource-drivers-for-kubernetes|intel/intel-resource-drivers-for-kubernetes|tp|dev|0|s||Intel GPU 與 Gaudi 的 DRA 驅動
-intel-network-operator|intel/network-operator|tp|dev|0|s||Intel 加速器的網路設定 operator
-k8s-hcu-device-plugin|hygon-ai/k8s-hcu-device-plugin|tp|dev|0|s||海光 HCU 的 device plugin
-dranet|kubernetes-sigs/dranet|tp|dev|0|s||以 DRA 把 RDMA 網卡分配給 Pod
-rook|rook/rook|tp|dev|0|s||Rook-Ceph：用 GPU 節點的 NVMe 組成 CephFS，給 KV 卸載用
-keda|kedacore/keda|tp|obs|0|s||自動擴縮引擎：ScaledObject 讀 Prometheus 指標驅動 HPA
-llm-d-workload-variant-autoscaler|llm-d/llm-d-autoscaling|core|obs|0|s||已改名 llm-d-autoscaling：KEDA 範本、評估平台、scaling-advisor；WVA 凍結在 legacy/
-llm-d-scaling-manager|llm-d-incubation/llm-d-scaling-manager|inc|obs|0|f||依各模型實測的容量決定副本數，在 GPU 配額下分配
-ig-wva|llm-d-incubation/ig-wva|inc|obs|0|f||早期 WVA：以 ILP 計算成本最低的異質加速器配置
-prometheus|prometheus/prometheus|tp|obs|0|s||指標儲存與查詢；KEDA 從這裡讀 EPP 與 vLLM 指標
-prometheus-operator|prometheus-operator/prometheus-operator|tp|obs|0|s||以 ServiceMonitor、PodMonitor 管理抓取設定
-kube-state-metrics|kubernetes/kube-state-metrics|tp|obs|0|s||Kubernetes 物件狀態指標
-node_exporter|prometheus/node_exporter|tp|obs|0|s||節點層級指標
-dcgm-exporter|NVIDIA/dcgm-exporter|tp|obs|0|s||NVIDIA GPU 的使用率、記憶體與功耗指標
-opentelemetry-collector-contrib|open-telemetry/opentelemetry-collector-contrib|tp|obs|0|s||分散式追蹤的收集器
-opencost|opencost/opencost|tp|obs|0|s||依資源用量估算成本
-llm-d-inference-cost|llm-d-incubation/llm-d-inference-cost|eco|obs|0|f||名冊上的推論成本分析元件；repo 目前只有 LICENSE
-llm-d-planner|llm-d-incubation/llm-d-planner|eco|tools|0|f||從業務需求推算規格、估算，到產生部署
-llm-d-benchmark|llm-d/llm-d-benchmark|eco|tools|0|f||官方 benchmark 框架，可換用 inference-perf 等負載產生器
-llm-d-inference-sim|llm-d/llm-d-inference-sim|eco|tools|0|f||不需要 GPU 的 vLLM 模擬器，用來測路由與排程
-llm-d-prism|llm-d/llm-d-prism|eco|tools|0|f||分散式推論的效能分析
-hermes|llm-d-incubation/hermes|eco|tools|0|f||掃描叢集的 RDMA 與 GPU 拓撲，挑節點對做互連測試
-inference-perf|kubernetes-sigs/inference-perf|tp|tools|0|s||Kubernetes SIG 的負載產生器，llm-d-benchmark 的主要 harness
-aiperf|ai-dynamo/aiperf|tp|tools|0|s||NVIDIA 的推論壓測工具
-inference-sim|inference-sim/inference-sim|tp|tools|0|s||BLIS 模擬器：不跑 GPU 就預測吞吐與延遲
-llm-d-perf-simulator|llm-d-incubation/llm-d-perf-simulator|inc|tools|0|f||BLIS 的入口頁：儀表板、預測方法與論文
-llm-d-validate|llm-d-incubation/llm-d-validate|inc|tools|0|f||llmdv：驗證已部署的 gateway、router、引擎是否照 API 行事
-llm-d-lens|llm-d-incubation/llm-d-lens|inc|tools|0|f||部署、壓測與監控的一站式控制台
-llm-d-pd-utils|llm-d/llm-d-pd-utils|org|tools|0|f||Claude Code skills：啟動前檢查、GPU 拓撲與網路測試
-llm-d-skills|llm-d-incubation/llm-d-skills|inc|tools|0|f||部署與壓測 llm-d 的 agent skills
-llm-d-demos|llm-d-incubation/llm-d-demos|inc|tools|0|f||互動展示、展場應用與免叢集模擬
-llm-d|llm-d/llm-d|org|proj|0|f||主 repo：指南、recipes、架構文件、API 參考與提案
-llm-d.github.io|llm-d/llm-d.github.io|org|proj|0|f||llm-d.ai 網站（Docusaurus）
-llm-d-infra|llm-d/llm-d-infra|org|proj|0|f||各 repo 共用的 CI 與基礎設施
-llm-d-ci|llm-d-incubation/llm-d-ci|inc|proj|0|f||incubation 的 CI 工具
-llm-d-go-template|llm-d/llm-d-go-template|org|proj|0|f||新 Go 元件的 repo 範本
-llm-d-python-template|llm-d/llm-d-python-template|org|proj|0|f||新 Python 元件的 repo 範本
+const REPOSITORY_DATA=`
+llm-d-batch-gateway|llm-d/llm-d-batch-gateway|core|entry|feature|full||OpenAI 相容的 Batch API（/v1/files、/v1/batches），把離線工作排程送進 gateway
+llm-d-async|llm-d/llm-d-async|core|entry|feature|full||從 Redis 或 Pub/Sub 佇列取出請求，趁閒置容量送進 gateway，可重試
+agentic-api|vllm-project/agentic-api|third-party|entry|feature|shallow||有狀態的 /v1/responses 服務（Rust、PostgreSQL），保存對話與工具呼叫
+litellm|BerriAI/litellm|third-party|entry|feature|shallow||多供應商 LLM 代理：一個 OpenAI 相容入口同時接 llm-d 與外部 API
+substrate|agent-substrate/substrate|third-party|entry|none|shallow||Agent Substrate：大量有狀態 agent 沙箱的執行平台，以 llm-d 為推論後端
+substrate-gke|ai-on-gke/substrate-gke|third-party|entry|none|shallow||Agent Substrate 的 GKE 部署
+verl|volcengine/verl|third-party|entry|none|shallow||RL 後訓練框架；rl 指南以 llm-d 承接 rollout 生成
+llm-d-rl|llm-d-incubation/llm-d-rl|incubation|entry|none|full||RL 框架（veRL、OpenRLHF、NeMo-RL 等）共用的 rollout 基礎設施
+gateway-api|kubernetes-sigs/gateway-api|third-party|gateway|every-request|shallow||Gateway、HTTPRoute 等 CRD；HTTPRoute 的 backendRef 指向 InferencePool
+envoy|envoyproxy/envoy|third-party|gateway|every-request|shallow||資料面代理：ext_proc filter 詢問 EPP；standalone 模式的預設 proxy
+istio|istio/istio|third-party|gateway|every-request|shallow||Gateway 實作；控制面替 Envoy 設定通往 EPP 的 ext_proc
+agentgateway|agentgateway/agentgateway|third-party|gateway|every-request|shallow||Rust 寫的 Gateway 實作，也能取代 Envoy 當 standalone proxy
+envoy-gateway|envoyproxy/gateway|third-party|gateway|every-request|shallow||Envoy Gateway，Envoy AI Gateway 的底座
+envoy-ai-gateway|envoyproxy/ai-gateway|third-party|gateway|every-request|shallow||Envoy AI Gateway：支援 InferencePool 的 Gateway 實作
+nginx-gateway-fabric|nginx/nginx-gateway-fabric|third-party|gateway|every-request|shallow||以 NGINX 為資料面的 Gateway 實作
+kgateway|kgateway-dev/kgateway|third-party|gateway|none|shallow|deprecated|llm-d 已棄用這個 Gateway 選項，下一版移除，建議改用 agentgateway
+llm-d-inference-payload-processor|llm-d/llm-d-inference-payload-processor|organization|gateway|feature|full||IPP：讀 body 的 ext_proc，依 model 名稱選 pool，撐起多模型入口
+inference-payload-processor-rs|llm-d-incubation/inference-payload-processor-rs|incubation|gateway|none|full||IPP 的 Rust 實作，早期階段
+secure-inference|llm-d-incubation/secure-inference|incubation|gateway|none|full||ext-authz 服務：JWT 驗證加 OPA 屬性式存取控制，擋在 InferencePool 前
+llm-d-router|llm-d/llm-d-router|core|router|every-request|full||EPP、flow control、排程 plugin、P/D sidecar、Coordinator、KV 索引器
+gateway-api-inference-extension|kubernetes-sigs/gateway-api-inference-extension|third-party|router|every-request|full||InferencePool CRD 與 Endpoint Picker Protocol（Kubernetes SIG 專案）
+llm-d-latency-predictor|llm-d/llm-d-latency-predictor|core|router|feature|full||EPP Pod 內的 XGBoost 訓練與預測 sidecar，供預測式排程
+llm-d-semantic-classifier|llm-d-incubation/llm-d-semantic-classifier|ecosystem|router|none|full||Rust 服務：替請求做語意分類（目前是 prompt 複雜度），供路由參考
+llm-d-routing-sidecar|llm-d/llm-d-routing-sidecar|core|router|none|full|deprecated|舊的 P/D sidecar；程式碼已在 llm-d-router 的 cmd/pd-sidecar
+coordinator|llm-d-incubation/coordinator|incubation|router|none|full|deprecated|E/P/D 多階段協調器；已併入 llm-d-router 的 cmd/coordinator
+py-inference-scheduler|llm-d-incubation/py-inference-scheduler|incubation|router|none|full||Python 版排程器，聚焦 RL 取樣的排程改進
+vllm|vllm-project/vllm|third-party|engine|every-request|shallow||預設引擎：APC、KV 事件、NixlConnector、OffloadingConnector
+sglang|sgl-project/sglang|third-party|engine|every-request|shallow||另一個主流引擎；多數指南附 SGLang 版本
+TensorRT-LLM|NVIDIA/TensorRT-LLM|third-party|engine|none|shallow||NVIDIA 的推論引擎（trtllm-serve）
+tpu-inference|vllm-project/tpu-inference|third-party|engine|none|shallow||vLLM 的 TPU 後端（JAX）
+vllm-torchtpu|vllm-project/vllm-torchtpu|third-party|engine|none|shallow||vLLM 經 torch_tpu 在 TPU 上執行
+torch_tpu|google-pytorch/torch_tpu|third-party|engine|none|shallow||PyTorch 的 TPU 後端，不經 JAX
+sglang-jax|sgl-project/sglang-jax|third-party|engine|none|shallow||以 JAX 實作、為 TPU 最佳化的 SGLang
+sglang-torchtpu|sgl-project/sglang-torchtpu|third-party|engine|none|shallow||SGLang 經 torch_tpu 與 Pallas kernel 跑在 TPU
+tpu-recipes|AI-Hypercomputer/tpu-recipes|third-party|engine|none|shallow||Google 的 TPU 推論部署範例（不經 llm-d）
+vllm-omni|vllm-project/vllm-omni|third-party|engine|none|shallow||vLLM 的全模態擴充；omni-serving 指南使用
+llm-d-api-extensions|llm-d/llm-d-api-extensions|organization|engine|none|full||vLLM endpoint plugin：回報啟動參數、硬體與 KV 容量給路由
+nixl|ai-dynamo/nixl|third-party|key-value|feature|shallow||點對點 KV 傳輸程式庫；P/D 與 P2P 共享都靠它
+ucx|openucx/ucx|third-party|key-value|feature|shallow||NIXL 的預設傳輸後端（RDMA、TCP）
+uccl|uccl-project/uccl|third-party|key-value|none|shallow||GPU 通訊程式庫：可當 NIXL 後端，也做 EP 與權重傳輸
+Mooncake|kvcache-ai/Mooncake|third-party|key-value|feature|shallow||MooncakeConnector 做 P/D KV 傳輸；mooncake-store 當分層快取後端
+LMCache|LMCache/LMCache|third-party|key-value|feature|shallow||分層 prefix cache 的卸載實作之一（lmcache-connector）
+DeepEP|deepseek-ai/DeepEP|third-party|key-value|feature|shallow||Wide-EP 在 NVIDIA 上的 all-to-all（dispatch、combine）kernel
+mori|ROCm/mori|third-party|key-value|feature|shallow||AMD 的 MoRI-EP（all-to-all）與 MoRI-IO（KV 傳輸）
+oneCCL|uxlfoundation/oneCCL|third-party|key-value|none|shallow||Intel 的集合通訊程式庫；XPU 上 TP 大於 1 時使用
+llm-d-kv-cache|llm-d/llm-d-kv-cache|core|key-value|none|full||剩 fs connector（已被 vLLM 內建取代）與 PVC Evictor；索引器已搬到 router
+kv-cache-evictor|llm-d-incubation/kv-cache-evictor|incubation|key-value|none|full||分層卸載用的獨立 KV 淘汰後端（目前支援檔案系統）
+kubernetes|kubernetes/kubernetes|third-party|orchestration|none|shallow||Kubernetes 本體；Gateway API、CRD、DRA 都建在它上面
+lws|kubernetes-sigs/lws|third-party|orchestration|none|shallow||LeaderWorkerSet 與 DisaggregatedSet：多節點與 P/D 的工作負載 API
+kueue|kubernetes-sigs/kueue|third-party|orchestration|none|shallow||工作佇列與拓撲感知排程，用於多主機推論與 TPU 切片
+llm-d-fast-model-actuation|llm-d-incubation/llm-d-fast-model-actuation|incubation|orchestration|none|full||launcher 與 vLLM sleep/wake 的 controller，快速切換模型
+modelexpress|ai-dynamo/modelexpress|third-party|orchestration|none|shallow||模型權重的 P2P 傳輸與快取，縮短冷啟動
+weight-propagation-interface|llm-d-incubation/weight-propagation-interface|incubation|orchestration|none|full||WPI：把模型權重當一等資源，在加速器之間零拷貝搬移
+llm-d-resiliency-operator|llm-d-incubation/llm-d-resiliency-operator|incubation|orchestration|none|full||多節點引擎有成員故障時就地剔除、重置再補回
+llm-d-rl-time-slicing|llm-d-incubation/llm-d-rl-time-slicing|incubation|orchestration|none|full||RL 工作負載的加速器分時：snapshot agent 與 timeslice orchestrator
+k8s-aibom|GoogleCloudPlatform/k8s-aibom|third-party|orchestration|none|shallow||為實際在跑的模型與 runtime 產生 CycloneDX ML-BOM
+llm-d-infra-providers|llm-d-incubation/llm-d-infra-providers|incubation|orchestration|none|full||社群維護的叢集準備工具與一致性規範
+llm-d-infra-incubation|llm-d-incubation/llm-d-infra|incubation|orchestration|none|full||早期的 gateway Helm charts 與部署工具
+llm-d-modelservice|llm-d-incubation/llm-d-modelservice|incubation|orchestration|none|full|deprecated|部署模型的 Helm chart；已被指南的 kustomize 與 DisaggregatedSet 取代
+llm-d-model-service|llm-d/llm-d-model-service|organization|orchestration|none|full|deprecated|ModelService 的早期版本，2025-07 之後沒有更新
+llm-d-deployer|llm-d/llm-d-deployer|organization|orchestration|none|full|deprecated|早期的 llm-d Helm charts，已封存
+gpu-operator|NVIDIA/gpu-operator|third-party|devices|none|shallow||在節點上裝好 NVIDIA 驅動、container toolkit 與 device plugin
+k8s-device-plugin|NVIDIA/k8s-device-plugin|third-party|devices|none|shallow||把 nvidia.com/gpu 資源回報給 kubelet
+k8s-dra-driver-gpu|NVIDIA/k8s-dra-driver-gpu|third-party|devices|none|shallow||NVIDIA GPU 的 DRA 驅動
+network-operator|Mellanox/network-operator|third-party|devices|none|shallow||NVIDIA 網路 operator：RDMA、SR-IOV 等網路堆疊
+intel-resource-drivers-for-kubernetes|intel/intel-resource-drivers-for-kubernetes|third-party|devices|none|shallow||Intel GPU 與 Gaudi 的 DRA 驅動
+intel-network-operator|intel/network-operator|third-party|devices|none|shallow||Intel 加速器的網路設定 operator
+k8s-hcu-device-plugin|hygon-ai/k8s-hcu-device-plugin|third-party|devices|none|shallow||海光 HCU 的 device plugin
+dranet|kubernetes-sigs/dranet|third-party|devices|none|shallow||以 DRA 把 RDMA 網卡分配給 Pod
+rook|rook/rook|third-party|devices|none|shallow||Rook-Ceph：用 GPU 節點的 NVMe 組成 CephFS，給 KV 卸載用
+keda|kedacore/keda|third-party|observability|none|shallow||自動擴縮引擎：ScaledObject 讀 Prometheus 指標驅動 HPA
+llm-d-workload-variant-autoscaler|llm-d/llm-d-autoscaling|core|observability|none|shallow||已改名 llm-d-autoscaling：KEDA 範本、評估平台、scaling-advisor；WVA 凍結在 legacy/
+llm-d-scaling-manager|llm-d-incubation/llm-d-scaling-manager|incubation|observability|none|full||依各模型實測的容量決定副本數，在 GPU 配額下分配
+ig-wva|llm-d-incubation/ig-wva|incubation|observability|none|full||早期 WVA：以 ILP 計算成本最低的異質加速器配置
+prometheus|prometheus/prometheus|third-party|observability|none|shallow||指標儲存與查詢；KEDA 從這裡讀 EPP 與 vLLM 指標
+prometheus-operator|prometheus-operator/prometheus-operator|third-party|observability|none|shallow||以 ServiceMonitor、PodMonitor 管理抓取設定
+kube-state-metrics|kubernetes/kube-state-metrics|third-party|observability|none|shallow||Kubernetes 物件狀態指標
+node_exporter|prometheus/node_exporter|third-party|observability|none|shallow||節點層級指標
+dcgm-exporter|NVIDIA/dcgm-exporter|third-party|observability|none|shallow||NVIDIA GPU 的使用率、記憶體與功耗指標
+opentelemetry-collector-contrib|open-telemetry/opentelemetry-collector-contrib|third-party|observability|none|shallow||分散式追蹤的收集器
+opencost|opencost/opencost|third-party|observability|none|shallow||依資源用量估算成本
+llm-d-inference-cost|llm-d-incubation/llm-d-inference-cost|ecosystem|observability|none|full||名冊上的推論成本分析元件；repo 目前只有 LICENSE
+llm-d-planner|llm-d-incubation/llm-d-planner|ecosystem|tools|none|full||從業務需求推算規格、估算，到產生部署
+llm-d-benchmark|llm-d/llm-d-benchmark|ecosystem|tools|none|full||官方 benchmark 框架，可換用 inference-perf 等負載產生器
+llm-d-inference-sim|llm-d/llm-d-inference-sim|ecosystem|tools|none|full||不需要 GPU 的 vLLM 模擬器，用來測路由與排程
+llm-d-prism|llm-d/llm-d-prism|ecosystem|tools|none|full||分散式推論的效能分析
+hermes|llm-d-incubation/hermes|ecosystem|tools|none|full||掃描叢集的 RDMA 與 GPU 拓撲，挑節點對做互連測試
+inference-perf|kubernetes-sigs/inference-perf|third-party|tools|none|shallow||Kubernetes SIG 的負載產生器，llm-d-benchmark 的主要 harness
+aiperf|ai-dynamo/aiperf|third-party|tools|none|shallow||NVIDIA 的推論壓測工具
+inference-sim|inference-sim/inference-sim|third-party|tools|none|shallow||BLIS 模擬器：不跑 GPU 就預測吞吐與延遲
+llm-d-perf-simulator|llm-d-incubation/llm-d-perf-simulator|incubation|tools|none|full||BLIS 的入口頁：儀表板、預測方法與論文
+llm-d-validate|llm-d-incubation/llm-d-validate|incubation|tools|none|full||llmdv：驗證已部署的 gateway、router、引擎是否照 API 行事
+llm-d-lens|llm-d-incubation/llm-d-lens|incubation|tools|none|full||部署、壓測與監控的一站式控制台
+llm-d-pd-utils|llm-d/llm-d-pd-utils|organization|tools|none|full||Claude Code skills：啟動前檢查、GPU 拓撲與網路測試
+llm-d-skills|llm-d-incubation/llm-d-skills|incubation|tools|none|full||部署與壓測 llm-d 的 agent skills
+llm-d-demos|llm-d-incubation/llm-d-demos|incubation|tools|none|full||互動展示、展場應用與免叢集模擬
+llm-d|llm-d/llm-d|organization|project|none|full||主 repo：指南、recipes、架構文件、API 參考與提案
+llm-d.github.io|llm-d/llm-d.github.io|organization|project|none|full||llm-d.ai 網站（Docusaurus）
+llm-d-infra|llm-d/llm-d-infra|organization|project|none|full||各 repo 共用的 CI 與基礎設施
+llm-d-ci|llm-d-incubation/llm-d-ci|incubation|project|none|full||incubation 的 CI 工具
+llm-d-go-template|llm-d/llm-d-go-template|organization|project|none|full||新 Go 元件的 repo 範本
+llm-d-python-template|llm-d/llm-d-python-template|organization|project|none|full||新 Python 元件的 repo 範本
 `;
-const LAY=[['entry','入口與應用','批次、非同步、有狀態 API，以及把 llm-d 當推論後端的平台',1],['gw','Gateway 與 Proxy','Gateway API 實作與資料面代理；在這裡以 ext_proc 詢問 EPP',1],['router','Router','EPP 與周邊：決定每個請求送去哪個 Pod',1],['engine','模型伺服器','實際推論；提供 OpenAI API、/metrics 與 KV 事件',1],['kv','KV 與通訊','Pod 之間搬 KV、卸載到 CPU 與儲存、MoE 的 all-to-all',1],['orch','編排與啟動','把模型伺服器放上機器：工作負載 API、佇列、權重、容錯',0],['dev','裝置、網路與儲存','GPU 與網卡驅動、DRA、RDMA、給 KV 卸載的檔案系統',0],['obs','觀測、擴縮與成本','指標、追蹤、成本，以及依指標調整副本',0],['tools','規劃、驗證與量測','上線前後用的工具',0],['proj','專案與文件','主 repo、網站、CI 與範本',0]];
-const GRP={0:'請求由上往下穿過這五層',5:'承載它們的平台',7:'旁路：不在請求路徑上'};
-const CLS={core:'核心',eco:'生態系',org:'llm-d 組織',inc:'孵化',tp:'第三方'};
-const ORD={core:0,org:1,eco:2,inc:3,tp:4};
-const RP=RAW.trim().split('\n').map(l=>{const [d,u,k,L,p,m,x,r]=l.split('|');return{d,u,k,L,p:+p||0,m,x:!!x,r}});
-const byD=Object.fromEntries(RP.map(x=>[x.d,x]));
-const LI=Object.fromEntries(LAY.map((l,i)=>[l[0],i]));
-const rk=x=>(x.x?100:0)+ORD[x.k]*10+(x.p===1?0:x.p===2?1:2);
-const chip=x=>x?`<a class="chip c-${x.k}${x.x?' dep':''}${x.p?' p'+x.p:''}" href="#r-${esc(x.d)}" data-d="${esc(x.d)}" title="${esc(CLS[x.k]+(x.x?'，已棄用或併入':'')+'：'+x.r)}">${esc(x.d)}</a>`:'';
-document.getElementById('atlas').innerHTML=LAY.map(([id,n,s,on],i)=>(GRP[i]?`<div class="agrp">${GRP[i]}</div>`:'')+`<div class="lay${on?' on':''}"><div class="lh"><b>${n}</b><small>${s}</small></div><div class="chips">${RP.filter(x=>x.L===id).sort((a,b)=>rk(a)-rk(b)).map(chip).join('')}</div></div>`).join('');
-const cnt=k=>RP.filter(x=>x.k===k).length;
-document.getElementById('atlasCount').textContent=`共 ${RP.length} 個 repo：核心 ${cnt('core')}、生態系 ${cnt('eco')}、llm-d 組織的其他 repo ${cnt('org')}、孵化 ${cnt('inc')}、第三方 ${cnt('tp')}；其中 ${RP.filter(x=>x.x).length} 個已棄用、封存或併入其他 repo。`;
-for(const el of document.querySelectorAll('[data-chips]'))el.innerHTML=el.dataset.chips.split(' ').map(d=>chip(byD[d])).join('');
-const tb=document.getElementById('repoRows');
-tb.innerHTML=RP.slice().sort((a,b)=>LI[a.L]-LI[b.L]||rk(a)-rk(b)).map(x=>`<tr id="r-${esc(x.d)}" data-k="${x.k}${x.x?' x':''}"><td><code>${esc(x.d)}</code></td><td>${CLS[x.k]}${x.x?'，已棄用':''}</td><td>${LAY[LI[x.L]][1]}</td><td>${esc(x.r)}</td><td><a href="https://github.com/${esc(x.u)}">${esc(x.u)}</a></td><td>${x.m==='s'?'shallow':'完整'}</td></tr>`).join('');
-const fq=document.getElementById('repoQ'),fb=[...document.querySelectorAll('.flt button')];
-let fk='all';
-const applyF=()=>{const s=fq.value.trim().toLowerCase();let n=0;for(const tr of tb.rows){const ok=(fk==='all'||tr.dataset.k.split(' ').includes(fk))&&(!s||tr.textContent.toLowerCase().includes(s));tr.hidden=!ok;if(ok)n++}document.getElementById('repoN').textContent=`顯示 ${n} / ${RP.length} 個`};
-const setF=k=>{fk=k;for(const o of fb)o.setAttribute('aria-pressed',String(o.dataset.k===k));applyF()};
-for(const b of fb)b.addEventListener('click',()=>setF(b.dataset.k));
-fq.addEventListener('input',applyF);
-document.addEventListener('click',e=>{const a=e.target.closest('a.chip');if(!a)return;if(fk!=='all'||fq.value){fq.value='';setF('all')}const tr=document.getElementById('r-'+a.dataset.d);if(tr){tr.classList.add('hl');setTimeout(()=>tr.classList.remove('hl'),1800)}});
-applyF();
+const layers=[['entry','入口與應用','批次、非同步、有狀態 API，以及把 llm-d 當推論後端的平台',1],['gateway','Gateway 與 Proxy','Gateway API 實作與資料面代理；在這裡以 ext_proc 詢問 EPP',1],['router','Router','EPP 與周邊：決定每個請求送去哪個 Pod',1],['engine','模型伺服器','實際推論；提供 OpenAI API、/metrics 與 KV 事件',1],['key-value','KV 與通訊','Pod 之間搬 KV、卸載到 CPU 與儲存、MoE 的 all-to-all',1],['orchestration','編排與啟動','把模型伺服器放上機器：工作負載 API、佇列、權重、容錯',0],['devices','裝置、網路與儲存','GPU 與網卡驅動、DRA、RDMA、給 KV 卸載的檔案系統',0],['observability','觀測、擴縮與成本','指標、追蹤、成本，以及依指標調整副本',0],['tools','規劃、驗證與量測','上線前後用的工具',0],['project','專案與文件','主 repo、網站、CI 與範本',0]];
+const layerGroupHeadings={0:'請求由上往下穿過這五層',5:'承載它們的平台',7:'旁路：不在請求路徑上'};
+const categoryNames={core:'核心',ecosystem:'生態系',organization:'llm-d 組織',incubation:'孵化','third-party':'第三方'};
+const categoryOrder={core:0,organization:1,ecosystem:2,incubation:3,'third-party':4};
+const pathOrder={'every-request':0,feature:1,none:2};
+const repositories=REPOSITORY_DATA.trim().split('\n').map(line=>{const [directory,upstream,category,layer,path,cloneMode,deprecated,role]=line.split('|');return{directory,upstream,category,layer,path,cloneMode,deprecated:!!deprecated,role}});
+const repositoryByDirectory=Object.fromEntries(repositories.map(repository=>[repository.directory,repository]));
+const layerIndex=Object.fromEntries(layers.map((layer,index)=>[layer[0],index]));
+const sortRank=repository=>(repository.deprecated?100:0)+categoryOrder[repository.category]*10+pathOrder[repository.path];
+const chip=repository=>repository?`<a class="chip chip-${repository.category}${repository.deprecated?' deprecated':''}${repository.path!=='none'?' path-'+repository.path:''}" href="#repository-row-${escapeHtml(repository.directory)}" data-directory="${escapeHtml(repository.directory)}" title="${escapeHtml(categoryNames[repository.category]+(repository.deprecated?'，已棄用或併入':'')+'：'+repository.role)}">${escapeHtml(repository.directory)}</a>`:'';
+document.getElementById('atlas').innerHTML=layers.map(([key,title,summary,onRequestPath],index)=>(layerGroupHeadings[index]?`<div class="atlas-group">${layerGroupHeadings[index]}</div>`:'')+`<div class="layer${onRequestPath?' on':''}"><div class="layer-heading"><b>${title}</b><small>${summary}</small></div><div class="chips">${repositories.filter(repository=>repository.layer===key).sort((first,second)=>sortRank(first)-sortRank(second)).map(chip).join('')}</div></div>`).join('');
+const countInCategory=category=>repositories.filter(repository=>repository.category===category).length;
+document.getElementById('atlasCount').textContent=`共 ${repositories.length} 個 repo：核心 ${countInCategory('core')}、生態系 ${countInCategory('ecosystem')}、llm-d 組織的其他 repo ${countInCategory('organization')}、孵化 ${countInCategory('incubation')}、第三方 ${countInCategory('third-party')}；其中 ${repositories.filter(repository=>repository.deprecated).length} 個已棄用、封存或併入其他 repo。`;
+for(const element of document.querySelectorAll('[data-chips]'))element.innerHTML=element.dataset.chips.split(' ').map(directory=>chip(repositoryByDirectory[directory])).join('');
+const repositoryRows=document.getElementById('repository-rows');
+repositoryRows.innerHTML=repositories.slice().sort((first,second)=>layerIndex[first.layer]-layerIndex[second.layer]||sortRank(first)-sortRank(second)).map(repository=>`<tr id="repository-row-${escapeHtml(repository.directory)}" data-category="${repository.category}${repository.deprecated?' deprecated':''}"><td><code>${escapeHtml(repository.directory)}</code></td><td>${categoryNames[repository.category]}${repository.deprecated?'，已棄用':''}</td><td>${layers[layerIndex[repository.layer]][1]}</td><td>${escapeHtml(repository.role)}</td><td><a href="https://github.com/${escapeHtml(repository.upstream)}">${escapeHtml(repository.upstream)}</a></td><td>${repository.cloneMode==='shallow'?'shallow':'完整'}</td></tr>`).join('');
+const searchInput=document.getElementById('repository-search'),filterButtons=[...document.querySelectorAll('.filters button')];
+let activeFilter='all';
+const applyFilters=()=>{const query=searchInput.value.trim().toLowerCase();let visibleCount=0;for(const row of repositoryRows.rows){const visible=(activeFilter==='all'||row.dataset.category.split(' ').includes(activeFilter))&&(!query||row.textContent.toLowerCase().includes(query));row.hidden=!visible;if(visible)visibleCount++}document.getElementById('repository-count').textContent=`顯示 ${visibleCount} / ${repositories.length} 個`};
+const setFilter=category=>{activeFilter=category;for(const button of filterButtons)button.setAttribute('aria-pressed',String(button.dataset.category===category));applyFilters()};
+for(const button of filterButtons)button.addEventListener('click',()=>setFilter(button.dataset.category));
+searchInput.addEventListener('input',applyFilters);
+document.addEventListener('click',event=>{const link=event.target.closest('a.chip');if(!link)return;if(activeFilter!=='all'||searchInput.value){searchInput.value='';setFilter('all')}const row=document.getElementById('repository-row-'+link.dataset.directory);if(row){row.classList.add('highlighted');setTimeout(()=>row.classList.remove('highlighted'),1800)}});
+applyFilters();
 
-for(const b of document.querySelectorAll('button[data-for]'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent);b.textContent='已複製'}catch(e){b.textContent='無法複製'}setTimeout(()=>{b.textContent='複製'},1600)});
+for(const button of document.querySelectorAll('button[data-for]'))button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(button.dataset.for).textContent);button.textContent='已複製'}catch(error){button.textContent='無法複製'}setTimeout(()=>{button.textContent='複製'},1600)});
 }
 </script>
 </body>

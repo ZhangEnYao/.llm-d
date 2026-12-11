@@ -1,4 +1,4 @@
-// 硬體支援表（#hw）的資料與產生方式。改下方的資料表，再執行 node documentation/tools/build.mjs。
+// 硬體支援表（#hardware）的資料與產生方式。改下方的資料表，再執行 node documentation/tools/build.mjs。
 // 每列：[加速器, 指南數, 引擎映像, KV 傳輸與 all-to-all, 裝置與網路]
 const accelerators=[
 ['NVIDIA GPU',18,'vLLM、SGLang、TensorRT-LLM、vLLM-Omni','NixlConnector＋UCX（預設）；Mooncake；Wide-EP 用 DeepEP','nvidia.com/gpu 或 DRA；RDMA 依雲端：GKE 的 DRANET、CoreWeave 的 rdma/ib、OpenShift 的 roce_gdr'],
@@ -17,8 +17,8 @@ const accelerators=[
 export function renderHardware(){
 const escapeHtml=text=>String(text).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 const largestGuideCount=Math.max(...accelerators.map(accelerator=>accelerator[1]));
-const rows=accelerators.map(([name,guideCount,engines,keyValueTransfer,devicesAndNetwork])=>`<tr><td>${escapeHtml(name)}</td><td class="hn"><span class="bar"><i style="width:${Math.round(guideCount/largestGuideCount*100)}%"></i></span>${guideCount}</td><td>${escapeHtml(engines)}</td><td>${escapeHtml(keyValueTransfer)}</td><td>${escapeHtml(devicesAndNetwork)}</td></tr>`).join('\n');
-const html=`<section class="wrap" id="hw">
+const rows=accelerators.map(([name,guideCount,engines,keyValueTransfer,devicesAndNetwork])=>`<tr><td>${escapeHtml(name)}</td><td class="guide-count"><span class="bar"><i style="width:${Math.round(guideCount/largestGuideCount*100)}%"></i></span>${guideCount}</td><td>${escapeHtml(engines)}</td><td>${escapeHtml(keyValueTransfer)}</td><td>${escapeHtml(devicesAndNetwork)}</td></tr>`).join('\n');
+const html=`<section class="wrap" id="hardware">
 <h2>硬體：router 只有一份，差異都在模型伺服器的 overlay</h2>
 <div class="row"><div>
 <p>每份指南的目錄結構說明了 llm-d 怎麼支援這麼多種加速器：<code>router/</code> 只有一份設定，<code>modelserver/</code> 底下才依加速器分資料夾。EPP 看的是 OpenAI API、Prometheus 指標與 KV 事件這些共通介面，所以換硬體時要換的只有三樣：引擎映像、KV 傳輸後端、裝置與網路的申請方式。</p>

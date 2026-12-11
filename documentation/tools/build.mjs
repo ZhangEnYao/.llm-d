@@ -5,10 +5,10 @@
 //
 // 會處理的部分：
 //   #guides  指南組合矩陣                         ← guides.mjs
-//   #hw      硬體支援表                           ← hardware.mjs
-//   RAW      repository 全景圖與索引表的資料        ← repositories.txt
+//   #hardware  硬體支援表                         ← hardware.mjs
+//   REPOSITORY_DATA  repository 全景圖與索引表的資料 ← repositories.txt
 //   GitHub 固定連結的 commit                      ← 各 submodule 目前的 HEAD（links.mjs）
-// #guides、#hw、RAW 是頁面裡既有的區段 id 與變數名稱。
+// #guides、#hardware 是頁面裡的區段 id，REPOSITORY_DATA 是頁面腳本裡的常數。
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -30,9 +30,9 @@ function replaceSection(html, sectionName, fragment) {
 }
 
 function replaceRepositoryData(html, text) {
-  const opening = 'const RAW=`';
+  const opening = 'const REPOSITORY_DATA=`';
   const start = html.indexOf(opening);
-  if (start < 0) throw new Error('找不到 const RAW=`');
+  if (start < 0) throw new Error('找不到 const REPOSITORY_DATA=`');
   const end = html.indexOf('`;', start + opening.length);
   const body = text.replace(/\r\n/g, '\n').trim().replace(/[\\`]|\$\{/g, match => '\\' + match);
   return html.slice(0, start + opening.length) + '\n' + body + '\n' + html.slice(end);
@@ -41,7 +41,7 @@ function replaceRepositoryData(html, text) {
 const originalHtml = fs.readFileSync(pagePath, 'utf8');
 let html = originalHtml;
 html = replaceSection(html, 'guides', renderGuides());
-html = replaceSection(html, 'hw', renderHardware());
+html = replaceSection(html, 'hardware', renderHardware());
 html = replaceRepositoryData(html, fs.readFileSync(path.join(toolsDirectory, 'repositories.txt'), 'utf8'));
 const linkResult = syncLinks(html, repositoryRoot);
 html = linkResult.html;
