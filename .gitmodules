@@ -1,0 +1,567 @@
+[submodule "DeepEP"]
+	path = DeepEP
+	url = https://github.com/deepseek-ai/DeepEP.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "LMCache"]
+	path = LMCache
+	url = https://github.com/LMCache/LMCache.git
+	branch = dev
+	shallow = true
+	ignore = dirty
+[submodule "Mooncake"]
+	path = Mooncake
+	url = https://github.com/kvcache-ai/Mooncake.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "TensorRT-LLM"]
+	path = TensorRT-LLM
+	url = https://github.com/NVIDIA/TensorRT-LLM.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "agentgateway"]
+	path = agentgateway
+	url = https://github.com/agentgateway/agentgateway.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "agentic-api"]
+	path = agentic-api
+	url = https://github.com/vllm-project/agentic-api.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "aiperf"]
+	path = aiperf
+	url = https://github.com/ai-dynamo/aiperf.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "coordinator"]
+	path = coordinator
+	url = https://github.com/llm-d-incubation/coordinator.git
+	branch = main
+	ignore = dirty
+[submodule "dcgm-exporter"]
+	path = dcgm-exporter
+	url = https://github.com/NVIDIA/dcgm-exporter.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "dranet"]
+	path = dranet
+	url = https://github.com/kubernetes-sigs/dranet.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "envoy-ai-gateway"]
+	path = envoy-ai-gateway
+	url = https://github.com/envoyproxy/ai-gateway.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "envoy-gateway"]
+	path = envoy-gateway
+	url = https://github.com/envoyproxy/gateway.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "envoy"]
+	path = envoy
+	url = https://github.com/envoyproxy/envoy.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "gateway-api-inference-extension"]
+	path = gateway-api-inference-extension
+	url = https://github.com/kubernetes-sigs/gateway-api-inference-extension.git
+	branch = main
+	ignore = dirty
+[submodule "gateway-api"]
+	path = gateway-api
+	url = https://github.com/kubernetes-sigs/gateway-api.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "gpu-operator"]
+	path = gpu-operator
+	url = https://github.com/NVIDIA/gpu-operator.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "hermes"]
+	path = hermes
+	url = https://github.com/llm-d-incubation/hermes.git
+	branch = main
+	ignore = dirty
+[submodule "ig-wva"]
+	path = ig-wva
+	url = https://github.com/llm-d-incubation/ig-wva.git
+	branch = main
+	ignore = dirty
+[submodule "inference-payload-processor-rs"]
+	path = inference-payload-processor-rs
+	url = https://github.com/llm-d-incubation/inference-payload-processor-rs.git
+	branch = main
+	ignore = dirty
+[submodule "inference-perf"]
+	path = inference-perf
+	url = https://github.com/kubernetes-sigs/inference-perf.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "inference-sim"]
+	path = inference-sim
+	url = https://github.com/inference-sim/inference-sim.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "intel-network-operator"]
+	path = intel-network-operator
+	url = https://github.com/intel/network-operator.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "intel-resource-drivers-for-kubernetes"]
+	path = intel-resource-drivers-for-kubernetes
+	url = https://github.com/intel/intel-resource-drivers-for-kubernetes.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "istio"]
+	path = istio
+	url = https://github.com/istio/istio.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "k8s-aibom"]
+	path = k8s-aibom
+	url = https://github.com/GoogleCloudPlatform/k8s-aibom.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "k8s-device-plugin"]
+	path = k8s-device-plugin
+	url = https://github.com/NVIDIA/k8s-device-plugin.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "k8s-dra-driver-gpu"]
+	path = k8s-dra-driver-gpu
+	url = https://github.com/NVIDIA/k8s-dra-driver-gpu.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "k8s-hcu-device-plugin"]
+	path = k8s-hcu-device-plugin
+	url = https://github.com/hygon-ai/k8s-hcu-device-plugin.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "keda"]
+	path = keda
+	url = https://github.com/kedacore/keda.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "kgateway"]
+	path = kgateway
+	url = https://github.com/kgateway-dev/kgateway.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "kube-state-metrics"]
+	path = kube-state-metrics
+	url = https://github.com/kubernetes/kube-state-metrics.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "kubernetes"]
+	path = kubernetes
+	url = https://github.com/kubernetes/kubernetes.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "kueue"]
+	path = kueue
+	url = https://github.com/kubernetes-sigs/kueue.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "kv-cache-evictor"]
+	path = kv-cache-evictor
+	url = https://github.com/llm-d-incubation/kv-cache-evictor.git
+	branch = main
+	ignore = dirty
+[submodule "litellm"]
+	path = litellm
+	url = https://github.com/BerriAI/litellm.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "llm-d-api-extensions"]
+	path = llm-d-api-extensions
+	url = https://github.com/llm-d/llm-d-api-extensions.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-async"]
+	path = llm-d-async
+	url = https://github.com/llm-d/llm-d-async.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-batch-gateway"]
+	path = llm-d-batch-gateway
+	url = https://github.com/llm-d/llm-d-batch-gateway.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-benchmark"]
+	path = llm-d-benchmark
+	url = https://github.com/llm-d/llm-d-benchmark.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-ci"]
+	path = llm-d-ci
+	url = https://github.com/llm-d-incubation/llm-d-ci.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-demos"]
+	path = llm-d-demos
+	url = https://github.com/llm-d-incubation/llm-d-demos.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-deployer"]
+	path = llm-d-deployer
+	url = https://github.com/llm-d/llm-d-deployer.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-fast-model-actuation"]
+	path = llm-d-fast-model-actuation
+	url = https://github.com/llm-d-incubation/llm-d-fast-model-actuation.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-go-template"]
+	path = llm-d-go-template
+	url = https://github.com/llm-d/llm-d-go-template.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-inference-cost"]
+	path = llm-d-inference-cost
+	url = https://github.com/llm-d-incubation/llm-d-inference-cost.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-inference-payload-processor"]
+	path = llm-d-inference-payload-processor
+	url = https://github.com/llm-d/llm-d-inference-payload-processor.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-inference-sim"]
+	path = llm-d-inference-sim
+	url = https://github.com/llm-d/llm-d-inference-sim.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-infra-incubation"]
+	path = llm-d-infra-incubation
+	url = https://github.com/llm-d-incubation/llm-d-infra.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-infra-providers"]
+	path = llm-d-infra-providers
+	url = https://github.com/llm-d-incubation/llm-d-infra-providers.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-infra"]
+	path = llm-d-infra
+	url = https://github.com/llm-d/llm-d-infra.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-kv-cache"]
+	path = llm-d-kv-cache
+	url = https://github.com/llm-d/llm-d-kv-cache.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-latency-predictor"]
+	path = llm-d-latency-predictor
+	url = https://github.com/llm-d/llm-d-latency-predictor.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-lens"]
+	path = llm-d-lens
+	url = https://github.com/llm-d-incubation/llm-d-lens.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-model-service"]
+	path = llm-d-model-service
+	url = https://github.com/llm-d/llm-d-model-service.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-modelservice"]
+	path = llm-d-modelservice
+	url = https://github.com/llm-d-incubation/llm-d-modelservice.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-pd-utils"]
+	path = llm-d-pd-utils
+	url = https://github.com/llm-d/llm-d-pd-utils.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-perf-simulator"]
+	path = llm-d-perf-simulator
+	url = https://github.com/llm-d-incubation/llm-d-perf-simulator.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-planner"]
+	path = llm-d-planner
+	url = https://github.com/llm-d-incubation/llm-d-planner.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-prism"]
+	path = llm-d-prism
+	url = https://github.com/llm-d/llm-d-prism.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-python-template"]
+	path = llm-d-python-template
+	url = https://github.com/llm-d/llm-d-python-template.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-resiliency-operator"]
+	path = llm-d-resiliency-operator
+	url = https://github.com/llm-d-incubation/llm-d-resiliency-operator.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-rl-time-slicing"]
+	path = llm-d-rl-time-slicing
+	url = https://github.com/llm-d-incubation/llm-d-rl-time-slicing.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-rl"]
+	path = llm-d-rl
+	url = https://github.com/llm-d-incubation/llm-d-rl.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-router"]
+	path = llm-d-router
+	url = https://github.com/llm-d/llm-d-router.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-routing-sidecar"]
+	path = llm-d-routing-sidecar
+	url = https://github.com/llm-d/llm-d-routing-sidecar.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-scaling-manager"]
+	path = llm-d-scaling-manager
+	url = https://github.com/llm-d-incubation/llm-d-scaling-manager.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-semantic-classifier"]
+	path = llm-d-semantic-classifier
+	url = https://github.com/llm-d-incubation/llm-d-semantic-classifier.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-skills"]
+	path = llm-d-skills
+	url = https://github.com/llm-d-incubation/llm-d-skills.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-validate"]
+	path = llm-d-validate
+	url = https://github.com/llm-d-incubation/llm-d-validate.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d-workload-variant-autoscaler"]
+	path = llm-d-workload-variant-autoscaler
+	url = https://github.com/llm-d/llm-d-workload-variant-autoscaler.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "llm-d.github.io"]
+	path = llm-d.github.io
+	url = https://github.com/llm-d/llm-d.github.io.git
+	branch = main
+	ignore = dirty
+[submodule "llm-d"]
+	path = llm-d
+	url = https://github.com/llm-d/llm-d.git
+	branch = main
+	ignore = dirty
+[submodule "lws"]
+	path = lws
+	url = https://github.com/kubernetes-sigs/lws.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "modelexpress"]
+	path = modelexpress
+	url = https://github.com/ai-dynamo/modelexpress.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "mori"]
+	path = mori
+	url = https://github.com/ROCm/mori.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "network-operator"]
+	path = network-operator
+	url = https://github.com/Mellanox/network-operator.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "nginx-gateway-fabric"]
+	path = nginx-gateway-fabric
+	url = https://github.com/nginx/nginx-gateway-fabric.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "nixl"]
+	path = nixl
+	url = https://github.com/ai-dynamo/nixl.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "node_exporter"]
+	path = node_exporter
+	url = https://github.com/prometheus/node_exporter.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "oneCCL"]
+	path = oneCCL
+	url = https://github.com/uxlfoundation/oneCCL.git
+	branch = master-v2
+	shallow = true
+	ignore = dirty
+[submodule "opencost"]
+	path = opencost
+	url = https://github.com/opencost/opencost.git
+	branch = develop
+	shallow = true
+	ignore = dirty
+[submodule "opentelemetry-collector-contrib"]
+	path = opentelemetry-collector-contrib
+	url = https://github.com/open-telemetry/opentelemetry-collector-contrib.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "prometheus-operator"]
+	path = prometheus-operator
+	url = https://github.com/prometheus-operator/prometheus-operator.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "prometheus"]
+	path = prometheus
+	url = https://github.com/prometheus/prometheus.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "py-inference-scheduler"]
+	path = py-inference-scheduler
+	url = https://github.com/llm-d-incubation/py-inference-scheduler.git
+	branch = main
+	ignore = dirty
+[submodule "rook"]
+	path = rook
+	url = https://github.com/rook/rook.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "secure-inference"]
+	path = secure-inference
+	url = https://github.com/llm-d-incubation/secure-inference.git
+	branch = main
+	ignore = dirty
+[submodule "sglang-jax"]
+	path = sglang-jax
+	url = https://github.com/sgl-project/sglang-jax.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "sglang-torchtpu"]
+	path = sglang-torchtpu
+	url = https://github.com/sgl-project/sglang-torchtpu.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "sglang"]
+	path = sglang
+	url = https://github.com/sgl-project/sglang.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "substrate-gke"]
+	path = substrate-gke
+	url = https://github.com/ai-on-gke/substrate-gke.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "substrate"]
+	path = substrate
+	url = https://github.com/agent-substrate/substrate.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "torch_tpu"]
+	path = torch_tpu
+	url = https://github.com/google-pytorch/torch_tpu.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "tpu-inference"]
+	path = tpu-inference
+	url = https://github.com/vllm-project/tpu-inference.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "tpu-recipes"]
+	path = tpu-recipes
+	url = https://github.com/AI-Hypercomputer/tpu-recipes.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "uccl"]
+	path = uccl
+	url = https://github.com/uccl-project/uccl.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "ucx"]
+	path = ucx
+	url = https://github.com/openucx/ucx.git
+	branch = master
+	shallow = true
+	ignore = dirty
+[submodule "verl"]
+	path = verl
+	url = https://github.com/volcengine/verl.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "vllm-omni"]
+	path = vllm-omni
+	url = https://github.com/vllm-project/vllm-omni.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "vllm-torchtpu"]
+	path = vllm-torchtpu
+	url = https://github.com/vllm-project/vllm-torchtpu.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "vllm"]
+	path = vllm
+	url = https://github.com/vllm-project/vllm.git
+	branch = main
+	shallow = true
+	ignore = dirty
+[submodule "weight-propagation-interface"]
+	path = weight-propagation-interface
+	url = https://github.com/llm-d-incubation/weight-propagation-interface.git
+	branch = main
+	ignore = dirty
